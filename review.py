@@ -26,20 +26,24 @@ def _f(x, d=0.0):
 PERF_TIE_BAND_PTS = 0.50
 
 
-def _perf_lines(equity, eqs, spy_pct):
+def _perf_lines(equity, eqs, spy_pct, spy_sessions=5):
     """Build the weekly equity-vs-SPY block. Returns (lines, wk_pct_or_None).
 
     FAILS CLOSED. With no usable equity history we do NOT fabricate wk_start=equity (which made
     wk_pct exactly 0.00% and still printed "Bot BEAT SPY by <spy>%": a failed Alpaca fetch shipped
     a flattering fake BEAT with no caveat - LAPTOP BOT 2026-11-09, review.py fail-open). Instead the
-    comparison is suppressed and the report says the history was unavailable.
+    comparison is suppressed and the report says the history was unavailable. A single data point is
+    NOT a week either: eqs must hold >= 2 points (>= 1 session) or the comparison is suppressed, so a
+    lone point can never print "+0.00%, matched SPY".
 
     The Arm A leg runs eqs[0] -> eqs[-1] (close-to-close, like the SPY leg), NOT eqs[0] -> live
-    intraday equity; review runs after Friday's close so eqs[-1] is that close. The session span of
-    each leg is printed so a window mismatch is visible rather than silent.
+    intraday equity; review runs after Friday's close so eqs[-1] is that close. `spy_sessions` is the
+    number of sessions the SPY leg (passed in as spy_pct) was computed over; main() aligns it to the
+    Arm A leg's session count so the two legs cover the SAME window. The span of each leg is printed,
+    and the decisive BEAT/TRAILED verdict below is only reached when both legs are present.
     """
     lines = []
-    if eqs:
+    if eqs and len(eqs) >= 2:
         wk_start = eqs[0]
         wk_end   = eqs[-1]
         wk_chg   = wk_end - wk_start
@@ -56,7 +60,7 @@ def _perf_lines(equity, eqs, spy_pct):
                      f"[Arm A: {max(len(eqs) - 1, 0)} sessions, close-to-close]")
 
     if spy_pct is not None:
-        lines.append(f"SPY this week: {spy_pct:+.2f}%   [5 sessions, close-to-close]")
+        lines.append(f"SPY this week: {spy_pct:+.2f}%   [{spy_sessions} sessions, close-to-close]")
         if wk_pct is not None:
             diff = wk_pct - spy_pct
             if abs(diff) < PERF_TIE_BAND_PTS:
@@ -84,11 +88,25 @@ def main():
     except Exception:
         eqs = []
 
-    # ── SPY benchmark (≈1 week = 5 trading days) ──────────────────────────────
+    # ── SPY benchmark, aligned to the SAME session window as the Arm A leg ─────
+    # Arm A's leg spans len(eqs)-1 sessions, and Alpaca portfolio-history returns a
+    # VARIABLE number of daily points (a holiday-shortened week returns fewer). The
+    # SPY leg used to be hardcoded to 5 sessions (spy_c[-6]), so a 2-session Arm A
+    # return was compared against a 5-session SPY return and a decisive "TRAILED by
+    # 1.98 pts" still shipped (2026-11-27 Thanksgiving week: "[Arm A: 2 sessions]"
+    # vs "[SPY: 5 sessions]"; the same mismatch was flagged by BOT WEEKLY AUDIT on
+    # 2026-11-15 and 2026-11-22). Compute SPY over the same count so the verdict is
+    # apples-to-apples, and fail closed (no SPY line, so no verdict) if there are not
+    # enough bars. Residual: this aligns the session COUNT, not the calendar dates;
+    # if Yahoo bars lag a day the two windows can still differ by a day (the stale-
+    # SPY case, needs dated bars from yf_ohlcv to fully close; still a recommendation).
     spy_c, _ = bot.yf_ohlcv("SPY")
-    spy_pct  = ((spy_c[-1] - spy_c[-6]) / spy_c[-6] * 100) if spy_c and len(spy_c) >= 6 else None
+    n_arm        = (len(eqs) - 1) if (eqs and len(eqs) >= 2) else 0
+    spy_sessions = n_arm if n_arm >= 1 else 5
+    spy_pct      = (((spy_c[-1] - spy_c[-1 - spy_sessions]) / spy_c[-1 - spy_sessions]) * 100
+                    if (spy_c and len(spy_c) >= spy_sessions + 1) else None)
 
-    perf_lines, _wk_pct = _perf_lines(equity, eqs, spy_pct)
+    perf_lines, _wk_pct = _perf_lines(equity, eqs, spy_pct, spy_sessions)
 
     # ── This week's filled orders ─────────────────────────────────────────────
     after = (et - timedelta(days=7)).strftime("%Y-%m-%dT00:00:00Z")

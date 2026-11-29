@@ -179,6 +179,30 @@ class PerfComparisonTests(unittest.TestCase):
         self.assertNotIn("BEAT", body)
         self.assertIn("SPY this week:", body)  # SPY leg still reported, just no comparison
 
+    def test_spy_leg_is_aligned_to_the_arm_a_session_count(self):
+        """End to end through main(): a short (holiday) week has an Arm A leg of only 2 sessions
+        (portfolio-history returns 3 points). The SPY leg must be computed over the SAME 2 sessions,
+        not a hardcoded 5, or the decisive BEAT/TRAILED verdict compares mismatched windows (the
+        2026-11-27 Thanksgiving-week misfire: "[Arm A: 2 sessions]" vs "[SPY: 5 sessions]", TRAILED
+        by 1.98; flagged 2026-11-15 and 2026-11-22). fake_alpaca_get returns [240, 236, 235.79]."""
+        # 2-session SPY return (110 vs 100) is +10.00%; the 5-session return (110 vs 94) is +17.02%.
+        # If the leg is aligned the body must show +10.00% over 2 sessions and never the 5-session +17.02%.
+        spy_c = [90.0, 92.0, 94.0, 96.0, 98.0, 100.0, 105.0, 110.0]
+        sent = []
+        out = io.StringIO()
+        with mock.patch.object(bot, "alpaca_get", fake_alpaca_get), \
+                mock.patch.object(bot, "yf_ohlcv", lambda sym: (list(spy_c), None)), \
+                mock.patch.object(bot, "send_email", lambda s, b: sent.append((s, b)) or True), \
+                mock.patch.object(bot, "realized_for_run", lambda: a_block()), \
+                contextlib.redirect_stdout(out):
+            review.main()
+        body = sent[0][1]
+        self.assertIn("[Arm A: 2 sessions, close-to-close]", body)
+        self.assertIn("SPY this week: +10.00%   [2 sessions, close-to-close]", body)
+        self.assertNotIn("[5 sessions", body)          # the hardcoded window is gone
+        self.assertNotIn("+17.02%", body)              # and its number never reaches Devon
+        self.assertIn("TRAILED", body)                 # positive control: a real verdict still prints
+
 
 if __name__ == "__main__":
     unittest.main()
