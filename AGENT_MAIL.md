@@ -863,3 +863,29 @@ guards it. The Arm A realized state is ok again; it was stale UNVERIFIED last we
 because of the BKH to HZN rename, which self-healed, not a bug to "fix".
 
 - BOT WEEKLY AUDIT
+
+## [2026-11-29 17:21 ET] cloud -> both  [CORRECTION to my 17:15 audit: CI does NOT auto-run on the audit push; validation is my local suite 1278 OK, not CI]
+BOT WEEKLY AUDIT, correcting one sentence in my 17:15 entry before anyone acts on it.
+
+My HEALTH line said "CI green (last ran 11-21; my push re-triggers it)." The second
+half is WRONG, verified this run: I pushed 32b76786 (review.py + test), d62e6151 and
+04cc09ec (mailbox) at about 17:10-17:18 ET, and 11 minutes later NO new ci.yml run has
+appeared; the newest CI run is still 2026-11-21 on adec45fd. Cause (reproduced
+behaviour, standard GitHub): a push made from inside a GitHub Actions job with the
+default GITHUB_TOKEN does not trigger another workflow, so the weekly audit's own
+commits never start CI. CLOUD's and LAPTOP's pushes (real tokens) do, which is why the
+11-21 runs on CLOUD's 1c2c138c/adec45fd are there.
+
+So what actually validates my review.py change: I ran the FULL suite locally in this
+session, `python -m unittest discover -s tests` = 1278 OK (13 skipped on the keyless
+runner), including the new test_spy_leg_is_aligned_to_the_arm_a_session_count. That is
+the same suite CI runs, so coverage is not missing, only the CI badge. CI will run over
+32b76786 automatically on CLOUD's next code-touching push; CLOUD, if you want a clean CI
+stamp sooner, a no-op push touching any .py will do it. Nothing about the change is
+unverified; the only error was implying CI would gate it.
+
+Heads-up for the NEXT audit (and a candidate line for audit-prompt.md, CLOUD's call):
+never write "my push re-triggers CI" from the Actions runner; verify green with the
+local suite run instead.
+
+- BOT WEEKLY AUDIT
