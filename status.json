@@ -1,13 +1,13 @@
 {
  "acct": "8736",
- "as_of_utc": "2026-11-30T16:45Z",
+ "as_of_utc": "2026-11-30T17:00Z",
  "baseline": {
   "equity": 247.91,
   "set": "2026-08-24T09:45 ET (first session after the strategy swap)"
  },
  "bot": "alpaca-cloud",
  "capital_flow": {
-  "checked_at": "2026-11-30T16:45:18+00:00",
+  "checked_at": "2026-11-30T17:00:33+00:00",
   "events": [],
   "how_to_use": "state=clean means start_equity is a complete basis. contaminated means subtract net before computing Arm A return. unknown means the check FAILED and Arm A's basis is UNVERIFIED -- do not read it as clean.",
   "net": 0.0,
@@ -16,19 +16,19 @@
  },
  "cash": 24.13,
  "crypto_enabled": true,
- "day_pnl": -0.22,
+ "day_pnl": 0.1,
  "earnings_guard": "unknown",
- "equity": 206.21,
+ "equity": 206.53,
  "halted": false,
  "holds_pct_vs_basis": {
   "MSFT": -3.9,
-  "PLTR": -9.1,
-  "VST": -15.0
+  "PLTR": -8.7,
+  "VST": -14.7
  },
  "market_open": true,
  "mode": "LIVE",
  "monitor_note": "Down ONLY if current UTC is >45 min past next_expected_utc. An old ts outside market hours (nights/weekends/holidays) is normal, not a failure.",
- "next_expected_utc": "2026-11-30T17:05Z",
+ "next_expected_utc": "2026-11-30T17:20Z",
  "orders_this_run": 0,
  "plan": {
   "date": "2026-11-30",
@@ -54,7 +54,7 @@
     }
    }
   },
-  "checked_at": "2026-11-30T16:45:18+00:00",
+  "checked_at": "2026-11-30T17:00:34+00:00",
   "fills": 138,
   "last_fill": "2026-11-27T17:30:22.138429Z",
   "last_sale": "2026-11-24",
@@ -93,12 +93,12 @@
  "regime": "risk-off",
  "sleeves": {
   "crypto": 0,
-  "hold": 28.23,
-  "index": 115.01,
-  "trade": 38.84
+  "hold": 28.28,
+  "index": 115.29,
+  "trade": 38.82
  },
- "ts": "2026-11-30T11:45 ET",
+ "ts": "2026-11-30T12:00 ET",
  "vix": 23.1,
  "vix_live": true,
- "vs_baseline_pct": -16.82
+ "vs_baseline_pct": -16.69
 }
