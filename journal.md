@@ -2958,3 +2958,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'HZN', 'SRRK', 'LFTO', 'TSLA', 'VERA'] | favor: ['PLTR']
 - notes: Market closed Friday on its best week since 2022 with the AI trade rebounding and VIX eased to 23.8, so the correction looks stabilized but not confirmed. Holding neutral/0.5 after a thin post-holiday session; next week brings jobs data and live Fed-stance risk, so keeping the deeply underwater high-beta/index book blocked.
 - journal: Fri 11/27 20:44: End-of-day — no change, neutral/0.5. Bounce held into the close (VIX 23.8, Dow +600 on the week); PLTR still favored on the $300M Poland defense deal. Watching Monday's reopen tape plus next week's jobs report and Fed tone before trusting further and reopening VST/QQQ/SPY/IWM; VST still worst at -17%.
+
+### 2026-11-30T10:00 ET — INTRADAY (ok)
+- regime: neutral | risk_scale: 0.5
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'HZN', 'SRRK', 'LFTO', 'TSLA', 'VERA'] | favor: ['PLTR']
+- notes: Futures higher led by Tesla and the AI trade extending last week's comeback, but VIX is still elevated at 23.8 and a jobs report later this week keeps Fed-hike bets live. Holding neutral/0.5 — constructive tape but the deeply underwater index/high-beta book stays blocked until data clears.
+- journal: Mon 11/30 10:00: Reopen tape constructive (Nasdaq futures up, AI trade extending), but the book is bleeding — QQQ -9.8%, IWM -9%, VST -16%. No posture change: neutral/0.5, PLTR still favored (Druckenmiller re-entry chatter). Watching the week's jobs report as the key swing factor before reopening index/high-beta names.
