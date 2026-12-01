@@ -16,9 +16,9 @@
   "favor_symbols": [
     "AAPL"
   ],
-  "notes": "Nasdaq rallied >1% to cap a volatile month (worst since March) and VIX eased to 22.0, but jobs data this week keeps Fed-hike bets live. Holding neutral/0.5 \u2014 tape is constructive but my index/high-beta book is still deeply underwater (VST -13.5%, IWM -9%, QQQ -8.7%), so those stay blocked until data clears.",
-  "journal_entry": "Mon 11/30 22:46: Month closed with Monday gains and VIX down to 22.0, but S&P logged worst month since March. Dropped PLTR from favor (-8.7% today despite Thiel buy); AAPL relatively steady. Watching Friday jobs report before reopening VST/QQQ/SPY/IWM.",
-  "date": "2026-11-30",
-  "mode": "INTRADAY",
-  "updated_at": "2026-11-30T22:46 ET"
+  "notes": "Futures up after a volatile month that was the worst since March; VIX steady at 22.0, constructive but not confirmed. Jobs data later this week keeps Fed-hike bets live, so I keep the deeply underwater index/high-beta book blocked and hold neutral/0.5.",
+  "journal_entry": "Tue 12/1 02:00: New month opens with futures higher, VIX flat at 22.0. No posture change \u2014 neutral/0.5, AAPL still favored as my steadiest name. Book still bleeding (VST -13.5%, QQQ -9.1%, PLTR -9.2%). Watching Friday jobs report before reopening VST/QQQ/SPY/IWM.",
+  "date": "2026-12-01",
+  "mode": "MORNING",
+  "updated_at": "2026-12-01T01:59 ET"
 }
