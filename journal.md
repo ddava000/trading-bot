@@ -2964,3 +2964,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'HZN', 'SRRK', 'LFTO', 'TSLA', 'VERA'] | favor: ['PLTR']
 - notes: Futures higher led by Tesla and the AI trade extending last week's comeback, but VIX is still elevated at 23.8 and a jobs report later this week keeps Fed-hike bets live. Holding neutral/0.5 — constructive tape but the deeply underwater index/high-beta book stays blocked until data clears.
 - journal: Mon 11/30 10:00: Reopen tape constructive (Nasdaq futures up, AI trade extending), but the book is bleeding — QQQ -9.8%, IWM -9%, VST -16%. No posture change: neutral/0.5, PLTR still favored (Druckenmiller re-entry chatter). Watching the week's jobs report as the key swing factor before reopening index/high-beta names.
+
+### 2026-11-30T22:46 ET — INTRADAY (ok)
+- regime: neutral | risk_scale: 0.5
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'HZN', 'SRRK', 'TSLA', 'VERA', 'PLTR'] | favor: ['AAPL']
+- notes: Nasdaq rallied >1% to cap a volatile month (worst since March) and VIX eased to 22.0, but jobs data this week keeps Fed-hike bets live. Holding neutral/0.5 — tape is constructive but my index/high-beta book is still deeply underwater (VST -13.5%, IWM -9%, QQQ -8.7%), so those stay blocked until data clears.
+- journal: Mon 11/30 22:46: Month closed with Monday gains and VIX down to 22.0, but S&P logged worst month since March. Dropped PLTR from favor (-8.7% today despite Thiel buy); AAPL relatively steady. Watching Friday jobs report before reopening VST/QQQ/SPY/IWM.
