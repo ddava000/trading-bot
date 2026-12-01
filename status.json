@@ -1,37 +1,37 @@
 {
  "acct": "8736",
- "as_of_utc": "2026-11-30T20:45Z",
+ "as_of_utc": "2026-12-01T14:45Z",
  "baseline": {
   "equity": 247.91,
   "set": "2026-08-24T09:45 ET (first session after the strategy swap)"
  },
  "bot": "alpaca-cloud",
  "capital_flow": {
-  "checked_at": "2026-11-30T20:45:35+00:00",
+  "checked_at": "2026-12-01T14:45:30+00:00",
   "events": [],
   "how_to_use": "state=clean means start_equity is a complete basis. contaminated means subtract net before computing Arm A return. unknown means the check FAILED and Arm A's basis is UNVERIFIED -- do not read it as clean.",
   "net": 0.0,
   "state": "clean",
   "window_opened": "2026-08-24"
  },
- "cash": 24.54,
+ "cash": 24.64,
  "crypto_enabled": true,
- "day_pnl": 0.72,
+ "day_pnl": 1.01,
  "earnings_guard": "unknown",
- "equity": 207.15,
+ "equity": 207.81,
  "halted": false,
  "holds_pct_vs_basis": {
-  "MSFT": -4.4,
-  "PLTR": -9.2,
-  "VST": -14.9
+  "MSFT": -6.1,
+  "PLTR": -6.1,
+  "VST": -12.5
  },
  "market_open": true,
  "mode": "LIVE",
  "monitor_note": "Down ONLY if current UTC is >45 min past next_expected_utc. An old ts outside market hours (nights/weekends/holidays) is normal, not a failure.",
- "next_expected_utc": "2026-11-30T21:05Z",
+ "next_expected_utc": "2026-12-01T15:05Z",
  "orders_this_run": 0,
  "plan": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "risk": 0.5,
   "stale": false
  },
@@ -54,7 +54,7 @@
     }
    }
   },
-  "checked_at": "2026-11-30T20:45:36+00:00",
+  "checked_at": "2026-12-01T14:45:25+00:00",
   "fills": 140,
   "last_fill": "2026-11-30T19:45:17.049123Z",
   "last_sale": "2026-11-30",
@@ -66,7 +66,7 @@
   },
   "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
   "net": -31.19,
-  "reconciliation_residual": -0.0579,
+  "reconciliation_residual": -0.0379,
   "renames": {
    "BKH": "HZN"
   },
@@ -93,12 +93,12 @@
  "regime": "risk-off",
  "sleeves": {
   "crypto": 0,
-  "hold": 28.16,
-  "index": 115.71,
-  "trade": 38.74
+  "hold": 28.45,
+  "index": 115.92,
+  "trade": 38.8
  },
- "ts": "2026-11-30T15:45 ET",
- "vix": 22.1,
+ "ts": "2026-12-01T09:45 ET",
+ "vix": 21.0,
  "vix_live": true,
- "vs_baseline_pct": -16.44
+ "vs_baseline_pct": -16.18
 }
