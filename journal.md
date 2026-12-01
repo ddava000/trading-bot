@@ -2976,3 +2976,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'HZN', 'SRRK', 'TSLA', 'VERA', 'PLTR'] | favor: ['AAPL']
 - notes: Futures up after a volatile month that was the worst since March; VIX steady at 22.0, constructive but not confirmed. Jobs data later this week keeps Fed-hike bets live, so I keep the deeply underwater index/high-beta book blocked and hold neutral/0.5.
 - journal: Tue 12/1 02:00: New month opens with futures higher, VIX flat at 22.0. No posture change — neutral/0.5, AAPL still favored as my steadiest name. Book still bleeding (VST -13.5%, QQQ -9.1%, PLTR -9.2%). Watching Friday jobs report before reopening VST/QQQ/SPY/IWM.
+
+### 2026-12-01T03:57 ET — MORNING (ok)
+- regime: neutral | risk_scale: 0.5
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'HZN', 'SRRK', 'TSLA', 'VERA', 'PLTR'] | favor: ['AAPL']
+- notes: Futures higher after a volatile month (worst since March) with VIX steady at 22.0 — constructive but not confirmed. Jobs data Friday keeps Fed-hike bets live, so I keep the deeply underwater index/high-beta book blocked and hold neutral/0.5.
+- journal: Tue 12/1 03:57: No change from overnight — futures up, VIX flat at 22.0, AAPL still steadiest favor. Book still bleeding (VST -14%, PLTR -9.3%, QQQ -9%, IWM -8.9%). Watching Friday jobs report before reopening VST/QQQ/SPY/IWM.
