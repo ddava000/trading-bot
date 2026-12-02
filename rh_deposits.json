@@ -145,14 +145,21 @@
   {
    "amount": 10.0,
    "confidence": "confirmed",
+   "date": "2026-11-23",
+   "note": "MISSED by the rising-edge detector. The laptop's Claude login expired over the 11-21 weekend, so the bridge could not reach the broker from 11-23 09:46 ET until 11-24 09:46 ET (178 failed attempts) and pending_deposits rose AND settled unseen. Corroboration before it was recorded: LAPTOP BOT read pending_deposits = 10.00 straight off the broker twice on 11-23 (14:45 and 16:06 ET) with cash at 11.93 and positions unchanged; the daemon's own check_deposit_overdue flagged it on 11-27 ('11 days since 2026-11-16'); and the 11-23-to-12-02 deployment reconciles only if this $10 was already in that cash. Devon confirmed and asked for it to be recorded.",
+   "source": "Devon confirmed from his bank 2026-12-02 (detector was blind)"
+  },
+  {
+   "amount": 10.0,
+   "confidence": "confirmed",
    "date": "2026-11-30",
    "note": "pending went 0.00 -> 10.00",
    "source": "broker pending_deposits (rising edge)"
   }
  ],
  "experiment_window": {
-  "adjusted_basis": 371.3,
-  "deposits_in_window": 140.0,
+  "adjusted_basis": 381.3,
+  "deposits_in_window": 150.0,
   "how_to_use": "For the A/B decision use THIS block, not total_contributed_capital: arm_B return = current_total_value - adjusted_basis. The totals above measure the bot since 2026-07-23 inception, which is a different question and a different sign.",
   "start_equity": 231.3,
   "window_opened": "2026-08-24"
@@ -163,7 +170,7 @@
   "cadence": "weekly",
   "typical_day": "Tuesday"
  },
- "total_contributed_capital": 364.92,
- "total_deposited": 305.0,
- "total_deposited_since_start": 305.0
+ "total_contributed_capital": 374.92,
+ "total_deposited": 315.0,
+ "total_deposited_since_start": 315.0
 }
