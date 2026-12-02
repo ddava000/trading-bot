@@ -2988,3 +2988,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'HZN', 'SRRK', 'TSLA', 'VERA', 'PLTR'] | favor: ['AAPL']
 - notes: VIX eased to 19.8 (from 22) and the AI trade is steadying, but futures edge lower and Friday's jobs report keeps Fed-hike bets live. Holding neutral/0.5 with the deeply underwater index/high-beta book still blocked until data clears.
 - journal: Wed 12/2 07:01: VIX improved to 19.8, tape calmer but futures slightly red and AI rally under pressure. No posture change — neutral/0.5, AAPL still steadiest favor. Book still bleeding (VST -13%, QQQ -8.6%, IWM -8.8%). Watching Friday jobs report before reopening index/high-beta names.
+
+### 2026-12-02T09:11 ET — MORNING (ok)
+- regime: neutral | risk_scale: 0.5
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'HZN', 'SRRK', 'TSLA', 'VERA', 'PLTR'] | favor: ['AAPL']
+- notes: VIX steady at 19.3 and the AI trade is trying to stabilize, but chip-stock weakness pressures Nasdaq futures and Friday's jobs report keeps Fed-hike bets live. Holding neutral/0.5 with the deeply underwater index/high-beta book blocked until data clears.
+- journal: Wed 12/2 09:11: VIX 19.3, tape mixed — AI/chips wobbling into cash open, Friday jobs still looming. No posture change, neutral/0.5, AAPL steadiest favor. Book still bleeding (VST -12.3%, IWM -8.7%, QQQ -8.2%). Watching jobs report before reopening index/high-beta.
