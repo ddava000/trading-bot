@@ -4,9 +4,11 @@ The rails say cash only, no leverage, no shorting, yet the screeners kept handin
 volume and %-move lists: HOOG (2x long HOOD) 09-03, BRZU (Brazil bull 2x) 10-05, AAOZ (2x short AAOI) and GDXD (-3x inverse leveraged
 ETN) on 11-18, all with real money. The filter reads the broker's asset NAME (Alpaca has no leveraged flag).
 
-Every name below is a REAL listed name, copied from the Nasdaq symbol directory on 2026-12-03, not a stand-in: the first version of an
-earlier check (the 11-20 account-test print) passed its short test rows and failed on the real field set. Each alternative in LEV_INV_RX
-has a name here that ONLY it catches, so deleting any one alternative fails a test. Exits are never filtered: a held fund still sells.
+Every name below is REAL, not a stand-in: the first version of an earlier check (the 11-20 account-test print) passed its short test
+rows and failed on the real field set. ARM_A_FUNDS and BROKER_NAMES are the BROKER's own strings, read live by the account test
+(run 47202585929, 2026-12-03); they differ from the listing names (GDXD is "-3x ... ETN" at Alpaca, "-3X ... ETNs" at Nasdaq). The
+other tables are from the Nasdaq symbol directory the same day. Each alternative in LEV_INV_RX has a name here that ONLY it catches,
+so deleting any one alternative fails a test. Exits are never filtered: a held fund still sells.
 """
 import contextlib
 import json
@@ -23,15 +25,43 @@ os.environ.setdefault("ALPACA_SECRET_KEY", "test-secret-not-real")
 import alpaca_bot as bot  # noqa: E402
 from test_arm_a_cold_review import ET_NOW, broker, pos, sandbox  # noqa: E402
 
-# Arm A's own leveraged/inverse buys, with the listed names.
+# Every leveraged/inverse fund Arm A has ever bought (trade_log.jsonl), with the broker's name. Live: HOOG, BRZU, AAOZ, GDXD. Paper: the rest.
 ARM_A_FUNDS = {
-    "GDXD": "MicroSectors Gold Miners -3X Inverse Leveraged ETNs",
+    "GDXD": "MicroSectors Gold Miners -3x Inverse Leveraged ETN",
     "AAOZ": "Tradr 2X Short AAOI Daily ETF",
-    "HOOG": "Leverage Shares 2X Long HOOD Daily ETF",
-    "BRZU": "Direxion Daily Brazil Bull 2X ETF",
+    "HOOG": "Themes ETF Trust Leverage Shares 2X Long HOOD Daily ETF",
+    "BRZU": "Direxion Daily MSCI Brazil Bull 2X ETF",
     "BEZ":  "Tradr 2X Short BE Daily ETF",
-    "MULL": "GraniteShares 2x Long MU Daily ETF",
+    "MULL": "GraniteShares ETF Trust GraniteShares 2x Long MU Daily ETF",
     "SNXX": "Tradr 2X Long SNDK Daily ETF",
+    "RKLZ": "Tidal Trust II Defiance Daily Target 2x Short RKLB ETF",
+}
+
+# The broker's names for the account test's probe set and for every non-fund Arm A has held (same run). (name, refused?)
+BROKER_NAMES = {
+    "SQQQ": ("ProShares UltraPro Short QQQ", True),
+    "TQQQ": ("ProShares UltraPro QQQ", True),
+    "SOXS": ("Direxion Daily Semiconductor Bear 3X ETF", True),
+    "TSLL": ("Direxion Shares ETF Trust Direxion Daily TSLA Bull 2X ETF", True),
+    "NVDL": ("GraniteShares ETF Trust GraniteShares 2x Long NVDA Daily ETF", True),
+    "UVXY": ("ProShares Ultra VIX Short-Term Futures ETF", True),
+    "SVXY": ("ProShares Short VIX Short-Term Futures ETF", True),
+    "FNGD": ("MicroSectors FANG+ Index -3X Inverse Leveraged ETNs due January 8, 2038", True),
+    "DWSH": ("AdvisorShares Trust AdvisorShares Dorsey Wright Short ETF", True),
+    "HDGE": ("AdvisorShares Active Bear ETF", True),
+    "BBW":  ("Build-A-Bear Workshop, Inc.", False),
+    "TXG":  ("10x Genomics, Inc. Class A Common Stock", False),
+    "UCTT": ("Ultra Clean Holdings, Inc. Common Stock", False),
+    "TFPM": ("Triple Flag Precious Metals Corp.", False),
+    "SHV":  ("iShares Trust iShares 0-1 Year Treasury Bond ETF", False),
+    "FTLS": ("First Trust Long/Short Equity ETF", False),
+    "VIXY": ("ProShares VIX Short-Term Futures ETF", False),
+    "IWM":  ("iShares Russell 2000 ETF", False),
+    "QQQ":  ("Invesco QQQ Trust, Series 1", False),
+    "HZN":  ("Bright Horizon Energy Corporation", False),
+    "BE":   ("Bloom Energy Corporation", False),
+    "HOOD": ("Robinhood Markets, Inc. Class A Common Stock", False),
+    "MSTR": ("Strategy Inc Common Stock Class A", False),
 }
 
 # Other real leveraged or inverse funds, chosen to cover every alternative and the families the screeners surface most.
@@ -96,6 +126,10 @@ class RealNames(unittest.TestCase):
         for sym, name in ARM_A_FUNDS.items():
             self.assertTrue(verdict(name).startswith("leveraged/inverse fund"), sym)
 
+    def test_the_brokers_own_names_get_the_right_verdict(self):
+        for sym, (name, refused) in BROKER_NAMES.items():
+            self.assertEqual(bool(verdict(name)), refused, sym)
+
     def test_other_leveraged_and_inverse_funds_are_refused(self):
         for sym, name in OTHER_FUNDS.items():
             self.assertTrue(verdict(name).startswith("leveraged/inverse fund"), sym)
@@ -105,7 +139,7 @@ class RealNames(unittest.TestCase):
             self.assertEqual(verdict(name), "", sym)
 
     def test_the_reason_names_the_fund(self):
-        self.assertEqual(verdict(ARM_A_FUNDS["GDXD"]), "leveraged/inverse fund: MicroSectors Gold Miners -3X Inverse Leveraged ETNs")
+        self.assertEqual(verdict(ARM_A_FUNDS["GDXD"]), "leveraged/inverse fund: MicroSectors Gold Miners -3x Inverse Leveraged ETN")
 
     def test_case_and_a_unicode_multiplication_sign_do_not_matter(self):
         # AIQD: the Nasdaq file prints its sign as "?", so the multiplication sign here is an inference about the source, not a copy.
@@ -124,7 +158,7 @@ class EachAlternativeEarnsItsPlace(unittest.TestCase):
         5: "DB Gold Double Long ETN due February 15, 2038",            # Double Long
         6: "AdvisorShares Dorsey Wright Short ETF",                    # Short ETF
         7: "YieldMax Short TSLA Option Income Strategy ETF",           # Short ... Option Income
-        8: "Ranger Equity Bear Bear ETF",                              # Bear ETF
+        8: "AdvisorShares Active Bear ETF",                            # HDGE at the broker: Bear ETF
     }
 
     def _split(self):
@@ -207,7 +241,7 @@ class TheElevenEighteenGdxdBuyReplayed(unittest.TestCase):
     def test_gdxd_with_its_real_name_is_skipped_and_no_order_is_sent(self):
         ns = buy_cycle("GDXD", ARM_A_FUNDS["GDXD"])
         out = ns.out.getvalue()
-        self.assertIn("SKIP GDXD (leveraged/inverse fund: MicroSectors Gold Miners -3X Inverse Leveraged ETNs)", out)
+        self.assertIn("SKIP GDXD (leveraged/inverse fund: MicroSectors Gold Miners -3x Inverse Leveraged ETN)", out)
         self.assertEqual(buys(ns, "GDXD"), [])
         self.assertNotIn("BUY GDXD", out)
 
