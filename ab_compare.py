@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A/B scoreboard for the 2026-11-24 decision: Arm A (Alpaca hybrid) against Arm B (Robinhood index), read-only and hypothetical.
+"""A/B scoreboard for the A/B decision (date in experiment.json; first 2026-11-24, now 2027-04-05): Arm A (Alpaca hybrid) against Arm B (Robinhood index), read-only and hypothetical.
 
 experiment.json fixes the rule, and this follows it: both arms measured against SPY, both adjusted for capital contributed INSIDE the
 window only, the BUNDLE reading (Devon 2026-10-13: "which strategy plus platform bundle keeps running"), so Arm B's laptop downtime
@@ -30,7 +30,17 @@ from datetime import datetime, timedelta, timezone
 import pnl
 
 WINDOW_OPEN = pnl.WINDOW_OPEN
-DECIDE_NO_EARLIER_THAN = "2026-11-24"
+def _decide_no_earlier_than(default="2026-11-24"):
+    """The decision date as experiment.json records it (moved to 2027-04-05 on 2026-12-03, when Devon chose to keep both arms running).
+    The constant was hardcoded, so the header kept naming a date that had already passed."""
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "experiment.json"), encoding="utf-8") as f:
+            return str(json.load(f).get("decide_no_earlier_than") or default)
+    except (OSError, ValueError):
+        return default
+
+
+DECIDE_NO_EARLIER_THAN = _decide_no_earlier_than()
 Z95 = 1.96
 
 

@@ -364,5 +364,20 @@ class Hygiene(unittest.TestCase):
             self.assertNotIn(word, src.replace("Robinhood", "").replace("robinhood", ""))
 
 
+class DecisionDateComesFromExperimentJson(unittest.TestCase):
+    """2026-12-03: Devon kept both arms running and the decision moved to 2027-04-05, but the header named the hardcoded 2026-11-24."""
+
+    def test_the_header_date_is_the_one_experiment_json_records(self):
+        import json
+        with open(os.path.join(ROOT, "experiment.json"), encoding="utf-8") as f:
+            recorded = json.load(f)["decide_no_earlier_than"]
+        self.assertEqual(C._decide_no_earlier_than(), recorded)
+        self.assertEqual(C.DECIDE_NO_EARLIER_THAN, recorded)
+
+    def test_an_unreadable_file_falls_back_to_the_original_date(self):
+        with mock.patch("builtins.open", side_effect=OSError("gone")):
+            self.assertEqual(C._decide_no_earlier_than(), "2026-11-24")
+
+
 if __name__ == "__main__":
     unittest.main()
