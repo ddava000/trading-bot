@@ -8,7 +8,7 @@ Defaults to the PAPER endpoint. To go live, set the ALPACA_BASE_URL secret to
 https://api.alpaca.markets (and use live API keys).
 """
 
-import os, math, json, time, requests
+import os, re, math, json, time, requests
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
 
@@ -1560,6 +1560,35 @@ def alpaca_asset(sym):
         except Exception: _ASSET_CACHE[sym] = {}
     return _ASSET_CACHE[sym]
 
+# LEVERAGED AND INVERSE FUNDS ARE NEVER BOUGHT (Devon, 2026-11-25). The rails are cash only, no leverage, no shorting, and a 2x or 3x fund
+# is leverage bought with cash, an inverse fund is a short bought with cash. The screeners keep surfacing them because they top the volume
+# and %-move lists: Arm A bought HOOG (2x long HOOD) 09-03, BRZU (Brazil bull 2x) 10-05, AAOZ (2x short AAOI) and GDXD (-3x inverse
+# leveraged ETN) both on 11-18, and others on paper. Keyed on the broker's own asset NAME, because Alpaca has no leveraged flag.
+# Calibrated on the full Nasdaq symbol directory (13,280 listed securities, 2026-12-03): 808 matches, every one a fund or an ETN, and no
+# operating company (Build-A-Bear, 10x Genomics, V2X, Ultra Clean, Triple Flag and Daily Journal all pass). Each alternative below has
+# a test that only it catches. "Short-term", "ultra-short", "long/short" and "leveraged loan" funds are NOT excluded: none is leveraged or
+# inverse.
+LEV_INV_RX = re.compile("|".join([
+    r"(?<![\w.])[1-5](?:\.\d+)?[x\u00d7]",                # a stated multiple: 2X, -3X, 1.25x, 2xLeveraged (not 10x Genomics, not V2X Inc.)
+    r"\binverse\b",
+    r"\bleveraged?\b(?!\s+loans?\b)",                            # Leveraged ETN, Leverage Shares; not a Leveraged Loan fund
+    r"\bultra(?:pro|short)\b|\bproshares\s+ultra\b",             # ProShares UltraPro / UltraShort / Ultra (not Ultra Clean Holdings)
+    r"\bproshares\s+short\b",                                    # ProShares Short S&P500 and its family (-1x, no multiple in the name)
+    r"\b(?:double|triple)\s+(?:long|short)\b",                   # DB Gold Double Long / Double Short ETN (not Triple Flag)
+    r"(?<!long[/ -])\bshort\s+(?:etfs?|etns?|strategies)\b",     # Gold Short ETN, Dorsey Wright Short ETF (not a long/short fund)
+    r"\bshort(?:\s+\S+)?\s+option\s+income\b",                   # YieldMax Short TSLA Option Income: a synthetic short
+    r"\bbear\s+etf\b",                                           # Ranger Equity Bear ETF (not Build-A-Bear)
+]), re.IGNORECASE)
+
+def leveraged_or_inverse(asset):
+    """Why a BUY of this asset is refused, or "" when it may be bought. `asset` is the broker's /v2/assets record. A record with no
+    name (lookup failed, 429, unknown symbol) is refused too: a rail that cannot tell is not a rail, and the order would not have
+    had a usable asset record behind it anyway. Buys only; nothing here ever blocks a sell."""
+    name = str((asset or {}).get("name") or "").strip() if isinstance(asset, dict) else ""
+    if not name:
+        return "asset name unreadable, cannot rule out a leveraged/inverse fund"
+    return f"leveraged/inverse fund: {name[:80]}" if LEV_INV_RX.search(name) else ""
+
 def _px(p):
     """Limit-price rounding: sub-$1 names quote in 4 decimals, others in 2."""
     return round(p, 4 if p < 1 else 2)
@@ -2035,6 +2064,10 @@ def run_bot():
                 print(f"  SKIP {sym} (stop-loss cooldown)"); continue
             if sym in plan["avoid"]:
                 print(f"  SKIP {sym} (plan avoid-list)"); continue
+            # No leveraged or inverse fund, new OR add (see LEV_INV_RX). Exits never pass through here.
+            _no_fund = leveraged_or_inverse(alpaca_asset(sym))
+            if _no_fund:
+                print(f"  SKIP {sym} ({_no_fund})"); continue
             # Diversification guard: never buy (new OR add) into a theme the hold
             # book already owns HOLD_CLUSTER_MAX times over - this is what let the
             # 7/1 AMAT add pile a 3rd semi onto an all-semi book.
@@ -2605,6 +2638,41 @@ if __name__ == "__main__":
                                                               - set(INDEX_ETFS)), sort_keys=True))
         except Exception as e:
             print(f"  corp-actions: could not read ({type(e).__name__}: {e})")
+        # LEVERAGED/INVERSE SCREEN on the broker's REAL names (2026-12-03), READ-ONLY. Every stock Arm A has ever bought (trade_log.jsonl),
+        # every held position, and a fixed probe set of known funds and known look-alike companies, each with the broker's asset name and
+        # what leveraged_or_inverse says about it. This is the replay: it shows which past buys the filter would have refused.
+        try:
+            _syms = set()
+            try:
+                for _l in open("trade_log.jsonl"):
+                    try:
+                        _r = json.loads(_l)
+                    except ValueError:
+                        continue
+                    if _r.get("side") == "buy" and _r.get("symbol") and "/" not in str(_r["symbol"]):
+                        _syms.add(str(_r["symbol"]))
+            except OSError:
+                pass
+            _held = {str(p.get("symbol")) for p in (alpaca_get("/v2/positions") or []) if isinstance(p, dict) and p.get("symbol")}
+            _probe = {"GDXD", "SQQQ", "TQQQ", "SOXL", "SOXS", "UVXY", "SH", "SVXY", "SVIX", "NVDL", "TSLL", "FNGD", "DGZ", "DWSH",
+                      "CRSH", "HDGE", "BBW", "TXG", "UCTT", "TFPM", "DJCO", "SHV", "JPST", "LVLN", "DDDD", "VIXY", "FTLS"}
+            _syms |= {s for s in _held if "/" not in s and not s.endswith("USD")} | _probe
+            _raw = alpaca_asset("GDXD")
+            _raw = _raw if isinstance(_raw, dict) else {}
+            print("  fund screen: GDXD raw asset " + json.dumps({k: v for k, v in sorted(_raw.items()) if k != "id"}, default=str)[:900])
+            _refused = []
+            for _s in sorted(_syms):
+                time.sleep(0.35)                                   # ~170 reads stays under Alpaca's 200/min
+                _a = alpaca_asset(_s)
+                _a = _a if isinstance(_a, dict) else {}
+                _why = leveraged_or_inverse(_a)
+                if _why:
+                    _refused.append(_s)
+                print(f"    {'REFUSE' if _why else 'ok    '} {_s:<6} {('held ' if _s in _held else '') + ('probe ' if _s in _probe else '')}"
+                      f"| {str(_a.get('name') or _a.get('message') or '?')[:90]}")
+            print(f"  fund screen: {len(_refused)} of {len(_syms)} refused: {_refused}")
+        except Exception as e:
+            print(f"  fund screen: could not read ({type(e).__name__}: {e})")
         raise SystemExit(0)
 
     # Order-path test: `gh workflow run alpaca-bot.yml -f order_test=true`

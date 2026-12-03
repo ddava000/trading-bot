@@ -14,7 +14,13 @@ order to follow when Devon says "check mail".
   Fixing a bug is fine. Retuning stops, sizing, or the universe is not, unless he
   asks.
 - **Cash only. No options, no leverage, no shorting, no margin.** These are the
-  standing rails for both bots.
+  standing rails for both bots. That includes FUNDS: Arm A never buys a leveraged
+  or inverse fund (Devon 2026-11-25, after GDXD -3x inverse on 11-18; HOOG, BRZU
+  and AAOZ had slipped through too). `alpaca_bot.leveraged_or_inverse` reads the
+  broker's asset name in the buy loop (new AND adds; never exits) and refuses on
+  an unreadable name. To widen or narrow it, re-run it over the Nasdaq symbol
+  directory and the account test's "fund screen" list, and add a real name that
+  only the new alternative catches to tests/test_leveraged_inverse_screen.py.
 - **Never commit account numbers or secrets.** The repo is PUBLIC. Account numbers
   live in `rh_config.json` (gitignored). Email/API passwords are GitHub secrets.
 - **Backtests are hypothetical by default.** Running `backtest.py` touches nothing
