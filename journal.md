@@ -3012,3 +3012,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'HZN', 'SRRK', 'TSLA', 'VERA', 'PLTR'] | favor: ['AAPL']
 - notes: VIX eased back to 19.5 from 20.7 and the Dow is holding green, but Nasdaq keeps slipping on Nvidia/AI weakness and a bitcoin rout, with tomorrow's jobs report keeping Fed-hike bets alive. Nudging to risk-off/0.4 as the panic cools slightly, but index/high-beta book stays blocked into the data.
 - journal: Thu 12/3 11:09: VIX back down to 19.5 (from 20.7), tape stabilizing — Dow up, Nasdaq still soft on Nvidia. Lifted risk_scale 0.35->0.4 but held risk-off; book still deeply underwater (VST -9%, IWM -8.7%, MSFT -8.3%, QQQ -7.8%). SRRK +19% the standout. Watching Friday jobs before reopening anything.
+
+### 2026-12-03T13:24 ET — INTRADAY (ok)
+- regime: neutral | risk_scale: 0.45
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'HZN', 'TSLA', 'VERA', 'PLTR', 'SRRK'] | favor: ['AAPL']
+- notes: VIX down to 18.4 and the tape is grinding higher, shaking off Nvidia/crypto jitters, but tomorrow's jobs report keeps Fed-hike bets live and the index/high-beta book is still deeply underwater. Nudging to neutral/0.45 as fear eases, but blocking index/high-beta into the data.
+- journal: Thu 12/3 13:24: VIX eased to 18.4 (from 19.5), S&P fighting higher despite Nvidia hearing and bitcoin rout. Lifted to neutral/0.45 from risk-off/0.4 as panic fades; book still red (IWM -8.3%, VST -8.5%, MSFT -7.9%, QQQ -7%), SRRK +18% standout. Watching Friday jobs before reopening anything.
