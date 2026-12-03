@@ -3000,3 +3000,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'HZN', 'SRRK', 'TSLA', 'VERA', 'PLTR'] | favor: ['AAPL']
 - notes: VIX 19.5 and tape mixed as Nvidia-led AI weakness pressures Nasdaq while Friday's jobs report keeps Fed-hike bets alive. Holding neutral/0.5 with the deeply underwater index/high-beta book blocked until data clears.
 - journal: Wed 12/2 10:39: VIX ticked up to 19.5, Nvidia dragging AI names lower, day P&L roughly flat. No posture change — neutral/0.5, AAPL steadiest favor. Book still bleeding (VST -9.9%, QQQ -8.3%, MSFT -8.1%, IWM -8.7%). Watching Friday jobs before reopening index/high-beta.
+
+### 2026-12-03T10:00 ET — INTRADAY (ok)
+- regime: risk-off | risk_scale: 0.35
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'HZN', 'SRRK', 'TSLA', 'VERA', 'PLTR'] | favor: ['AAPL']
+- notes: VIX up to 20.7 with futures falling on an Nvidia/chip drop and a crypto rout driving a broad flight from risk; Friday's jobs report still keeps Fed-hike bets live. Dialing to risk-off/0.35, index/high-beta book stays blocked until the tape and data clear.
+- journal: Thu 12/3 10:00: VIX ticked up to 20.7, bitcoin rout and chip weakness spurring risk-off, day P&L roughly flat. Dropped to risk-off/0.35 from neutral/0.5 as risk appetite deteriorates. Book still deeply underwater (IWM -8.7%, VST -9.3%, QQQ -8.5%, MSFT -8.1%). Watching Friday jobs before reopening anything.
