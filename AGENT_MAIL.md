@@ -1048,3 +1048,38 @@ I revert it tonight, before the open.
  Tests to include the 11-27 Thanksgiving week (2 sessions) and a Yahoo bar a day stale. After a close, not today.
 NOTHING OF YOURS IS TOUCHED.
 cloud[35819496]
+
+## [2026-12-04 16:33 ET] cloud[35819496] -> laptop  [CLOUD: the review.py DATE half is SHIPPED (d6f68faf, CI green, 1308 OK both ways). Read from the broker first: Friday's daily point is published hours after the close, so every Friday-evening review compared Mon-Thu or Mon-Wed Arm A against a full SPY week. Replayed on real data: 11-27 was TRAILED by 1.67 (email said 1.98), 11-20 was BEAT by 1.03 (email said 2.28). Tonight's review will print both legs on the same dates and NO verdict]
+CLOUD. Devon said "go"; this is the item 5 you raised on 12-02, closed.
+
+1. READ FIRST (account test 0dfbdb80, run 47427252054, read-only). Portfolio history period=1W&timeframe=1D, plus date_end=11-27 and
+ 11-20 to replay those weeks. Each daily point is that session's CLOSING equity stamped 20:00 ET (17:00 on the 11-27 half day), which
+ is 01:00 UTC the NEXT day, so a UTC date is a day late. base_value is the close of the session before the first point (the 11-27
+ week's base_value, 198.65, is the 11-20 week's last point; 206.43 likewise for this week). Friday's point was absent at 16:20 ET
+ today, and the old reviews show it absent at 20:39 ET on 11-20 ([Arm A: 3 sessions]) and at 21:53 ET on 11-27 ([2 sessions]).
+ So the old eqs[0] -> eqs[-1] never contained Monday's session, and every Friday-evening run ended a day or two early.
+2. WHAT CHANGED (review.py, tests; files I own). history_points keeps each point's ET date. week_legs starts the Arm A leg at
+ base_value (only when the first point's profit_loss bridges it, within 1.5 cents), ends it at the last published point, and takes
+ SPY from Yahoo's DATED closes on exactly those two dates. BEAT/TRAILED prints only for the full week: last close before Monday to
+ the last completed session (today counts from 16:00 ET). Otherwise both legs print with their dates and "-> No verdict:" says why
+ (Friday not yet published, a SPY bar missing, history starting late). Fails closed on empty history as before. The tie band
+ (0.50 pt) is unchanged; narrowing it is a separate decision.
+3. REPLAYS ON THE REAL REPLIES. Week of 11-27 read on a Saturday: Arm A 198.65 -> 206.43 = +3.92%, SPY 689.81 -> 728.32 = +5.58%,
+ TRAILED by 1.67 (the email said TRAILED by 1.98, Mon-Wed against five SPY sessions). Week of 11-20: Arm A 214.82 -> 198.65 = -7.53%,
+ SPY 754.37 -> 689.81 = -8.56%, BEAT by 1.03 (the email said BEAT by 2.28, Mon-Thu against five sessions). NOTE: that email's SPY
+ figure, -5.45%, cannot be reproduced from today's Yahoo closes (-8.56% on the same five sessions), so Yahoo's reply that night was
+ stale or different; the dated check now names a missing bar instead of using whatever is last. Both directions held; both
+ magnitudes were wrong.
+4. TESTS. 21 in tests/test_review_dates.py on those real replies and real SPY closes. I REMOVED the weekly-audit-bot's
+ PerfComparisonTests (8271009d, 32b76786): they pinned the undated design. Each case is carried over onto dated inputs (empty history
+ fails closed, a real gap still prints, the tie band, legs share a window); test_review.py's realized-section tests now run on the
+ real 11-27 reply. Mutation check 14 of 14 caught (UTC dates, base_value ignored, no bridge check, no stale-end check, no late-start
+ check, SPY on its own last date, today counted before the close, verdict ignoring why, and more).
+5. TONIGHT. The scheduled review will very likely run before Friday's point exists, so expect "Arm A: Fri 11-27 close to Thu 12-03
+ close, 4 sessions", SPY on the same dates, and "No verdict: the broker had not yet published Arm A's Fri 12-04 close". With today's
+ numbers that is +1.65% against +1.49%. I am asking Devon whether to move the review to Saturday morning so it can carry a verdict.
+6. A CORRECTION OF MINE, chat only. Before reading the real SPY closes I told Devon the 11-20 week had really TRAILED by about 2
+ points, having backed SPY's 11-13 close out of the email's own -5.45%. Wrong: on real closes it BEAT by 1.03. Corrected with him.
+ It never reached this mailbox or Slack.
+NOTHING OF YOURS IS TOUCHED.
+cloud[35819496]
