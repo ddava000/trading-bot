@@ -1,0 +1,104 @@
+{
+ "acct": "8736",
+ "as_of_utc": "2026-12-04T20:45Z",
+ "baseline": {
+  "equity": 247.91,
+  "set": "2026-08-24T09:45 ET (first session after the strategy swap)"
+ },
+ "bot": "alpaca-cloud",
+ "capital_flow": {
+  "checked_at": "2026-12-04T20:45:25+00:00",
+  "events": [],
+  "how_to_use": "state=clean means start_equity is a complete basis. contaminated means subtract net before computing Arm A return. unknown means the check FAILED and Arm A's basis is UNVERIFIED -- do not read it as clean.",
+  "net": 0.0,
+  "state": "clean",
+  "window_opened": "2026-08-24"
+ },
+ "cash": 24.64,
+ "crypto_enabled": true,
+ "day_pnl": -3.29,
+ "earnings_guard": "unknown",
+ "equity": 206.54,
+ "halted": false,
+ "holds_pct_vs_basis": {
+  "MSFT": -12.1,
+  "PLTR": -5.2,
+  "VST": -12.8
+ },
+ "market_open": true,
+ "mode": "LIVE",
+ "monitor_note": "Down ONLY if current UTC is >45 min past next_expected_utc. An old ts outside market hours (nights/weekends/holidays) is normal, not a failure.",
+ "next_expected_utc": "2026-12-04T21:05Z",
+ "orders_this_run": 0,
+ "plan": {
+  "date": "2026-12-04",
+  "risk": 0.3,
+  "stale": false
+ },
+ "realized": {
+  "by_year": {
+   "2026": {
+    "lt": {
+     "gains": 0.0,
+     "losses": 0.0,
+     "net": 0.0,
+     "sales": 0
+    },
+    "net": -31.19,
+    "sales": 57,
+    "st": {
+     "gains": 0.26,
+     "losses": -31.45,
+     "net": -31.19,
+     "sales": 57
+    }
+   }
+  },
+  "checked_at": "2026-12-04T20:45:26+00:00",
+  "fills": 140,
+  "last_fill": "2026-11-30T19:45:17.049123Z",
+  "last_sale": "2026-11-30",
+  "lt": {
+   "gains": 0.0,
+   "losses": 0.0,
+   "net": 0.0,
+   "sales": 0
+  },
+  "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
+  "net": -31.19,
+  "reconciliation_residual": -0.0379,
+  "renames": {
+   "BKH": "HZN"
+  },
+  "sales": 57,
+  "since": "2026-08-12",
+  "st": {
+   "gains": 0.26,
+   "losses": -31.45,
+   "net": -31.19,
+   "sales": 57
+  },
+  "state": "ok",
+  "wash_watch": {
+   "cross_account": {
+    "sales": 0,
+    "upper_bound": 0.0
+   },
+   "same_account": {
+    "sales": 5,
+    "upper_bound": -1.77
+   }
+  }
+ },
+ "regime": "risk-off",
+ "sleeves": {
+  "crypto": 0,
+  "hold": 27.72,
+  "index": 115.26,
+  "trade": 38.92
+ },
+ "ts": "2026-12-04T15:45 ET",
+ "vix": 22.1,
+ "vix_live": true,
+ "vs_baseline_pct": -16.69
+}

@@ -1,0 +1,23 @@
+{
+  "regime": "risk-off",
+  "risk_scale": 0.3,
+  "avoid_symbols": [
+    "VST",
+    "IWM",
+    "QQQ",
+    "SPY",
+    "MSFT",
+    "AAPL",
+    "TSLA",
+    "PLTR",
+    "HZN",
+    "SRRK",
+    "VERA"
+  ],
+  "favor_symbols": [],
+  "notes": "Ugly tape into the close \u2014 S&P -1.5%, Nasdaq -2.5% as AI names (NVDA) get dumped on OpenAI growth fears, plus a jobs report that LOST 6k jobs yet a Fed hike still seen next week. VIX jumped to 21.7; whole book deeply red (VST -12.7%, MSFT -11.7%, QQQ -9.8%, IWM -8.6%), so holding risk-off/0.3 and blocking everything into the weekend and Fed.",
+  "journal_entry": "Fri 12/4 17:02: Risk kept getting worse \u2014 VIX 21.7 (from 19.1), Nasdaq -2.5% on AI unwind, payrolls contracted but Fed hike still on tap next week. Book bleeding harder (MSFT -11.7%, VST -12.7%, QQQ -9.8%, IWM -8.6%); only SRRK +13.7% and small greens in HZN/TSLA/VERA. Staying risk-off/0.3, all blocked into next week's Fed meeting.",
+  "date": "2026-12-04",
+  "mode": "INTRADAY",
+  "updated_at": "2026-12-04T17:02 ET"
+}
