@@ -3030,3 +3030,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'AAPL', 'TSLA', 'PLTR', 'HZN', 'SRRK', 'VERA'] | favor: []
 - notes: Jobs report landed ugly — US unexpectedly LOST jobs in November — and futures are falling as an OpenAI growth-worry report revives the AI selloff (Nvidia/Salesforce sliding). With a live Fed-hike bet into next week's meeting and the whole book still deeply underwater, I'm cutting to risk-off/0.3 and blocking the index/high-beta/AI names.
 - journal: Fri 12/4 10:00: Jobs report hit — unexpected payroll loss, unemployment ticked down; futures down, OpenAI/AI payoff fears back (NVDA, CRM red). VIX 19.1. Dropped risk_scale 0.4->0.3, back to risk-off; book still bleeding (VST -11.4%, MSFT -10.4%, QQQ -9.1%, IWM -8.2%). Dropped AAPL from favor on 'overvalued' note. Watching tape post-data and next week's Fed.
+
+### 2026-12-04T17:02 ET — INTRADAY (ok)
+- regime: risk-off | risk_scale: 0.3
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'AAPL', 'TSLA', 'PLTR', 'HZN', 'SRRK', 'VERA'] | favor: []
+- notes: Ugly tape into the close — S&P -1.5%, Nasdaq -2.5% as AI names (NVDA) get dumped on OpenAI growth fears, plus a jobs report that LOST 6k jobs yet a Fed hike still seen next week. VIX jumped to 21.7; whole book deeply red (VST -12.7%, MSFT -11.7%, QQQ -9.8%, IWM -8.6%), so holding risk-off/0.3 and blocking everything into the weekend and Fed.
+- journal: Fri 12/4 17:02: Risk kept getting worse — VIX 21.7 (from 19.1), Nasdaq -2.5% on AI unwind, payrolls contracted but Fed hike still on tap next week. Book bleeding harder (MSFT -11.7%, VST -12.7%, QQQ -9.8%, IWM -8.6%); only SRRK +13.7% and small greens in HZN/TSLA/VERA. Staying risk-off/0.3, all blocked into next week's Fed meeting.
