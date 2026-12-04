@@ -1,7 +1,7 @@
 {
- "arm_a_watch_at": "2026-12-04T11:29",
+ "arm_a_watch_at": "2026-12-04T11:46",
  "dry": false,
- "equity": 359.93,
+ "equity": 360.36,
  "held": [
   "IWM",
   "QQQ",
@@ -9,7 +9,7 @@
  ],
  "hold": 0,
  "holds": [],
- "index": 356.44,
+ "index": 357.21,
  "machine": {
   "guards": {
    "fast_startup": 1,
@@ -91,5 +91,5 @@
  "risk": 0.3,
  "settled": 3.17,
  "trade": 0.0,
- "ts": "2026-12-04T11:34"
+ "ts": "2026-12-04T11:49"
 }
