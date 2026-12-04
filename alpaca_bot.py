@@ -2673,6 +2673,28 @@ if __name__ == "__main__":
             print(f"  fund screen: {len(_refused)} of {len(_syms)} refused: {_refused}")
         except Exception as e:
             print(f"  fund screen: could not read ({type(e).__name__}: {e})")
+        # PORTFOLIO HISTORY + DATED SPY, RAW (2026-12-04), READ-ONLY. review.py compares Arm A's week with SPY's, and its Arm A leg
+        # threw the dates away, so the two legs could cover different days (11-27: "[Arm A: 2 sessions]" for a 4-session week). Before
+        # anchoring both legs to the same dates, this prints what the broker really returns: each daily timestamp, the ET date and time it
+        # lands on, equity and profit_loss, for the same query review.py makes, plus two past weeks (date_end) so a holiday week replays.
+        try:
+            for _q in ("period=1W&timeframe=1D", "period=1W&timeframe=1D&date_end=2026-11-27",
+                       "period=1W&timeframe=1D&date_end=2026-11-20"):
+                _h = alpaca_get("/v2/account/portfolio/history?" + _q) or {}
+                _h = _h if isinstance(_h, dict) else {}
+                print(f"  history {_q}: base_value={_h.get('base_value')} timeframe={_h.get('timeframe')} "
+                      f"keys={sorted(_h)} message={_h.get('message')}")
+                for _ts, _eq, _pl in zip(_h.get("timestamp") or [], _h.get("equity") or [], _h.get("profit_loss") or []):
+                    _d = datetime.fromtimestamp(int(_ts), timezone.utc)
+                    print(f"    {_ts}  utc {_d:%Y-%m-%d %H:%M}  et {_d.astimezone(ET_TZ):%a %Y-%m-%d %H:%M}  equity={_eq}  pl={_pl}")
+            _y = requests.get("https://query2.finance.yahoo.com/v8/finance/chart/SPY?interval=1d&range=1mo",
+                              headers=YF_HEADERS, timeout=10).json()["chart"]["result"][0]
+            _yc = _y["indicators"]["quote"][0]["close"]
+            print("  SPY dated (Yahoo, this runner): " + ", ".join(
+                f"{datetime.fromtimestamp(int(t), timezone.utc).astimezone(ET_TZ):%a %m-%d %H:%M}={c if c is None else round(c, 2)}"
+                for t, c in list(zip(_y.get("timestamp") or [], _yc))[-14:]))
+        except Exception as e:
+            print(f"  history: could not read ({type(e).__name__}: {e})")
         raise SystemExit(0)
 
     # Order-path test: `gh workflow run alpaca-bot.yml -f order_test=true`
