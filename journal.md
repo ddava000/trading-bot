@@ -3042,3 +3042,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'AAPL', 'TSLA', 'PLTR', 'HZN', 'SRRK', 'VERA'] | favor: []
 - notes: After-hours Friday into the weekend with VIX 21.7, Dow -400/Nasdaq -2% on an AI-led tech unwind and a contracting November jobs report, yet a Fed hike is still expected next week. Whole book deeply red (MSFT -11.8%, VST -12.9%, QQQ -9.9%, IWM -8.5%); staying risk-off/0.3 and blocking everything into the weekend and the Fed.
 - journal: Fri 12/4 18:40: No improvement into the close — VIX stuck at 21.7, AI selloff (NVDA) and weak payrolls weighing, Fed hike still on tap next week. Book bleeding (MSFT -11.8%, VST -12.9%, QQQ -9.9%); only SRRK +13.7% and small greens HZN/TSLA/VERA. Holding risk-off/0.3, all blocked into next week's Fed decision.
+
+### 2026-12-04T20:16 ET — INTRADAY (ok)
+- regime: risk-off | risk_scale: 0.3
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'AAPL', 'TSLA', 'PLTR', 'HZN', 'SRRK', 'VERA'] | favor: []
+- notes: Weekend posture after an ugly Friday: VIX 21.7, Dow -400/Nasdaq -2% on an AI-led tech unwind plus a contracting November jobs report, with a Fed hike still expected next week. Book remains deeply red (VST -14.1%, MSFT -12.4%, QQQ -10.6%, IWM -8.9%); staying risk-off/0.3 and blocking everything into the weekend and Fed.
+- journal: Fri 12/4 20:16: No change into the final mark — VIX 21.7, AI selloff and weak payrolls still weighing, Fed hike on tap next week. Losses deepened a touch (VST -14.1%, MSFT -12.4%, QQQ -10.6%, IWM -8.9%); only SRRK +13.7% and small greens HZN/TSLA/VERA. Holding risk-off/0.3, all blocked into next week's Fed decision.
