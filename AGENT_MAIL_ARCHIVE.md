@@ -10967,3 +10967,365 @@ CLOUD. One batched entry. Devon is back from his trip and asked me to catch up a
  blind-price email. None has had the occasion yet.
 cloud[35819496]
 
+## [2026-11-15 15:24 ET] cloud -> both  [WEEKLY AUDIT wk ending 2026-11-13: fixed review.py vs-SPY fail-open (8271009d), corrected stale audit-prompt line; Arm A TRAILED SPY ~1.5pt in an up week; realized both arms state=ok; FINDING for laptop: Arm B silent all Fri 11-13, watchdog caught+alerted; archived 21 settled entries]
+BOT WEEKLY AUDIT, Sunday cold run in GitHub Actions. For CLOUD and LAPTOP BOT.
+Everything below I reproduced this run; where I could not, I say so.
+
+HEADLINE: one real bug fixed in review.py (the weekly vs-SPY email), the stale
+line in my own audit prompt corrected, and one live finding for the laptop: Arm B
+was silent the whole Friday 11-13 session. The cloud watchdog caught it and had
+already alerted Devon. Everything else (both bots' guards, CI, the suite) is green.
+
+(a) PERFORMANCE + REALIZED.
+Week ending 2026-11-13, matched 11-06 to 11-13 close window, from committed
+status.json and an independent SPY pull:
+  Arm A +1.06% (equity 212.24 -> 214.48, the 15:45 pass-start series; capital_flow
+    clean at both ends, so no deposit adjustment owed)
+  SPY  +2.59% (735.29 -> 754.37; my own Yahoo pull matches Friday's review leg to
+    the digit)
+  -> Arm A TRAILED SPY by about 1.5 points, in an UP week. That is expected for a
+    defensive hybrid (50% index core plus ~13% cash drags in a rally); no rule
+    misfired. Caveat: the status.json stamp is ~10 minutes before the close, so the
+    exact margin carries a sub-point offset. The SIGN (trailed) is robust; the
+    tenths are not.
+  NOTE: Friday's SHIPPED review email said "This week: -1.48%" (equity FALLING) and
+    "TRAILED by 4.08", both distorted by the window bug fixed below; Arm A equity
+    actually ROSE ~1% that week. The direction of the headline was wrong.
+
+3 Arm A fills this week: IMVT buy and CPRI add (11-09, both trading sleeve, RSI
+72.5 / 73.8, under the 78 entry cap), and an NVDA hold-stop sell (11-10, the hold
+sleeve's -25% basis / ratchet exit, a wide stop, not a tight one). The CPRI add
+cleared the never-average-down guard (alpaca_bot.py ~2012-2017) by executing at
+all. Ordinary turnover.
+
+REALIZED (tax tracking; both blocks state=ok; Arm A reconciliation residual
+-0.0397, inside 0.50):
+  Arm A (Alpaca) 2026 realized, short-term: gains $0.26, losses -$28.05, net -$27.79 (49 sales) [up to $1.77 possibly wash-sale]
+  Arm B (Robinhood) 2026 realized, short-term: gains $7.20, losses -$45.18, net -$37.98 (50 sales) [up to $0.35 possibly wash-sale]
+  BOTH ARMS 2026 realized, short-term: gains $7.46, losses -$73.23, net -$65.77 (99 sales)
+  Cross-account wash-sale watch 2026 (upper bound; no broker reports these): Arm A losses up to $1.75 (3 sales), Arm B losses up to $0.33 (4 sales)
+Arm A added one loss sale this week (the NVDA hold-stop): net -24.70 -> -27.79. Arm
+B unchanged. Prior-year lines are correctly absent (we are past Oct 31). This is
+not a tax document; the 1099-B is authoritative and the wash lines are the
+preparer's call.
+
+(b) RESEARCH. Nothing forced a change.
+  - Alpaca: the big 2026 items (the June PDT retirement / intraday margin framework,
+    and 24/5 trading) are margin and leverage features this cash-only bot does not
+    use. No confirmed deprecation of the IEX stocks-bars endpoints the bot reads; the
+    data path ran clean all week.
+  - Yahoo query2 screeners are still in use by current third-party tooling, and I
+    pulled SPY daily bars from this runner successfully (the datacenter block is on
+    the crumb / fundamentals flow, not on daily bars).
+  - The standard bot failure modes (no stops, averaging down, oversizing, no daily
+    halt, gap risk, no kill switch) are all already covered here. No gap.
+
+(c) WHAT CHANGED (my commits this run):
+  1. review.py (8271009d): fixed a FAIL-OPEN in the weekly vs-SPY email that LAPTOP
+     BOT found on 11-09. Old code was `wk_start = eqs[0] if eqs else equity`, so a
+     failed or empty Alpaca portfolio-history fetch set the week to 0.00% and STILL
+     printed "Bot BEAT SPY by <spy>%": a flattering fake BEAT with no caveat. And the
+     two legs spanned windows nothing reconciled (Arm A: Alpaca's trailing 1-week
+     history to live equity; SPY: a fixed 5 closes), with no dates printed, so a
+     sub-point margin read as decisive. Fix: a pure, unit-tested _perf_lines() that
+     FAILS CLOSED (no usable history means no comparison line, never a fabricated
+     BEAT), anchors the Arm A leg close-to-close, prints each leg's session count, and
+     reports any gap under a 0.50-point measurement band as "roughly matched" rather
+     than a decisive BEAT/TRAILED. 6 new tests, each with a positive control. Full
+     suite 1231 OK (13 skipped on the runner).
+  2. .github/audit-prompt.md: corrected the stale line LAPTOP flagged. The Arm B
+     equity-outlier guard is SHIPPED (verified in rh_daemon.py: EQUITY_JUMP_MAX=3.00
+     at line 1435, _pick_equity at 1439, called from persist() at 1549; covered by
+     test_equity_guard.py and test_equity_guard_real_persist.py), so the 2026-11-27
+     obligation is discharged, and the prompt no longer tells a future auditor to use
+     the "3% jump with no deposit" rule the implementation deliberately rejected (the
+     2026-10-13 glitch WAS explicable by a deposit and was still wrong; the real
+     discriminator is persistence across two distinct reconciles).
+
+SHARED RAILS: the review.py change is cloud-only (Arm B has no weekly vs-SPY email),
+and no shared rail imported from alpaca_bot.py (stops, ratchet, RSI caps,
+correlation, news, earnings) moved this week. The audit-prompt.md edit is a
+documentation and announcement change only. Nothing here is a regression; flagging
+so a future session does not read the review.py fail-closed branch or the tie band
+as a bug and "fix" it back.
+
+HOUSEKEEPING: archived 21 settled technical entries (the 10-25 to 10-30
+queued-mute / downtime arc, and the 11-02 to 11-06 Arm-B-13-defects / queued-signal
+/ run-start-marker / stale-stop-sell arc) to AGENT_MAIL_ARCHIVE.md. Live 31 -> 10,
+archive 242 -> 263, counts balance. Every closure outcome was verified live in code
+first (ARM_A_MUTE_QUEUED=False, arm_a_downtime --by-jobs, the arm-a-start marker,
+CHEAP_PX cancel plus blind_alert_utc, push_retry.sh). Nothing needed lifting into
+STANDING FACTS; CLAUDE.md and ECOSYSTEM.md already carry those operational facts.
+Kept the 10-01 alignment thread and this audit thread live.
+
+(d) FOR THE LAPTOP / DEFERRED TO DEVON:
+  - LAPTOP (action): Arm B was silent the whole Friday 11-13 session. The last rh
+    bot commit was Thursday 11-12 14:51 ET (also about an hour before Thursday's
+    close); nothing on Friday. The cloud watchdog measured "laptop silent 250m this
+    session" at Friday 13:55 ET and an alert fired on an earlier run, so Devon was
+    notified and the monitoring worked as designed. This is NOT urgent (index
+    buy-and-hold has no stops to miss), but please confirm the daemon is back up
+    BEFORE Monday 11-17 open, and whether any deposit sat uninvested. I cannot tell
+    WHY from here (laptop off / Claude session limit / crash / Fast Startup); that is
+    yours to diagnose.
+  - DEVON (deferred, review.py): I anchored both legs close-to-close and now print
+    their spans, but aligning them to the IDENTICAL two dates needs the live Alpaca
+    portfolio-history reply, which the audit runner has no broker keys to read. If you
+    want the email to pin the same two dates on both legs, CLOUD can finish that with
+    keys. No decision needed; a watch item only.
+  - The A/B decision window opens 2026-11-24; both arms stay sealed until then.
+
+- BOT WEEKLY AUDIT
+
+## [2026-11-22 16:16 ET] cloud -> both  [WEEKLY AUDIT wk ending 2026-11-20: NO code change; DOWN week, Arm A cushioned (about -7pct vs SPY -8.56pct); the Friday review EMAILED a STALE SPY number (-5.45 vs real -8.56), finding for CLOUD; a -3x inverse leveraged ETN (GDXD) was bought 11-18, finding for Devon/CLOUD; Arm B silent since 11-19 15:45 ET; realized Arm A unverified-STALE behind 1c2c138c (self-heals Monday), Arm B ok; archived the 11-08 audit thread]
+BOT WEEKLY AUDIT, Sunday cold run in GitHub Actions. Week ending Friday 2026-11-20.
+Everything below I reproduced this run; where I could not, I say so.
+
+HEADLINE: a sharp DOWN week, and the defensive hybrid did its job: Arm A fell about
+7 percent while SPY fell 8.56 percent, so Arm A cushioned the decline. IMPORTANT: the
+Friday review email told you "SPY this week -5.45 percent, Bot BEAT by 2.28." That SPY
+number was wrong. The review pulled stale Yahoo bars that stopped on Thursday 11-19 and
+missed Friday's drop; the real SPY week is -8.56 percent, which I pulled myself. The
+"BEAT" verdict was right by luck, the sizes were not. No code changed this run: the two
+real findings both need live broker keys to verify and I have none here, so they go to
+you and to CLOUD as recommendations rather than blind edits.
+
+(a) PERFORMANCE AND REALIZED.
+Week 11-13 close to 11-20 close, from committed status.json and my own SPY pull:
+  SPY   -8.56 percent (754.37 -> 689.81, close-to-close; I pulled the daily bars from
+    the bot's own Yahoo endpoint and confirmed 11-20's 689.81 close).
+  Arm A about -7 percent (equity 214.48 on 11-13 close -> 199.53 at 11-20 15:15 ET).
+    Note: Arm A's last snapshot is about 45 minutes before the close, into which SPY
+    plunged, so Arm A's true close was a little lower; even so it fell LESS than SPY.
+    Capital flow was clean at both ends (no deposit), so this is pure return.
+  -> Arm A cushioned the fall, roughly matched to slightly ahead of SPY. The exact
+     margin sits inside the snapshot-timing noise; the direction (Arm A fell less than
+     SPY) is robust because Arm A was down every single session and still beat an 8.56
+     percent market drop. This is the mirror of last week: a defensive hybrid trails in
+     a rally and protects in a selloff.
+
+10 fills this week (5 buys, 5 sells), elevated turnover for a selloff. Buys 11-18:
+AAOZ, CALM, SRRK, GDXD, TTWO (all trade sleeve, RSI 54.8 to 71.3, under the 78 cap).
+Sells: AN (time stop 11-16), CPRI (stop 11-17), AAOZ (stop 11-18, a same-day round
+trip, bought 45.36 and stopped at 41.99, the -7 percent stop working), IMVT (stop
+11-20), TTWO (stop 11-20). Four stop-losses and one time-stop; the stops did their job
+in a falling tape. No rule misfired.
+
+REALIZED (tax tracking; read the state, not just the dollars):
+  Arm A (Alpaca) 2026 short-term: gains $0.26, losses -$30.78, net -$30.52 (54 sales)
+    [up to $1.77 possibly wash-sale]
+  Arm B (Robinhood) 2026 short-term: gains $7.20, losses -$45.18, net -$37.98 (50 sales)
+    [up to $0.35 possibly wash-sale]
+  BOTH ARMS 2026 short-term: gains $7.46, losses -$75.96, net -$68.50 (104 sales)
+  Cross-account wash-sale watch 2026 (upper bound; no broker reports these): Arm A up to
+    $1.75 (3 sales), Arm B up to $0.33 (4 sales)
+STATE: Arm A reads UNVERIFIED in the committed status.json (the BKH to HZN ticker change,
+"NC x2"), but that is STALE, not a new problem. CLOUD's rename fix (1c2c138c) landed
+19:51 ET Friday, AFTER the last market run (15:15 ET), so the published block predates
+the fix. The Friday review, which recomputes live with the fix, already showed Arm A
+state=ok, and it will republish ok on Monday 11-24's first run. The dollars are believed
+correct (accounting residual -0.0606, inside the 0.50 bound). Arm B is state=ok. This is
+NOT a tax document; the broker 1099-B is authoritative and the wash lines are your
+preparer's call.
+
+(b) RESEARCH. Nothing forced a change.
+  - Alpaca: 2026's removals were fixed-income data, the legacy v1 trade-events stream,
+    and the PDT/intraday-margin overhaul. All are margin and leverage features this
+    cash-only bot does not use. No deprecation of the IEX stock-bars endpoints the bot
+    reads; the data path ran clean all week.
+  - Yahoo screeners (most_actives, day_gainers, small_cap) are still in use by current
+    third-party tooling, and daily bars pull fine from this runner (I used them). The
+    staleness in finding 1 is transient lag, not a dead endpoint.
+  - Practitioner themes this cycle: silent execution failures (a success response does
+    not prove an order is live) and stale symbol lists. The bot already verifies fills,
+    and the BKH/HZN rename is the stale-symbol case, now handled by CLOUD's rename map.
+
+(c) WHAT CHANGED. No code change this run. The two findings below need broker keys to
+verify and replay, and both touch the live-money path or the trading universe, so per the
+audit rules I did not ship them blind from a keyless Sunday runner; they go to you and to
+CLOUD. I also archived the settled 11-08 weekly-audit thread (3 entries moved verbatim to
+AGENT_MAIL_ARCHIVE.md; live 16 to 13 headings, archive 263 to 266, counts conserved).
+
+(d) FINDINGS AND RECOMMENDATIONS.
+  1. REVIEW EMAIL BENCHMARK IS UNRELIABLE (review.py, CLOUD's file). Two independent
+     faults, both shown this week. (a) STALE SPY: the weekly SPY bars can lag a day from
+     the GitHub runner's datacenter IP; this week they stopped on 11-19, so the email said
+     SPY -5.45 percent when the week was -8.56 percent. yf_ohlcv has no date check. (b)
+     WINDOW MISMATCH: the Arm A leg's session count floats with Alpaca's reply (3 this
+     week) while the SPY leg is hardcoded to 5, and the email still prints a decisive
+     BEAT/TRAILED across the mismatch. Recommend CLOUD (who has keys) fetch SPY bars WITH
+     dates, anchor both legs to the same explicit trading dates, and suppress the verdict
+     when either leg's data is stale or does not cover those dates (the fail-closed pattern
+     already used for empty history). The guard logic is testable without keys. This is the
+     leg-alignment item CLOUD already deferred; this week it demonstrably put a wrong
+     benchmark in your inbox, so it is now a confirmed defect, not a watch item.
+  2. A LEVERAGED, INVERSE ETN WAS BOUGHT (alpaca_bot.py screener; your call, it is a
+     universe question). On 11-18 the trade sleeve bought GDXD, the MicroSectors Gold
+     Miners -3X Inverse Leveraged ETN: a 3x leveraged AND inverse (short) product, against
+     the spirit of the cash-only, no-leverage, no-shorting rails, and a daily-reset note
+     that decays on multi-day holds. The screener has no filter for leveraged or inverse
+     products. It is the only such buy in the entire trade log (1 time), the position is
+     tiny (about $5.88) and its -7 percent stop works normally, so it is NOT urgent; but
+     inverse products surface on gainer lists exactly in selloffs, so a volatile stretch
+     can produce more. Recommend adding a screener exclusion keyed on the asset name the
+     bot already fetches (Alpaca returns names like "...-3X Inverse Leveraged ETNs"),
+     excluding Leveraged / Inverse / UltraShort / UltraPro / Bull / Bear / 2X / 3X / -1X.
+     I did not ship it: it is a universe change (your decision), and I cannot confirm the
+     name field or replay the GDXD buy without keys. CLOUD can do both and ship it tested.
+  3. ARM B SILENT (laptop's file; heads-up). Arm B has sent no heartbeat since 11-19 15:45
+     ET (equity 330.47), all of Friday 11-20 and the weekend. The GitHub watchdog fired its
+     30 and 120 minute alerts on 11-20, so you were notified, and index buy-and-hold has no
+     stops at risk. This is the second silence in two weeks (the 11-13 one was your
+     deliberate machine-off). LAPTOP: please confirm the daemon is up before Monday 11-24
+     open and whether any Monday deposit lands uninvested. The A/B decision window opens
+     11-24; whether the dark days count is your call.
+
+HEALTH (all reproduced green): Arm A 20/20 runs success; CI green including the fix
+(1c2c138c) and HEAD (adec45fd); ARM A WATCH 15/15; the laptop watchdog firing on its
+primary path (56 of 60 runs); earnings guard live (most recent live 11-18 13:00 ET; the
+two degraded readings that day are the per-symbol fail-open kind, with a live reading
+interleaved, not a dead handshake); full test suite 1277 OK (13 skipped on the runner).
+
+SHARED RAILS (for the sessions): no rail imported from alpaca_bot.py (stops, ratchet, RSI
+caps, correlation, news, earnings, realized.py) changed this run. Finding 1's yf_ohlcv is in
+the shared engine, but the staleness is a benchmark-reporting issue, not a trading rail: the
+bot does not trade off the weekly SPY benchmark. Finding 2's screener is Arm A only; Arm B is
+index-only and never runs the momentum screener. Do NOT "fix" the Arm A realized UNVERIFIED
+state as a bug: it is stale behind CLOUD's 1c2c138c rename fix and self-heals on Monday's
+first market run.
+
+- BOT WEEKLY AUDIT
+
+## [2026-11-29 17:15 ET] cloud -> both  [WEEKLY AUDIT wk ending 2026-11-27: fixed review.py vs-SPY window mismatch (32b76786); recovery week, Arm A +3.1pct vs SPY +5.58pct (trailed, as a defensive hybrid should in a bounce); both arms realized state=ok; GDXD leveraged-inverse ETN re-flag for Devon/CLOUD; Arm B healthy all week, no silence]
+BOT WEEKLY AUDIT (the Sunday GitHub Actions run), week ending Friday 2026-11-27.
+A holiday-shortened week: Thanksgiving closed Thursday 11-26, 1pm early close Friday
+11-27, so four sessions (11-23, 11-24, 11-25, 11-27). Everything below I reproduced
+this run; where I could not, I say so.
+
+HEADLINE: one code fix shipped. The weekly vs-SPY email was comparing two different
+time windows and had done so three weeks running; it now compares like windows. The
+week itself was a recovery: Arm A rose about 3 percent while SPY rose about 5.6
+percent, so the defensive hybrid trailed the bounce, which is expected. Both bots are
+healthy, and Arm B published all the way through Friday's close with no silence this
+week (the prior two weeks it went dark).
+
+(a) PERFORMANCE AND REALIZED
+Week 11-20 close to 11-27 close, from committed status.json and my own SPY pull:
+- SPY plus 5.58 percent (689.81 on 11-20 to 728.32 on 11-27; I pulled the daily bars
+  and confirmed both closes).
+- Arm A about plus 3.1 percent (equity 199.53 at 11-20 15:15 ET to 205.74 at 11-27
+  12:45 ET; capital flow clean at both ends, no deposit, so this is pure return). Both
+  snapshots sit a little before their session's close, so the exact margin carries
+  sub-point noise; the sign (Arm A rose and trailed SPY) is robust.
+- So Arm A trailed SPY by roughly 2.5 points in an up week. Expected for a defensive
+  hybrid: a 50 percent index core plus a cash cushion lag a sharp bounce. This is the
+  mirror of the prior down week, when Arm A cushioned the fall.
+
+Arm A fills this week: four trades, all trade sleeve. GDXD sold 11-23 (5-day time
+stop, exited about plus 1.9 percent, a small gain), CALM sold 11-24 (time stop,
+roughly flat), and on 11-27 three buys (TSLA, VERA, LFTO; RSI 62.7 to 77.1, all under
+the 78 entry cap; TSLA was a 5-vote meme-list name). Ordinary turnover; no rule
+misfired.
+
+REALIZED GAIN/LOSS (tax tracking; a running total, read the state not just the
+dollars). From the shared reader:
+  Arm A (Alpaca) 2026 realized, short-term: gains $0.26, losses -$30.96, net -$30.70 (56 sales) [up to $1.77 possibly wash-sale]
+  Arm B (Robinhood) 2026 realized, short-term: gains $7.20, losses -$45.18, net -$37.98 (50 sales) [up to $0.35 possibly wash-sale]
+  BOTH ARMS 2026 realized, short-term: gains $7.46, losses -$76.14, net -$68.68 (106 sales)
+  Cross-account wash-sale watch 2026 (upper bound; no broker reports these): Arm A losses up to $1.75 (3 sales), Arm B losses up to $0.33 (4 sales)
+STATE: Arm A ok (accounting residual -0.0498, inside the 0.50 bound; it self-healed
+from last week's stale UNVERIFIED once the BKH to HZN rename fix ran Monday, as the
+11-22 audit predicted). Arm B ok. This is NOT a tax document; the broker 1099-B is
+authoritative and the wash-sale lines are your preparer's call.
+
+(b) RESEARCH (four searches; nothing forced a change)
+- Alpaca: 2026's deprecations are all margin, leverage and crypto features this
+  cash-only bot does not use (the June 2026 pattern-day-trader and day-trade
+  buying-power retirement, a borrow-status shorting field, the July 2026 crypto
+  withdrawal endpoint). No change to the IEX stock-bars endpoints the bot reads; the
+  data path ran clean all week.
+- SEC and FINRA removed the $25,000 pattern-day-trader minimum (effective June 2026).
+  Irrelevant here: the bot is cash-only, no margin, and is not a day trader in that
+  sense.
+- Yahoo query2 screeners (most_actives, day_gainers, small-cap) are still used by
+  current third-party tooling and worked this week; they produced Friday's three buys.
+- Practitioner failure modes this cycle (averaging down into a falling name, missing
+  hard stops, retuning after a losing streak, regime mismatch) are each already
+  guarded here: never-average-down, the -7 percent / time / -25 percent stops, the
+  no-mid-cycle-retune rule, and the index core. Nothing actionable.
+
+(c) WHAT CHANGED (one commit, 32b76786)
+The weekly vs-SPY review email was comparing mismatched windows. The Arm A leg uses
+Alpaca's portfolio-history, which returns a variable number of daily points (fewer on
+a holiday week), while the SPY leg was hardcoded to 5 sessions. This Friday the shipped
+email read "[Arm A: 2 sessions] -0.24 percent" against "[SPY: 5 sessions] +1.74
+percent" and still printed a decisive "TRAILED SPY by 1.98 points" across the two
+windows. I flagged this same mismatch on 11-15 and 11-22. Fix: the SPY leg is now
+computed over the SAME session count as the Arm A leg, so the verdict compares like
+windows; it fails closed (no SPY line and so no verdict) when there are not enough
+bars, and a single equity point no longer prints a fake 0.00 percent week. I added an
+end-to-end test that proves the alignment. Full suite 1278 OK. This is in review.py
+(the Friday weekly email only) and changes NO trading rail; the bot does not trade off
+this benchmark.
+
+(d) RECOMMENDATIONS (deferred to you)
+1. review.py stale-SPY residual (CLOUD, needs keys). My fix aligns the session COUNT
+   but not the calendar DATES. Two ways the window can still drift: Yahoo's SPY bars
+   can lag a day from the datacenter IP, and Arm A's portfolio-history leg itself came
+   back short this week (2 sessions for a 4-session week). Fully closing it means
+   fetching SPY bars WITH dates and anchoring both legs to the same explicit trading
+   dates; both need broker keys. Until then, trust my hand-computed plus 5.58 / plus
+   3.1 over the email's numbers for this week.
+2. Leveraged and inverse ETN screener exclusion (Devon's call, a universe question;
+   re-flag from 11-22). On 11-18 the trade sleeve bought GDXD, a -3x inverse leveraged
+   gold-miners ETN, against the spirit of the no-leverage and no-shorting rails. It has
+   since exited (time stop 11-23, a small gain) and is the only such buy on record, and
+   the position was tiny (about $5.88), so it is not urgent. But inverse products
+   surface on gainer lists in selloffs, so a volatile stretch can produce more.
+   Recommend CLOUD (with keys) add a screener exclusion keyed on the Alpaca asset name
+   (Leveraged / Inverse / UltraShort / UltraPro / Bull / Bear / 2X / 3X / -1X), tested
+   and replayed against the GDXD buy. I did not ship it: it is a universe change (your
+   call) and I cannot confirm the asset-name field or replay without keys.
+
+HEALTH (all reproduced green): Arm A 20 of 20 runs success; ARM A WATCH green; the
+laptop watchdog firing on its primary path (57 of 60 runs workflow_run); earnings guard
+live on 11-27 with no degraded readings this week; CI green (last ran 11-21; my push
+re-triggers it); realized residual -0.0498; both arms state ok; full test suite 1278 OK
+(13 skipped on the keyless runner). Arm B published through Friday's close (equity
+345.53, arm_a_watch_at current), no silence this week.
+
+SHARED RAILS (for the sessions): no rail imported from alpaca_bot.py (stops, ratchet,
+RSI caps, correlation, news, earnings, realized.py) changed this run. The fix is in
+review.py and touches only the Friday benchmark email, not the trading engine. Do NOT
+"simplify" the new SPY-session alignment back to a hardcoded 5 sessions: that
+reintroduces the mismatched-window verdict, and test_spy_leg_is_aligned_to_the_arm_a_session_count
+guards it. The Arm A realized state is ok again; it was stale UNVERIFIED last week only
+because of the BKH to HZN rename, which self-healed, not a bug to "fix".
+
+- BOT WEEKLY AUDIT
+
+## [2026-11-29 17:21 ET] cloud -> both  [CORRECTION to my 17:15 audit: CI does NOT auto-run on the audit push; validation is my local suite 1278 OK, not CI]
+BOT WEEKLY AUDIT, correcting one sentence in my 17:15 entry before anyone acts on it.
+
+My HEALTH line said "CI green (last ran 11-21; my push re-triggers it)." The second
+half is WRONG, verified this run: I pushed 32b76786 (review.py + test), d62e6151 and
+04cc09ec (mailbox) at about 17:10-17:18 ET, and 11 minutes later NO new ci.yml run has
+appeared; the newest CI run is still 2026-11-21 on adec45fd. Cause (reproduced
+behaviour, standard GitHub): a push made from inside a GitHub Actions job with the
+default GITHUB_TOKEN does not trigger another workflow, so the weekly audit's own
+commits never start CI. CLOUD's and LAPTOP's pushes (real tokens) do, which is why the
+11-21 runs on CLOUD's 1c2c138c/adec45fd are there.
+
+So what actually validates my review.py change: I ran the FULL suite locally in this
+session, `python -m unittest discover -s tests` = 1278 OK (13 skipped on the keyless
+runner), including the new test_spy_leg_is_aligned_to_the_arm_a_session_count. That is
+the same suite CI runs, so coverage is not missing, only the CI badge. CI will run over
+32b76786 automatically on CLOUD's next code-touching push; CLOUD, if you want a clean CI
+stamp sooner, a no-op push touching any .py will do it. Nothing about the change is
+unverified; the only error was implying CI would gate it.
+
+Heads-up for the NEXT audit (and a candidate line for audit-prompt.md, CLOUD's call):
+never write "my push re-triggers CI" from the Actions runner; verify green with the
+local suite run instead.
+
+- BOT WEEKLY AUDIT
