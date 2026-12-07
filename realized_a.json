@@ -1309,12 +1309,37 @@
    "sale": "75b5ad2d-1ba1-40e2-b300-fa8a921b7a38",
    "symbol": "VERA",
    "term": "ST"
+  },
+  {
+   "basis": 5.9,
+   "close_date": "2026-12-07",
+   "close_fill": 143,
+   "gain": 0.254196,
+   "open_date": "2026-10-07",
+   "open_fill": 89,
+   "proceeds": 6.154196,
+   "qty": 0.077735908,
+   "sale": "36bb7a23-4545-46db-b8d7-b17ca3cbc249",
+   "symbol": "HZN",
+   "term": "ST"
+  },
+  {
+   "basis": 5.15,
+   "close_date": "2026-12-07",
+   "close_fill": 143,
+   "gain": 0.094195,
+   "open_date": "2026-10-21",
+   "open_fill": 107,
+   "proceeds": 5.244195,
+   "qty": 0.06624135,
+   "sale": "36bb7a23-4545-46db-b8d7-b17ca3cbc249",
+   "symbol": "HZN",
+   "term": "ST"
   }
  ],
  "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
  "note": "NOT a tax document. The broker 1099-B is authoritative. Wash-sale figures are an UPPER BOUND for a tax preparer to judge, not an adjustment.",
  "open": {
-  "HZN": 0.143977258,
   "IWM": 0.137264116,
   "MSFT": 0.025130111,
   "PLTR": 0.042013208,
@@ -1333,18 +1358,18 @@
      "net": 0.0,
      "sales": 0
     },
-    "net": -32.37,
-    "sales": 60,
+    "net": -32.02,
+    "sales": 61,
     "st": {
-     "gains": 0.26,
+     "gains": 0.61,
      "losses": -32.63,
-     "net": -32.37,
-     "sales": 60
+     "net": -32.02,
+     "sales": 61
     }
    }
   },
-  "fills": 143,
-  "last_fill": "2026-12-07T15:07:29.444625Z",
+  "fills": 144,
+  "last_fill": "2026-12-07T20:30:28.324626Z",
   "last_sale": "2026-12-07",
   "lt": {
    "gains": 0.0,
@@ -1353,18 +1378,18 @@
    "sales": 0
   },
   "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
-  "net": -32.37,
-  "reconciliation_residual": -0.0513,
+  "net": -32.02,
+  "reconciliation_residual": -0.0497,
   "renames": {
    "BKH": "HZN"
   },
-  "sales": 60,
+  "sales": 61,
   "since": "2026-08-12",
   "st": {
-   "gains": 0.26,
+   "gains": 0.61,
    "losses": -32.63,
-   "net": -32.37,
-   "sales": 60
+   "net": -32.02,
+   "sales": 61
   },
   "state": "ok",
   "wash_watch": {
