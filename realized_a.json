@@ -1270,12 +1270,37 @@
    "sale": "1ca9e4be-cde2-47f4-a502-a4f0cbf6e390",
    "symbol": "LFTO",
    "term": "ST"
+  },
+  {
+   "basis": 6.02,
+   "close_date": "2026-12-07",
+   "close_fill": 140,
+   "gain": -0.058725,
+   "open_date": "2026-11-30",
+   "open_fill": 139,
+   "proceeds": 5.961274,
+   "qty": 0.01698243,
+   "sale": "cfe40ec4-b15f-45fc-a5b3-bddbd8c29557",
+   "symbol": "AAPL",
+   "term": "ST"
+  },
+  {
+   "basis": 6.95,
+   "close_date": "2026-12-07",
+   "close_fill": 141,
+   "gain": -0.623833,
+   "open_date": "2026-11-27",
+   "open_fill": 135,
+   "proceeds": 6.326167,
+   "qty": 0.017414792,
+   "sale": "794cef3d-b766-4d13-b629-de3b044b0477",
+   "symbol": "TSLA",
+   "term": "ST"
   }
  ],
  "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
  "note": "NOT a tax document. The broker 1099-B is authoritative. Wash-sale figures are an UPPER BOUND for a tax preparer to judge, not an adjustment.",
  "open": {
-  "AAPL": 0.01698243,
   "HZN": 0.143977258,
   "IWM": 0.137264116,
   "MSFT": 0.025130111,
@@ -1283,7 +1308,6 @@
   "QQQ": 0.058331282,
   "SPY": 0.053798739,
   "SRRK": 0.129477503,
-  "TSLA": 0.017414792,
   "VERA": 0.202438597,
   "VST": 0.069801133
  },
@@ -1297,19 +1321,19 @@
      "net": 0.0,
      "sales": 0
     },
-    "net": -31.19,
-    "sales": 57,
+    "net": -31.87,
+    "sales": 59,
     "st": {
      "gains": 0.26,
-     "losses": -31.45,
-     "net": -31.19,
-     "sales": 57
+     "losses": -32.13,
+     "net": -31.87,
+     "sales": 59
     }
    }
   },
-  "fills": 140,
-  "last_fill": "2026-11-30T19:45:17.049123Z",
-  "last_sale": "2026-11-30",
+  "fills": 142,
+  "last_fill": "2026-12-07T14:45:28.504255Z",
+  "last_sale": "2026-12-07",
   "lt": {
    "gains": 0.0,
    "losses": 0.0,
@@ -1317,18 +1341,18 @@
    "sales": 0
   },
   "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
-  "net": -31.19,
-  "reconciliation_residual": -0.0379,
+  "net": -31.87,
+  "reconciliation_residual": -0.0553,
   "renames": {
    "BKH": "HZN"
   },
-  "sales": 57,
+  "sales": 59,
   "since": "2026-08-12",
   "st": {
    "gains": 0.26,
-   "losses": -31.45,
-   "net": -31.19,
-   "sales": 57
+   "losses": -32.13,
+   "net": -31.87,
+   "sales": 59
   },
   "state": "ok",
   "wash_watch": {
