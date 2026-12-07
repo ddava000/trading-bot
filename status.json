@@ -1,34 +1,34 @@
 {
  "acct": "8736",
- "as_of_utc": "2026-12-07T15:00Z",
+ "as_of_utc": "2026-12-07T15:15Z",
  "baseline": {
   "equity": 247.91,
   "set": "2026-08-24T09:45 ET (first session after the strategy swap)"
  },
  "bot": "alpaca-cloud",
  "capital_flow": {
-  "checked_at": "2026-12-07T15:00:27+00:00",
+  "checked_at": "2026-12-07T15:15:25+00:00",
   "events": [],
   "how_to_use": "state=clean means start_equity is a complete basis. contaminated means subtract net before computing Arm A return. unknown means the check FAILED and Arm A's basis is UNVERIFIED -- do not read it as clean.",
   "net": 0.0,
   "state": "clean",
   "window_opened": "2026-08-24"
  },
- "cash": 36.91,
+ "cash": 43.35,
  "crypto_enabled": true,
- "day_pnl": -2.59,
+ "day_pnl": -2.69,
  "earnings_guard": "unknown",
- "equity": 203.87,
+ "equity": 203.77,
  "halted": false,
  "holds_pct_vs_basis": {
   "MSFT": -10.6,
-  "PLTR": -4.7,
-  "VST": -15.5
+  "PLTR": -4.1,
+  "VST": -15.4
  },
  "market_open": true,
  "mode": "LIVE",
  "monitor_note": "Down ONLY if current UTC is >45 min past next_expected_utc. An old ts outside market hours (nights/weekends/holidays) is normal, not a failure.",
- "next_expected_utc": "2026-12-07T15:20Z",
+ "next_expected_utc": "2026-12-07T15:35Z",
  "orders_this_run": 0,
  "plan": {
   "date": "2026-12-07",
@@ -44,19 +44,19 @@
      "net": 0.0,
      "sales": 0
     },
-    "net": -31.87,
-    "sales": 59,
+    "net": -32.37,
+    "sales": 60,
     "st": {
      "gains": 0.26,
-     "losses": -32.13,
-     "net": -31.87,
-     "sales": 59
+     "losses": -32.63,
+     "net": -32.37,
+     "sales": 60
     }
    }
   },
-  "checked_at": "2026-12-07T15:00:27+00:00",
-  "fills": 142,
-  "last_fill": "2026-12-07T14:45:28.504255Z",
+  "checked_at": "2026-12-07T15:15:26+00:00",
+  "fills": 143,
+  "last_fill": "2026-12-07T15:07:29.444625Z",
   "last_sale": "2026-12-07",
   "lt": {
    "gains": 0.0,
@@ -65,18 +65,18 @@
    "sales": 0
   },
   "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
-  "net": -31.87,
-  "reconciliation_residual": -0.0553,
+  "net": -32.37,
+  "reconciliation_residual": -0.0513,
   "renames": {
    "BKH": "HZN"
   },
-  "sales": 59,
+  "sales": 60,
   "since": "2026-08-12",
   "st": {
    "gains": 0.26,
-   "losses": -32.13,
-   "net": -31.87,
-   "sales": 59
+   "losses": -32.63,
+   "net": -32.37,
+   "sales": 60
   },
   "state": "ok",
   "wash_watch": {
@@ -93,12 +93,12 @@
  "regime": "risk-off",
  "sleeves": {
   "crypto": 0,
-  "hold": 27.66,
-  "index": 114.16,
-  "trade": 25.14
+  "hold": 27.71,
+  "index": 114.14,
+  "trade": 18.58
  },
- "ts": "2026-12-07T10:00 ET",
+ "ts": "2026-12-07T10:15 ET",
  "vix": 23.0,
  "vix_live": true,
- "vs_baseline_pct": -17.76
+ "vs_baseline_pct": -17.8
 }

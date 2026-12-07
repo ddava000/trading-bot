@@ -1296,6 +1296,19 @@
    "sale": "794cef3d-b766-4d13-b629-de3b044b0477",
    "symbol": "TSLA",
    "term": "ST"
+  },
+  {
+   "basis": 6.94,
+   "close_date": "2026-12-07",
+   "close_fill": 142,
+   "gain": -0.504072,
+   "open_date": "2026-11-27",
+   "open_fill": 136,
+   "proceeds": 6.435928,
+   "qty": 0.202438597,
+   "sale": "75b5ad2d-1ba1-40e2-b300-fa8a921b7a38",
+   "symbol": "VERA",
+   "term": "ST"
   }
  ],
  "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
@@ -1308,7 +1321,6 @@
   "QQQ": 0.058331282,
   "SPY": 0.053798739,
   "SRRK": 0.129477503,
-  "VERA": 0.202438597,
   "VST": 0.069801133
  },
  "source": "alpaca live /v2/account/activities FILL since 2026-01-01",
@@ -1321,18 +1333,18 @@
      "net": 0.0,
      "sales": 0
     },
-    "net": -31.87,
-    "sales": 59,
+    "net": -32.37,
+    "sales": 60,
     "st": {
      "gains": 0.26,
-     "losses": -32.13,
-     "net": -31.87,
-     "sales": 59
+     "losses": -32.63,
+     "net": -32.37,
+     "sales": 60
     }
    }
   },
-  "fills": 142,
-  "last_fill": "2026-12-07T14:45:28.504255Z",
+  "fills": 143,
+  "last_fill": "2026-12-07T15:07:29.444625Z",
   "last_sale": "2026-12-07",
   "lt": {
    "gains": 0.0,
@@ -1341,18 +1353,18 @@
    "sales": 0
   },
   "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
-  "net": -31.87,
-  "reconciliation_residual": -0.0553,
+  "net": -32.37,
+  "reconciliation_residual": -0.0513,
   "renames": {
    "BKH": "HZN"
   },
-  "sales": 59,
+  "sales": 60,
   "since": "2026-08-12",
   "st": {
    "gains": 0.26,
-   "losses": -32.13,
-   "net": -31.87,
-   "sales": 59
+   "losses": -32.63,
+   "net": -32.37,
+   "sales": 60
   },
   "state": "ok",
   "wash_watch": {
