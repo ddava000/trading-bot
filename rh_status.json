@@ -1,10 +1,7 @@
 {
- "arm_a_watch_at": "2026-12-07T13:50",
- "broker_total_value_delta": 10.29,
- "broker_total_value_held_back": 373.64,
+ "arm_a_watch_at": "2026-12-07T14:07",
  "dry": false,
- "equity": 363.35,
- "equity_source": "computed (broker_total_value held back)",
+ "equity": 363.31,
  "held": [
   "IWM",
   "QQQ",
@@ -88,5 +85,5 @@
    }
   }
  },
- "ts": "2026-12-07T13:53"
+ "ts": "2026-12-07T14:08"
 }
