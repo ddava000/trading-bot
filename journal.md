@@ -3072,3 +3072,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'AAPL', 'TSLA', 'PLTR', 'HZN', 'SRRK', 'VERA'] | favor: []
 - notes: VIX holding elevated at 23.3 with a Fed rate hike expected this week, chips/Nvidia and Tesla selling off and Nasdaq -1%; book deeply red (QQQ -10.4%, VST -11.9%, MSFT -9.9%, IWM -9.8%). Staying risk-off/0.3 and blocking all names into the Fed.
 - journal: Tue 12/8 01:49: No material change from overnight — VIX steady at 23.3, AI/chip and Tesla weakness persists, Fed decision still ahead this week. Losses little changed; only SRRK green (+12.2%). Holding risk-off/0.3, everything blocked until the Fed is behind us.
+
+### 2026-12-08T19:39 ET — INTRADAY (ok)
+- regime: risk-off | risk_scale: 0.3
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR', 'SRRK', 'AAPL', 'TSLA'] | favor: []
+- notes: Tape bounced (Dow +300 snapping a 3-day slide, software/cyber led) and VIX eased to 21.8, but the Fed meeting is underway with a rate decision Wednesday — the key event risk is still directly ahead. Book remains broadly red (QQQ -10.8%, VST -11.4%, IWM -10.5%); staying risk-off/0.3 and blocking names into the decision.
+- journal: Tue 12/8 19:39: Relief rally — Dow +300, Nasdaq/S&P higher, VIX down to 21.8 from 23.3, SRRK still green (+8%). But Fed decision lands tomorrow, so I'm holding risk-off/0.3 and keeping everything blocked until it's out of the way. Watching the Fed outcome and whether the bounce holds.
