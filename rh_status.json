@@ -1,8 +1,7 @@
 {
- "arm_a_watch_at": "2026-12-08T10:12",
+ "arm_a_watch_at": "2026-12-08T10:29",
  "dry": false,
- "equity": 364.42,
- "equity_source": "broker_total_value",
+ "equity": 363.68,
  "held": [
   "IWM",
   "QQQ",
@@ -86,6 +85,5 @@
    }
   }
  },
- "ts": "2026-12-08T10:16",
- "unsettled_excluded_from_buying_power": 1.0
+ "ts": "2026-12-08T10:31"
 }
