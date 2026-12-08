@@ -15,9 +15,9 @@
     "VERA"
   ],
   "favor_symbols": [],
-  "notes": "VIX elevated at 23.3 with Dow -300/Nasdaq -1% on Nvidia and Tesla selling off, and a Fed rate decision this week; book still deeply red across the board (QQQ -10.9%, MSFT -10%, VST -12.7%, IWM -10.1%). Staying risk-off at 0.3 and blocking all names into the Fed.",
-  "journal_entry": "Mon 12/7 22:23: VIX edged up to 23.3, tape still ugly with chip/Tesla weakness, Fed decision looming this week. Losses persist (QQQ -10.9%, VST -12.7%, IWM -10.1%); only SRRK green (+12.2%). Holding risk-off/0.3 and blocking everything until the Fed is out of the way.",
-  "date": "2026-12-07",
-  "mode": "INTRADAY",
-  "updated_at": "2026-12-07T22:23 ET"
+  "notes": "VIX still elevated at 23.3 with a Fed rate hike expected this week, chips (Nvidia) and Tesla selling off and Nasdaq -1%; book remains deeply red (QQQ -10.6%, VST -12.3%, MSFT -9.9%, IWM -9.9%). Staying risk-off/0.3 and blocking all names into the Fed.",
+  "journal_entry": "Tue 12/8 00:32: No material change \u2014 VIX holding 23.3, AI/chip weakness and Tesla selloff continue, Fed hike still looming this week. Losses persist (QQQ -10.6%, VST -12.3%, IWM -9.9%); only SRRK green (+12.2%). Holding risk-off/0.3, everything blocked until the Fed is out of the way.",
+  "date": "2026-12-08",
+  "mode": "MORNING",
+  "updated_at": "2026-12-08T00:32 ET"
 }
