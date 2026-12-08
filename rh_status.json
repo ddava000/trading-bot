@@ -1,5 +1,5 @@
 {
- "arm_a_watch_at": "2026-12-08T12:02",
+ "arm_a_watch_at": "2026-12-08T12:18",
  "dry": false,
  "equity": 362.63,
  "equity_source": "broker_total_value",
@@ -86,6 +86,6 @@
    }
   }
  },
- "ts": "2026-12-08T12:03",
- "unsettled_excluded_from_buying_power": -0.76
+ "ts": "2026-12-08T12:18",
+ "unsettled_excluded_from_buying_power": -0.53
 }
