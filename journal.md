@@ -3066,3 +3066,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'AAPL', 'TSLA', 'PLTR', 'HZN', 'SRRK', 'VERA'] | favor: []
 - notes: VIX still elevated at 23.3 with a Fed rate hike expected this week, chips (Nvidia) and Tesla selling off and Nasdaq -1%; book remains deeply red (QQQ -10.6%, VST -12.3%, MSFT -9.9%, IWM -9.9%). Staying risk-off/0.3 and blocking all names into the Fed.
 - journal: Tue 12/8 00:32: No material change — VIX holding 23.3, AI/chip weakness and Tesla selloff continue, Fed hike still looming this week. Losses persist (QQQ -10.6%, VST -12.3%, IWM -9.9%); only SRRK green (+12.2%). Holding risk-off/0.3, everything blocked until the Fed is out of the way.
+
+### 2026-12-08T01:49 ET — MORNING (ok)
+- regime: risk-off | risk_scale: 0.3
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'AAPL', 'TSLA', 'PLTR', 'HZN', 'SRRK', 'VERA'] | favor: []
+- notes: VIX holding elevated at 23.3 with a Fed rate hike expected this week, chips/Nvidia and Tesla selling off and Nasdaq -1%; book deeply red (QQQ -10.4%, VST -11.9%, MSFT -9.9%, IWM -9.8%). Staying risk-off/0.3 and blocking all names into the Fed.
+- journal: Tue 12/8 01:49: No material change from overnight — VIX steady at 23.3, AI/chip and Tesla weakness persists, Fed decision still ahead this week. Losses little changed; only SRRK green (+12.2%). Holding risk-off/0.3, everything blocked until the Fed is behind us.
