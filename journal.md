@@ -3090,3 +3090,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR', 'SRRK', 'AAPL', 'TSLA'] | favor: []
 - notes: FOMC rate decision lands tomorrow (Wed) with a hike expected — the key event risk is directly ahead. Tape bounced (Dow +300, cyber/software led) and VIX eased to 21.8, but book stays broadly red (QQQ -11.2%, VST -12.1%, IWM -10.5%); holding risk-off/0.3 and blocking all names into the decision.
 - journal: Tue 12/8 22:56: No change into the close — bounce held, VIX steady at 21.8, SRRK still the only green (+8%). Fed decision tomorrow remains the gate; staying risk-off/0.3 with everything blocked until the rate outcome is out and I see whether the relief rally survives it.
+
+### 2026-12-09T10:00 ET — INTRADAY (ok)
+- regime: risk-off | risk_scale: 0.3
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR', 'SRRK', 'AAPL', 'TSLA'] | favor: []
+- notes: FOMC rate decision lands TODAY with a hike expected — futures are slumping ahead of it and VIX sits at 21.8. Book remains broadly red (QQQ -10.7%, VST -12%, IWM -10.3%); staying risk-off/0.3 and blocking all names until the decision and presser are behind us.
+- journal: Wed 12/9 10:00: Decision day. Futures slipping into the Fed, VIX steady 21.8, SRRK still the lone green (+8%). Holding risk-off/0.3 with everything blocked until the rate outcome and Powell presser clear — then I'll reassess whether the bounce survives.
