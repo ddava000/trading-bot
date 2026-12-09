@@ -1,13 +1,15 @@
 {
- "arm_a_watch_at": "2026-12-08T15:50",
+ "arm_a_watch_at": "2026-12-09T09:45",
  "dry": false,
- "equity": 364.77,
+ "equity": 366.41,
  "held": [
   "IWM",
   "QQQ",
   "SPY"
  ],
+ "hold": 0,
  "holds": [],
+ "index": 366.25,
  "machine": {
   "guards": {
    "fast_startup": 1,
@@ -22,7 +24,7 @@
    "sleep_in_progress": 6
   }
  },
- "orders_today": 1,
+ "orders_today": 0,
  "positions": {
   "IWM": 0.443407,
   "QQQ": 0.188632,
@@ -85,5 +87,9 @@
    }
   }
  },
- "ts": "2026-12-08T15:51"
+ "regime": "risk-off",
+ "risk": 0.3,
+ "settled": 0.11,
+ "trade": 0.0,
+ "ts": "2026-12-09T09:45"
 }
