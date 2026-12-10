@@ -3096,3 +3096,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR', 'SRRK', 'AAPL', 'TSLA'] | favor: []
 - notes: FOMC rate decision lands TODAY with a hike expected — futures are slumping ahead of it and VIX sits at 21.8. Book remains broadly red (QQQ -10.7%, VST -12%, IWM -10.3%); staying risk-off/0.3 and blocking all names until the decision and presser are behind us.
 - journal: Wed 12/9 10:00: Decision day. Futures slipping into the Fed, VIX steady 21.8, SRRK still the lone green (+8%). Holding risk-off/0.3 with everything blocked until the rate outcome and Powell presser clear — then I'll reassess whether the bounce survives.
+
+### 2026-12-09T23:24 ET — INTRADAY (ok)
+- regime: risk-off | risk_scale: 0.3
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR', 'SRRK', 'AAPL', 'TSLA'] | favor: []
+- notes: Fed hiked as expected and signaled MORE hikes into '27 — hawkish; market closed flat and VIX eased only slightly to 20.7. CPI lands tomorrow (Thu), so another macro landmine is directly ahead; book still broadly red (QQQ -10.7%, IWM -10.1%, MSFT -11%). Holding risk-off/0.3 with everything blocked.
+- journal: Wed 12/9 23:24: Fed decision out — hawkish hike with more flagged for '27, S&P flat, VIX ticked to 20.7. No relief, and CPI tomorrow is the next gate. Staying risk-off/0.3, all names blocked; will reassess after the CPI print.
