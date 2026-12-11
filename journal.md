@@ -3114,3 +3114,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR', 'SRRK', 'AAPL', 'TSLA'] | favor: []
 - notes: CPI inflation report lands TODAY on top of a hawkish Fed that flagged more hikes into '27, with Nasdaq futures down over 1% amid an NVDA-led AI rout and shutdown risk. VIX 20.7, book broadly red (QQQ -10.5%, IWM -10.1%, MSFT -10.8%); holding risk-off/0.3 with all names blocked until the print clears.
 - journal: Thu 12/10 03:10: No change from 01:53 brief — still pre-CPI, futures weak, AI tape heavy, shutdown looming. VIX steady 20.7, SRRK lone green (+5.9%). Risk-off/0.3, everything blocked; reassess after CPI print and the open.
+
+### 2026-12-11T01:59 ET — MORNING (ok)
+- regime: risk-off | risk_scale: 0.3
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR'] | favor: []
+- notes: Thursday's broad sell-off rocked indexes, VIX jumped to 26.2, and AI/Fed jitters plus a looming government shutdown keep the tape fragile; futures dipping again. Book deeply red across the board (QQQ -13.4%, MSFT -14.1%, IWM -12.7%), so holding risk-off/0.3 with all names blocked.
+- journal: Fri 12/11 02:00: VIX spiked 20.7->26.2 after Thursday's broad sell-off; inflation stayed hot, Fed still hawkish, shutdown looming. Losses deepened across the book. Staying risk-off/0.3, everything blocked; watching for VIX to cool and tape to stabilize before easing up.
