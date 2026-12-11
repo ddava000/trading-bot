@@ -3120,3 +3120,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR'] | favor: []
 - notes: Thursday's broad sell-off rocked indexes, VIX jumped to 26.2, and AI/Fed jitters plus a looming government shutdown keep the tape fragile; futures dipping again. Book deeply red across the board (QQQ -13.4%, MSFT -14.1%, IWM -12.7%), so holding risk-off/0.3 with all names blocked.
 - journal: Fri 12/11 02:00: VIX spiked 20.7->26.2 after Thursday's broad sell-off; inflation stayed hot, Fed still hawkish, shutdown looming. Losses deepened across the book. Staying risk-off/0.3, everything blocked; watching for VIX to cool and tape to stabilize before easing up.
+
+### 2026-12-11T03:44 ET — MORNING (ok)
+- regime: risk-off | risk_scale: 0.3
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR'] | favor: []
+- notes: VIX elevated at 26.2 after Thursday's broad sell-off, futures dipping again, hot inflation keeping the Fed hawkish and a shutdown looming. Book remains deeply red across the board, so staying defensive with all names blocked.
+- journal: Fri 12/11 03:44: No improvement from 02:00 check — VIX still 26.2, futures soft after Thursday's rout, AI/Fed/shutdown overhang intact. Holding risk-off/0.3, everything blocked; waiting for VIX to cool and tape to stabilize before easing.
