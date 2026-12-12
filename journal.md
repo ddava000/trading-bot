@@ -3132,3 +3132,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR'] | favor: []
 - notes: VIX climbed further to 27.9 as AI funding fears ripple through global markets, with futures falling on hot inflation and a hawkish Fed. Book remains deeply red across every holding, so staying fully defensive with all names blocked.
 - journal: Fri 12/11 04:41: VIX up 26.2->27.9, futures still falling on AI/funding fears and Fed-hike bets. No stabilization yet; holding risk-off/0.3, everything blocked, waiting for VIX to cool before easing.
+
+### 2026-12-12T01:59 ET — MORNING (ok)
+- regime: risk-off | risk_scale: 0.35
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR'] | favor: []
+- notes: VIX cooled from 27.9 to 23.2 and Nasdaq bounced 1% Friday, but the week still closed lower with bank stocks in a bear market, hot inflation and a hawkish Fed overhang. Book remains deeply red across every holding, so staying defensive with a slight easing to 0.35.
+- journal: Sat 12/12 01:59: VIX eased 27.9->23.2 and Friday saw a tech-led bounce, first sign of stabilization, but tape still fragile with bank-sector stress and Fed/AI jitters. Nudged risk_scale 0.3->0.35, all names still blocked; watching for VIX to break below 20 and the book to stop bleeding before easing further.
