@@ -10,9 +10,9 @@
     "PLTR"
   ],
   "favor_symbols": [],
-  "notes": "VIX cooled from 27.9 to 23.2 and Nasdaq bounced 1% Friday, but the week still closed lower with bank stocks in a bear market, hot inflation and a hawkish Fed overhang. Book remains deeply red across every holding, so staying defensive with a slight easing to 0.35.",
-  "journal_entry": "Sat 12/12 01:59: VIX eased 27.9->23.2 and Friday saw a tech-led bounce, first sign of stabilization, but tape still fragile with bank-sector stress and Fed/AI jitters. Nudged risk_scale 0.3->0.35, all names still blocked; watching for VIX to break below 20 and the book to stop bleeding before easing further.",
+  "notes": "Weekend check: VIX holding at 23.2 after cooling from 27.9, and Friday's 1% Nasdaq bounce offers tentative stabilization, but the week closed lower with bank stocks in a bear market, hot inflation, a weak jobs report and AI/Fed overhang. Book still deeply red across every holding, so staying defensive at 0.35 with all names blocked.",
+  "journal_entry": "Sat 12/12 03:47: No change from 01:59 check \u2014 VIX steady 23.2, markets closed over weekend. Tape remains fragile (bank bear market, AI/Fed jitters), book still bleeding. Holding risk-off/0.35, everything blocked; watching for VIX under 20 and the book to stop bleeding before easing.",
   "date": "2026-12-12",
   "mode": "MORNING",
-  "updated_at": "2026-12-12T01:59 ET"
+  "updated_at": "2026-12-12T03:47 ET"
 }
