@@ -1,35 +1,35 @@
 {
  "acct": "8736",
- "as_of_utc": "2026-12-14T16:15Z",
+ "as_of_utc": "2026-12-14T16:30Z",
  "baseline": {
   "equity": 247.91,
   "set": "2026-08-24T09:45 ET (first session after the strategy swap)"
  },
  "bot": "alpaca-cloud",
  "capital_flow": {
-  "checked_at": "2026-12-14T16:15:22+00:00",
+  "checked_at": "2026-12-14T16:30:25+00:00",
   "events": [],
   "how_to_use": "state=clean means start_equity is a complete basis. contaminated means subtract net before computing Arm A return. unknown means the check FAILED and Arm A's basis is UNVERIFIED -- do not read it as clean.",
   "net": 0.0,
   "state": "clean",
   "window_opened": "2026-08-24"
  },
- "cash": 34.73,
+ "cash": 29.47,
  "crypto_enabled": true,
- "day_pnl": 0.8,
- "earnings_guard": "unknown",
- "equity": 200.68,
+ "day_pnl": 0.45,
+ "earnings_guard": "live",
+ "equity": 200.33,
  "halted": false,
  "holds_pct_vs_basis": {
   "MSFT": -14.4,
-  "PLTR": -3.1,
+  "PLTR": -4.0,
   "VST": -13.1
  },
  "market_open": true,
  "mode": "LIVE",
  "monitor_note": "Down ONLY if current UTC is >45 min past next_expected_utc. An old ts outside market hours (nights/weekends/holidays) is normal, not a failure.",
- "next_expected_utc": "2026-12-14T16:35Z",
- "orders_this_run": 0,
+ "next_expected_utc": "2026-12-14T16:50Z",
+ "orders_this_run": 1,
  "plan": {
   "date": "2026-12-14",
   "risk": 0.35,
@@ -54,9 +54,9 @@
     }
    }
   },
-  "checked_at": "2026-12-14T16:15:23+00:00",
-  "fills": 150,
-  "last_fill": "2026-12-14T16:00:29.424655Z",
+  "checked_at": "2026-12-14T16:30:23+00:00",
+  "fills": 151,
+  "last_fill": "2026-12-14T16:30:22.453334Z",
   "last_sale": "2026-12-10",
   "lt": {
    "gains": 0.0,
@@ -93,12 +93,12 @@
  "regime": "risk-off",
  "sleeves": {
   "crypto": 0,
-  "hold": 27.55,
-  "index": 112.06,
-  "trade": 26.34
+  "hold": 27.47,
+  "index": 111.89,
+  "trade": 26.25
  },
- "ts": "2026-12-14T11:15 ET",
- "vix": 22.5,
+ "ts": "2026-12-14T11:30 ET",
+ "vix": 22.2,
  "vix_live": true,
- "vs_baseline_pct": -19.05
+ "vs_baseline_pct": -19.19
 }
