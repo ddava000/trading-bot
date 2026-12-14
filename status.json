@@ -1,38 +1,38 @@
 {
  "acct": "8736",
- "as_of_utc": "2026-12-11T20:45Z",
+ "as_of_utc": "2026-12-14T14:45Z",
  "baseline": {
   "equity": 247.91,
   "set": "2026-08-24T09:45 ET (first session after the strategy swap)"
  },
  "bot": "alpaca-cloud",
  "capital_flow": {
-  "checked_at": "2026-12-11T20:45:18+00:00",
+  "checked_at": "2026-12-14T14:45:22+00:00",
   "events": [],
   "how_to_use": "state=clean means start_equity is a complete basis. contaminated means subtract net before computing Arm A return. unknown means the check FAILED and Arm A's basis is UNVERIFIED -- do not read it as clean.",
   "net": 0.0,
   "state": "clean",
   "window_opened": "2026-08-24"
  },
- "cash": 61.07,
+ "cash": 55.78,
  "crypto_enabled": true,
- "day_pnl": 0.23,
- "earnings_guard": "unknown",
- "equity": 200.19,
+ "day_pnl": 1.47,
+ "earnings_guard": "live",
+ "equity": 201.35,
  "halted": false,
  "holds_pct_vs_basis": {
-  "MSFT": -13.5,
-  "PLTR": -3.2,
-  "VST": -14.6
+  "MSFT": -13.2,
+  "PLTR": -2.8,
+  "VST": -13.1
  },
  "market_open": true,
  "mode": "LIVE",
  "monitor_note": "Down ONLY if current UTC is >45 min past next_expected_utc. An old ts outside market hours (nights/weekends/holidays) is normal, not a failure.",
- "next_expected_utc": "2026-12-11T21:05Z",
- "orders_this_run": 0,
+ "next_expected_utc": "2026-12-14T15:05Z",
+ "orders_this_run": 1,
  "plan": {
-  "date": "2026-12-11",
-  "risk": 0.3,
+  "date": "2026-12-14",
+  "risk": 0.35,
   "stale": false
  },
  "realized": {
@@ -54,9 +54,9 @@
     }
    }
   },
-  "checked_at": "2026-12-11T20:45:18+00:00",
-  "fills": 145,
-  "last_fill": "2026-12-10T17:15:24.799954Z",
+  "checked_at": "2026-12-14T14:45:20+00:00",
+  "fills": 146,
+  "last_fill": "2026-12-14T14:45:19.269883Z",
   "last_sale": "2026-12-10",
   "lt": {
    "gains": 0.0,
@@ -66,7 +66,7 @@
   },
   "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
   "net": -31.91,
-  "reconciliation_residual": -0.0341,
+  "reconciliation_residual": -0.0441,
   "renames": {
    "BKH": "HZN"
   },
@@ -93,12 +93,12 @@
  "regime": "risk-off",
  "sleeves": {
   "crypto": 0,
-  "hold": 27.5,
-  "index": 111.62,
+  "hold": 27.73,
+  "index": 112.56,
   "trade": 0.0
  },
- "ts": "2026-12-11T15:45 ET",
- "vix": 24.1,
+ "ts": "2026-12-14T09:45 ET",
+ "vix": 23.2,
  "vix_live": true,
- "vs_baseline_pct": -19.25
+ "vs_baseline_pct": -18.78
 }
