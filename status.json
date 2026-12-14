@@ -1,35 +1,35 @@
 {
  "acct": "8736",
- "as_of_utc": "2026-12-14T15:00Z",
+ "as_of_utc": "2026-12-14T15:15Z",
  "baseline": {
   "equity": 247.91,
   "set": "2026-08-24T09:45 ET (first session after the strategy swap)"
  },
  "bot": "alpaca-cloud",
  "capital_flow": {
-  "checked_at": "2026-12-14T15:00:45+00:00",
+  "checked_at": "2026-12-14T15:15:25+00:00",
   "events": [],
   "how_to_use": "state=clean means start_equity is a complete basis. contaminated means subtract net before computing Arm A return. unknown means the check FAILED and Arm A's basis is UNVERIFIED -- do not read it as clean.",
   "net": 0.0,
   "state": "clean",
   "window_opened": "2026-08-24"
  },
- "cash": 55.78,
+ "cash": 50.51,
  "crypto_enabled": true,
- "day_pnl": 0.95,
- "earnings_guard": "unknown",
- "equity": 200.83,
+ "day_pnl": 0.94,
+ "earnings_guard": "live",
+ "equity": 200.82,
  "halted": false,
  "holds_pct_vs_basis": {
-  "MSFT": -13.9,
-  "PLTR": -3.8,
-  "VST": -13.6
+  "MSFT": -14.0,
+  "PLTR": -3.1,
+  "VST": -13.2
  },
  "market_open": true,
  "mode": "LIVE",
  "monitor_note": "Down ONLY if current UTC is >45 min past next_expected_utc. An old ts outside market hours (nights/weekends/holidays) is normal, not a failure.",
- "next_expected_utc": "2026-12-14T15:20Z",
- "orders_this_run": 0,
+ "next_expected_utc": "2026-12-14T15:35Z",
+ "orders_this_run": 1,
  "plan": {
   "date": "2026-12-14",
   "risk": 0.35,
@@ -54,9 +54,9 @@
     }
    }
   },
-  "checked_at": "2026-12-14T15:00:46+00:00",
-  "fills": 146,
-  "last_fill": "2026-12-14T14:45:19.269883Z",
+  "checked_at": "2026-12-14T15:15:24+00:00",
+  "fills": 147,
+  "last_fill": "2026-12-14T15:15:22.217914Z",
   "last_sale": "2026-12-10",
   "lt": {
    "gains": 0.0,
@@ -93,12 +93,12 @@
  "regime": "risk-off",
  "sleeves": {
   "crypto": 0,
-  "hold": 27.54,
-  "index": 112.26,
-  "trade": 5.25
+  "hold": 27.59,
+  "index": 112.2,
+  "trade": 5.24
  },
- "ts": "2026-12-14T10:00 ET",
- "vix": 22.5,
+ "ts": "2026-12-14T10:15 ET",
+ "vix": 22.7,
  "vix_live": true,
  "vs_baseline_pct": -18.99
 }
