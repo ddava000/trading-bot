@@ -420,6 +420,11 @@
    "qty": 0.161876038,
    "symbol": "PRM",
    "t": "2026-12-14"
+  },
+  {
+   "qty": 0.032540103,
+   "symbol": "LSCC",
+   "t": "2026-12-14"
   }
  ],
  "closed": [
@@ -1364,6 +1369,7 @@
  "note": "NOT a tax document. The broker 1099-B is authoritative. Wash-sale figures are an UPPER BOUND for a tax preparer to judge, not an adjustment.",
  "open": {
   "IWM": 0.137264116,
+  "LSCC": 0.032540103,
   "MSFT": 0.025130111,
   "PLTR": 0.042013208,
   "PRM": 0.161876038,
@@ -1392,8 +1398,8 @@
     }
    }
   },
-  "fills": 147,
-  "last_fill": "2026-12-14T15:15:22.217914Z",
+  "fills": 148,
+  "last_fill": "2026-12-14T15:30:32.446116Z",
   "last_sale": "2026-12-10",
   "lt": {
    "gains": 0.0,
