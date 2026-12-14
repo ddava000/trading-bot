@@ -3150,3 +3150,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR'] | favor: []
 - notes: Weekend, markets closed. VIX steady at 23.2 after cooling from 27.9, with Friday's 1% Nasdaq bounce offering tentative stabilization, but the week closed lower with bank stocks in a bear market, hot inflation, a weak jobs report and AI/Fed overhang. Book still deeply red across every holding, so staying defensive at 0.35 with all names blocked.
 - journal: Sat 12/12 04:58: No change from 03:47 check — VIX steady 23.2, markets closed over weekend. Tape remains fragile (bank bear market, AI/Fed jitters), book still bleeding. Holding risk-off/0.35, everything blocked; watching for VIX under 20 and the book to stop bleeding before easing.
+
+### 2026-12-14T10:00 ET — INTRADAY (ok)
+- regime: risk-off | risk_scale: 0.35
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR'] | favor: []
+- notes: Monday open: VIX ticked up slightly to 23.5, but futures are green on bond-yield relief and a fragile recovery after last week's losses. A weak November jobs report hasn't eased Fed-hike bets for next week, and the book is still deeply red across every holding, so staying defensive at 0.35 with all names blocked.
+- journal: Mon 12/14 10:00: First live session after the weekend. VIX 23.2->23.5, futures higher on yield relief/AI trade (Oracle earnings in focus), but Fed decision looms next week and tape remains fragile. Everything still blocked, risk-off/0.35; watching for VIX under 20 and the book to stop bleeding before easing.
