@@ -1,18 +1,20 @@
 {
   "regime": "risk-off",
-  "risk_scale": 0.35,
+  "risk_scale": 0.3,
   "avoid_symbols": [
     "VST",
     "IWM",
     "QQQ",
     "SPY",
     "MSFT",
-    "PLTR"
+    "PLTR",
+    "LSCC",
+    "DTE"
   ],
   "favor_symbols": [],
-  "notes": "Monday open: VIX ticked up slightly to 23.5, but futures are green on bond-yield relief and a fragile recovery after last week's losses. A weak November jobs report hasn't eased Fed-hike bets for next week, and the book is still deeply red across every holding, so staying defensive at 0.35 with all names blocked.",
-  "journal_entry": "Mon 12/14 10:00: First live session after the weekend. VIX 23.2->23.5, futures higher on yield relief/AI trade (Oracle earnings in focus), but Fed decision looms next week and tape remains fragile. Everything still blocked, risk-off/0.35; watching for VIX under 20 and the book to stop bleeding before easing.",
-  "date": "2026-12-14",
-  "mode": "INTRADAY",
-  "updated_at": "2026-12-14T10:00 ET"
+  "notes": "VIX ticked up to 23.6 with tech/chip stocks selling off and AI concerns persisting; wholesale inflation (PPI) report due today and a Fed decision/likely hike next week keep event risk elevated. Book remains deeply red across every holding, so staying defensive at 0.30 with all names blocked.",
+  "journal_entry": "Tue 12/15 06:11: VIX 23.5->23.6, Dow fell ~500pts Monday on chip/bank weakness, PPI today ahead of next week's Fed. Nudged risk 0.35->0.30, added LSCC (overvalued flag) and DTE to the block; watching for VIX under 20 and the book to stop bleeding before easing.",
+  "date": "2026-12-15",
+  "mode": "MORNING",
+  "updated_at": "2026-12-15T06:11 ET"
 }
