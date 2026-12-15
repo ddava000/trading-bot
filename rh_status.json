@@ -1,7 +1,8 @@
 {
- "arm_a_watch_at": "2026-12-15T15:14",
+ "arm_a_watch_at": "2026-12-15T15:25",
  "dry": false,
  "equity": 360.53,
+ "equity_source": "broker_total_value",
  "held": [
   "IWM",
   "QQQ",
@@ -9,7 +10,7 @@
  ],
  "hold": 0,
  "holds": [],
- "index": 355.87,
+ "index": 355.22,
  "machine": {
   "guards": {
    "fast_startup": 1,
@@ -91,5 +92,6 @@
  "risk": 0.3,
  "settled": 4.63,
  "trade": 0.0,
- "ts": "2026-12-15T15:14"
+ "ts": "2026-12-15T15:29",
+ "unsettled_excluded_from_buying_power": 0.68
 }
