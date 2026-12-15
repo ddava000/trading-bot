@@ -1383,12 +1383,24 @@
    "sale": "25c8edf9-4dab-4560-a37a-2bb2dd00e96e",
    "symbol": "SRRK",
    "term": "ST"
+  },
+  {
+   "basis": 5.26,
+   "close_date": "2026-12-15",
+   "close_fill": 152,
+   "gain": -0.003066,
+   "open_date": "2026-12-14",
+   "open_fill": 148,
+   "proceeds": 5.256934,
+   "qty": 0.039312994,
+   "sale": "99497107-eef4-4127-9db3-1251997993d8",
+   "symbol": "DTE",
+   "term": "ST"
   }
  ],
  "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
  "note": "NOT a tax document. The broker 1099-B is authoritative. Wash-sale figures are an UPPER BOUND for a tax preparer to judge, not an adjustment.",
  "open": {
-  "DTE": 0.039312994,
   "IWM": 0.137264116,
   "LSCC": 0.032540103,
   "MSFT": 0.025130111,
@@ -1412,18 +1424,18 @@
      "sales": 0
     },
     "net": -31.91,
-    "sales": 62,
+    "sales": 63,
     "st": {
      "gains": 0.72,
      "losses": -32.63,
      "net": -31.91,
-     "sales": 62
+     "sales": 63
     }
    }
   },
-  "fills": 152,
-  "last_fill": "2026-12-14T16:45:18.283263Z",
-  "last_sale": "2026-12-10",
+  "fills": 153,
+  "last_fill": "2026-12-15T15:45:16.876345Z",
+  "last_sale": "2026-12-15",
   "lt": {
    "gains": 0.0,
    "losses": 0.0,
@@ -1432,17 +1444,17 @@
   },
   "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
   "net": -31.91,
-  "reconciliation_residual": -0.0341,
+  "reconciliation_residual": -0.051,
   "renames": {
    "BKH": "HZN"
   },
-  "sales": 62,
+  "sales": 63,
   "since": "2026-08-12",
   "st": {
    "gains": 0.72,
    "losses": -32.63,
    "net": -31.91,
-   "sales": 62
+   "sales": 63
   },
   "state": "ok",
   "wash_watch": {
