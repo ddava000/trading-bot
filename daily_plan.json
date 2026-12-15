@@ -13,9 +13,9 @@
     "ORKA"
   ],
   "favor_symbols": [],
-  "notes": "VIX elevated at 24.0 with tech/chips selling off and a PPI wholesale inflation report due today ahead of next week's likely Fed hike. Book is deeply red across nearly every holding; staying defensive at 0.30 with all core names blocked, plus ORKA added for binary yearly-dose data risk.",
-  "journal_entry": "Tue 12/15 08:08: VIX 23.6->24.0, Dow dropped ~500pts Monday on chip/bank weakness, PPI today, Fed next week. Added ORKA (data-event binary) to the block; holding risk-off/0.30. Watching for VIX under 20 and the book to stop bleeding before easing.",
+  "notes": "Market open with VIX 23.3 and PPI wholesale inflation report due today ahead of next week's likely Fed hike; tech/chips remain under pressure after Monday's ~500pt Dow drop. Book is deeply red across nearly every holding, so staying defensive at 0.30 with all core names blocked.",
+  "journal_entry": "Tue 12/15 09:30: VIX eased slightly 24.0->23.3, futures green but tape fragile into PPI and Fed next week. Holding risk-off/0.30, all names blocked; watching for VIX under 20 and the book to stop bleeding before easing.",
   "date": "2026-12-15",
   "mode": "MORNING",
-  "updated_at": "2026-12-15T08:08 ET"
+  "updated_at": "2026-12-15T09:30 ET"
 }
