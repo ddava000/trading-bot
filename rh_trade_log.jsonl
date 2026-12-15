@@ -130,3 +130,4 @@
 {"action": "buy", "symbol": "QQQ", "notional": 7.28, "reason": "INDEX-CORE toward $122.09", "ts": "2026-12-07T09:47", "status": "ok", "venue": "robinhood"}
 {"action": "buy", "symbol": "IWM", "notional": 2.06, "reason": "INDEX-CORE toward $121.44", "ts": "2026-12-08T09:45", "status": "ok", "venue": "robinhood"}
 {"action": "buy", "symbol": "IWM", "notional": 5.66, "reason": "INDEX-CORE toward $121.26", "ts": "2026-12-15T09:46", "status": "rejected", "venue": "robinhood"}
+{"action": "buy", "symbol": "IWM", "notional": 5.48, "reason": "INDEX-CORE toward $120.87", "ts": "2026-12-15T10:02", "status": "ok", "venue": "robinhood"}
