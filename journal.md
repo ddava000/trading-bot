@@ -3162,3 +3162,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR', 'LSCC', 'DTE'] | favor: []
 - notes: VIX ticked up to 23.6 with tech/chip stocks selling off and AI concerns persisting; wholesale inflation (PPI) report due today and a Fed decision/likely hike next week keep event risk elevated. Book remains deeply red across every holding, so staying defensive at 0.30 with all names blocked.
 - journal: Tue 12/15 06:11: VIX 23.5->23.6, Dow fell ~500pts Monday on chip/bank weakness, PPI today ahead of next week's Fed. Nudged risk 0.35->0.30, added LSCC (overvalued flag) and DTE to the block; watching for VIX under 20 and the book to stop bleeding before easing.
+
+### 2026-12-15T08:08 ET — MORNING (ok)
+- regime: risk-off | risk_scale: 0.3
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR', 'LSCC', 'DTE', 'ORKA'] | favor: []
+- notes: VIX elevated at 24.0 with tech/chips selling off and a PPI wholesale inflation report due today ahead of next week's likely Fed hike. Book is deeply red across nearly every holding; staying defensive at 0.30 with all core names blocked, plus ORKA added for binary yearly-dose data risk.
+- journal: Tue 12/15 08:08: VIX 23.6->24.0, Dow dropped ~500pts Monday on chip/bank weakness, PPI today, Fed next week. Added ORKA (data-event binary) to the block; holding risk-off/0.30. Watching for VIX under 20 and the book to stop bleeding before easing.
