@@ -1396,6 +1396,32 @@
    "sale": "99497107-eef4-4127-9db3-1251997993d8",
    "symbol": "DTE",
    "term": "ST"
+  },
+  {
+   "basis": 5.26,
+   "close_date": "2026-12-15",
+   "close_fill": 153,
+   "gain": -0.294614,
+   "open_date": "2026-12-14",
+   "open_fill": 146,
+   "proceeds": 4.965386,
+   "qty": 0.161876038,
+   "sale": "c277e430-b614-4ff5-ad2a-5499983ab9e9",
+   "symbol": "PRM",
+   "term": "ST"
+  },
+  {
+   "basis": 5.25,
+   "close_date": "2026-12-15",
+   "close_fill": 153,
+   "gain": -0.406154,
+   "open_date": "2026-12-14",
+   "open_fill": 150,
+   "proceeds": 4.843846,
+   "qty": 0.157913733,
+   "sale": "c277e430-b614-4ff5-ad2a-5499983ab9e9",
+   "symbol": "PRM",
+   "term": "ST"
   }
  ],
  "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
@@ -1406,7 +1432,6 @@
   "MSFT": 0.025130111,
   "ORKA": 0.045276132,
   "PLTR": 0.042013208,
-  "PRM": 0.319789771,
   "QQQ": 0.058331282,
   "SPCX": 0.035695452,
   "SPY": 0.053798739,
@@ -1423,18 +1448,18 @@
      "net": 0.0,
      "sales": 0
     },
-    "net": -31.91,
-    "sales": 63,
+    "net": -32.61,
+    "sales": 64,
     "st": {
      "gains": 0.72,
-     "losses": -32.63,
-     "net": -31.91,
-     "sales": 63
+     "losses": -33.33,
+     "net": -32.61,
+     "sales": 64
     }
    }
   },
-  "fills": 153,
-  "last_fill": "2026-12-15T15:45:16.876345Z",
+  "fills": 154,
+  "last_fill": "2026-12-15T16:00:28.34288Z",
   "last_sale": "2026-12-15",
   "lt": {
    "gains": 0.0,
@@ -1443,18 +1468,18 @@
    "sales": 0
   },
   "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
-  "net": -31.91,
-  "reconciliation_residual": -0.051,
+  "net": -32.61,
+  "reconciliation_residual": -0.0503,
   "renames": {
    "BKH": "HZN"
   },
-  "sales": 63,
+  "sales": 64,
   "since": "2026-08-12",
   "st": {
    "gains": 0.72,
-   "losses": -32.63,
-   "net": -31.91,
-   "sales": 63
+   "losses": -33.33,
+   "net": -32.61,
+   "sales": 64
   },
   "state": "ok",
   "wash_watch": {
