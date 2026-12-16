@@ -1,5 +1,5 @@
 {
- "arm_a_watch_at": "2026-12-16T11:01",
+ "arm_a_watch_at": "2026-12-16T11:13",
  "dry": false,
  "equity": 358.58,
  "held": [
@@ -9,7 +9,7 @@
  ],
  "hold": 0,
  "holds": [],
- "index": 353.97,
+ "index": 353.53,
  "machine": {
   "guards": {
    "fast_startup": 1,
@@ -91,5 +91,5 @@
  "risk": 0.3,
  "settled": 4.63,
  "trade": 0.0,
- "ts": "2026-12-16T11:02"
+ "ts": "2026-12-16T11:17"
 }
