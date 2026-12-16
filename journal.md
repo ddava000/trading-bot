@@ -3186,3 +3186,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR', 'LSCC', 'VKTX', 'SPCX'] | favor: []
 - notes: VIX 24.6 with the Dow having wiped out 2026 gains on NVDA weakness, Nasdaq-100 death cross, and firming Fed hike bets into next week's decision. Futures bounce but the tape is fragile and the book is deeply red, so holding defensive at 0.30 with core names blocked.
 - journal: Wed 12/16 03:26: VIX steady at 24.6, Fed hike bets firming after soft jobs report, Dow still negative for 2026. No change — risk-off/0.30, all core names blocked; watching for VIX under 20 and the book to stop bleeding before easing.
+
+### 2026-12-16T04:11 ET — MORNING (ok)
+- regime: risk-off | risk_scale: 0.3
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR', 'LSCC', 'VKTX', 'SPCX'] | favor: []
+- notes: VIX 24.6 with the Dow having wiped out 2026 gains on NVDA weakness, Nasdaq-100 death cross, and firming Fed hike bets into next week's decision. Futures bounce but the tape remains fragile and the book is deeply red, so holding defensive at 0.30 with core names blocked.
+- journal: Wed 12/16 04:11: VIX steady 24.6, futures green again but Fed hike bets firming into next week and Dow still negative for 2026. No change — risk-off/0.30, all core names blocked; watching for VIX under 20 and the book to stop bleeding before easing.
