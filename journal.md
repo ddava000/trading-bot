@@ -3180,3 +3180,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR', 'LSCC', 'VKTX', 'SPCX'] | favor: []
 - notes: VIX back up to 24.6 with the Dow having wiped out its 2026 gains (~800pt drop on Nvidia weakness) and the Nasdaq-100 flashing a death cross, all ahead of next week's Fed decision. Futures are bouncing but the tape is fragile and the book is deeply red, so staying defensive at 0.30 with core names blocked.
 - journal: Wed 12/16 02:01: VIX 23.3->24.6, Dow lost all 2026 gains on NVDA drop, QQQ death cross, Fed next week. Holding risk-off/0.30, all core names blocked; watching for VIX under 20 and the book to stop bleeding before easing.
+
+### 2026-12-16T03:26 ET — MORNING (ok)
+- regime: risk-off | risk_scale: 0.3
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR', 'LSCC', 'VKTX', 'SPCX'] | favor: []
+- notes: VIX 24.6 with the Dow having wiped out 2026 gains on NVDA weakness, Nasdaq-100 death cross, and firming Fed hike bets into next week's decision. Futures bounce but the tape is fragile and the book is deeply red, so holding defensive at 0.30 with core names blocked.
+- journal: Wed 12/16 03:26: VIX steady at 24.6, Fed hike bets firming after soft jobs report, Dow still negative for 2026. No change — risk-off/0.30, all core names blocked; watching for VIX under 20 and the book to stop bleeding before easing.
