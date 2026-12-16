@@ -9,13 +9,13 @@
     "MSFT",
     "PLTR",
     "LSCC",
-    "DTE",
-    "ORKA"
+    "VKTX",
+    "SPCX"
   ],
   "favor_symbols": [],
-  "notes": "Market open with VIX 23.3 and PPI wholesale inflation report due today ahead of next week's likely Fed hike; tech/chips remain under pressure after Monday's ~500pt Dow drop. Book is deeply red across nearly every holding, so staying defensive at 0.30 with all core names blocked.",
-  "journal_entry": "Tue 12/15 09:30: VIX eased slightly 24.0->23.3, futures green but tape fragile into PPI and Fed next week. Holding risk-off/0.30, all names blocked; watching for VIX under 20 and the book to stop bleeding before easing.",
-  "date": "2026-12-15",
+  "notes": "VIX back up to 24.6 with the Dow having wiped out its 2026 gains (~800pt drop on Nvidia weakness) and the Nasdaq-100 flashing a death cross, all ahead of next week's Fed decision. Futures are bouncing but the tape is fragile and the book is deeply red, so staying defensive at 0.30 with core names blocked.",
+  "journal_entry": "Wed 12/16 02:01: VIX 23.3->24.6, Dow lost all 2026 gains on NVDA drop, QQQ death cross, Fed next week. Holding risk-off/0.30, all core names blocked; watching for VIX under 20 and the book to stop bleeding before easing.",
+  "date": "2026-12-16",
   "mode": "MORNING",
-  "updated_at": "2026-12-15T09:30 ET"
+  "updated_at": "2026-12-16T02:01 ET"
 }
