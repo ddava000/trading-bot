@@ -3192,3 +3192,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR', 'LSCC', 'VKTX', 'SPCX'] | favor: []
 - notes: VIX 24.6 with the Dow having wiped out 2026 gains on NVDA weakness, Nasdaq-100 death cross, and firming Fed hike bets into next week's decision. Futures bounce but the tape remains fragile and the book is deeply red, so holding defensive at 0.30 with core names blocked.
 - journal: Wed 12/16 04:11: VIX steady 24.6, futures green again but Fed hike bets firming into next week and Dow still negative for 2026. No change — risk-off/0.30, all core names blocked; watching for VIX under 20 and the book to stop bleeding before easing.
+
+### 2026-12-16T17:16 ET — INTRADAY (ok)
+- regime: risk-off | risk_scale: 0.3
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR', 'VKTX', 'SPCX'] | favor: ['LSCC']
+- notes: VIX eased slightly to 23.9 and the tape rebounded (Dow +200 snapping a 5-day slide, chips leading) but a Fed hike is expected next week and VIX remains elevated, so staying defensive at 0.30. LSCC hitting a fresh 52-week high is the lone bright spot worth watching.
+- journal: Wed 12/16 17:16: VIX 24.6->23.9, tape bounced with chips (NVDA/MU) leading and Dow snapping its slide, book still deep red. Easing VST/IWM/etc stays blocked, flagging LSCC as constructive; holding 0.30 into Fed next week, watching for VIX under 20 and the book to stabilize before easing.
