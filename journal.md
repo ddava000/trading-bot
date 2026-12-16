@@ -3198,3 +3198,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR', 'VKTX', 'SPCX'] | favor: ['LSCC']
 - notes: VIX eased slightly to 23.9 and the tape rebounded (Dow +200 snapping a 5-day slide, chips leading) but a Fed hike is expected next week and VIX remains elevated, so staying defensive at 0.30. LSCC hitting a fresh 52-week high is the lone bright spot worth watching.
 - journal: Wed 12/16 17:16: VIX 24.6->23.9, tape bounced with chips (NVDA/MU) leading and Dow snapping its slide, book still deep red. Easing VST/IWM/etc stays blocked, flagging LSCC as constructive; holding 0.30 into Fed next week, watching for VIX under 20 and the book to stabilize before easing.
+
+### 2026-12-16T18:43 ET — INTRADAY (ok)
+- regime: risk-off | risk_scale: 0.3
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR', 'VKTX', 'SPCX'] | favor: ['LSCC']
+- notes: VIX 23.8 still elevated and the tape is choppy (Dow rebounded on chip strength but recently wiped out 2026 gains) with a Fed hike expected next week, so staying defensive at 0.30. LSCC continues to lead at fresh highs and remains the lone constructive name.
+- journal: Wed 12/16 18:43: VIX 23.9->23.8, tape stabilizing with chips leading the rebound, book still deep red. Holding risk-off/0.30, core names blocked, LSCC favored; watching for VIX under 20 and book stabilization ahead of next week's Fed decision before easing.
