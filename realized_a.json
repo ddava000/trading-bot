@@ -445,6 +445,16 @@
    "qty": 0.125925213,
    "symbol": "VKTX",
    "t": "2026-12-14"
+  },
+  {
+   "qty": 0.029886703,
+   "symbol": "LSCC",
+   "t": "2026-12-17"
+  },
+  {
+   "qty": 0.020951667,
+   "symbol": "MRNA",
+   "t": "2026-12-17"
   }
  ],
  "closed": [
@@ -1441,7 +1451,8 @@
  "note": "NOT a tax document. The broker 1099-B is authoritative. Wash-sale figures are an UPPER BOUND for a tax preparer to judge, not an adjustment.",
  "open": {
   "IWM": 0.137264116,
-  "LSCC": 0.032540103,
+  "LSCC": 0.062426806,
+  "MRNA": 0.020951667,
   "MSFT": 0.025130111,
   "PLTR": 0.042013208,
   "QQQ": 0.058331282,
@@ -1470,8 +1481,8 @@
     }
    }
   },
-  "fills": 155,
-  "last_fill": "2026-12-15T18:34:29.66478Z",
+  "fills": 157,
+  "last_fill": "2026-12-17T14:45:25.346793Z",
   "last_sale": "2026-12-15",
   "lt": {
    "gains": 0.0,
@@ -1481,7 +1492,7 @@
   },
   "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
   "net": -32.99,
-  "reconciliation_residual": -0.0288,
+  "reconciliation_residual": -0.0388,
   "renames": {
    "BKH": "HZN"
   },
