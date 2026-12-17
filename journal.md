@@ -3216,3 +3216,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR', 'VKTX', 'SPCX'] | favor: ['LSCC']
 - notes: VIX eased to 22.2 and tech is rallying for a second day (Dow snapping its slide, Nasdaq futures up), but a 'shocking' weak jobs report muddies the Fed path and the book remains deeply red, so only a slight easing to 0.35. LSCC continues to lead and stays the lone constructive name.
 - journal: Thu 12/17 10:00: VIX 23.8->22.2, second straight tech rebound and Dow up 200, but weak Nov jobs (-6k) clouds Fed and book still bleeding. Nudged risk 0.30->0.35, core names still blocked, LSCC favored; watching for VIX under 20 and book to stabilize before easing further.
+
+### 2026-12-17T13:58 ET — INTRADAY (ok)
+- regime: risk-off | risk_scale: 0.45
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR', 'VKTX', 'SPCX', 'WOLF'] | favor: ['LSCC', 'MRNA']
+- notes: VIX down to 20.6 and a broad powerful rally (S&P +2%, Nasdaq +3%) as tech leads the comeback — conditions improving but still at the 20 line with a Fed decision looming next week and the book deeply red, so easing modestly to 0.45. MRNA soaring on bladder-cancer data and LSCC still leading are the constructive names.
+- journal: Thu 12/17 13:58: VIX 22.2->20.6, big broad rally with tech surging and day P&L green (+6). Nudged risk 0.35->0.45, kept core red names blocked; added MRNA (cancer-shot pop) alongside LSCC as favored. Watching for VIX to hold under 20 and book to stabilize ahead of next week's Fed before easing further.
