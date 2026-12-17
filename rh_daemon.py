@@ -755,6 +755,9 @@ def check_deposit_overdue(led):
     So this never writes an event. It notices the weekly cadence has lapsed and
     asks Devon to read his app, because a nagging alert is a recoverable failure
     and a fabricated deposit silently corrupts the experiment.
+
+    deposits_paused.since in the file silences the ASK (never a recorded deposit)
+    while the transfers are deliberately stopped, and self-clears on the next one.
     """
     global _deposit_alert_on
     try:
@@ -763,6 +766,32 @@ def check_deposit_overdue(led):
         if not events:
             return
         last = max(e.get("date", "") for e in events)
+
+        # DEPOSITS DELIBERATELY PAUSED. Devon stopped the weekly transfer on
+        # 2026-12-17 and this guard had no way to be told, so it would have re-asked
+        # every DEPOSIT_REALERT_DAYS forever about money that is not coming - the
+        # email even ends by telling him to ignore it. That is the wrong failure to
+        # accept: this guard is what caught the REAL missed $10 on 2026-11-27, when
+        # the rising-edge detector was blind through an expired login, and an alert
+        # that cries every week while nothing is wrong is one he stops reading before
+        # the next genuine miss. Alert fatigue on the only backstop is worse than
+        # silence while it is switched off on purpose.
+        # IT SELF-CLEARS, which is the point: the moment an event lands on or after
+        # the pause date the comparison below fails and the guard is live again. No
+        # second field to reset, and nothing for record_deposit to remember, so a
+        # resumed cadence cannot leave this switched off by omission.
+        # A MALFORMED DATE NEVER SILENCES IT. Plain string ordering would let any
+        # non-date ("yes", "true") sort above an ISO date and mute the guard for
+        # good, so the value must parse first; anything else is treated as no pause
+        # at all. A nag beats silence about real money.
+        paused = str((doc.get("deposits_paused") or {}).get("since") or "")
+        try:
+            datetime.strptime(paused, "%Y-%m-%d")
+        except ValueError:
+            paused = ""
+        if paused and last < paused:
+            return
+
         today = now_et().date()
         gap = (today - datetime.strptime(last, "%Y-%m-%d").date()).days
         if gap < DEPOSIT_OVERDUE_DAYS:

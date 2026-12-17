@@ -7,6 +7,11 @@
  },
  "covers_from": "2026-07-24",
  "currency": "USD",
+ "deposits_paused": {
+  "by": "Devon, in chat 2026-12-17: \"ive stopped giving you money for now\"",
+  "note": "Silences the OVERDUE ASK only (check_deposit_overdue), never a recorded deposit and never the rising-edge detector, which still records anything that actually lands. The guard fired on 2026-12-17 at 09:45 ET, 10 days after the 12-07 transfer, and without this it would re-ask every DEPOSIT_REALERT_DAYS forever about money that is not coming; that same guard is what caught the real missed $10 on 2026-11-27, so weekly noise would train it to be ignored before the next genuine miss. SELF-CLEARS: the first event dated on or after 2026-12-17 re-arms the guard with no field to reset here. Arm B's adjusted_basis is frozen at 391.30 while this stands; returns are deposit-adjusted, so the A/B comparison is unaffected and loses its deposit-timing uncertainty.",
+  "since": "2026-12-17"
+ },
  "detection": "Authoritative broker transfer history. Ongoing deposits are captured live by rh_daemon.py from the broker pending_deposits rising edge.",
  "events": [
   {
