@@ -3228,3 +3228,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR', 'VKTX', 'SPCX', 'WOLF'] | favor: ['LSCC', 'MRNA']
 - notes: Powerful broad rally held into the close (Dow +900, Nasdaq +3%) and VIX eased to 20.4, so conditions are constructive enough to tick up to neutral/0.5, but it's late in the session and a Fed decision looms next week with the book still deeply red, so staying cautious. LSCC leading and MRNA's cancer-data pop remain the constructive names.
 - journal: Thu 12/17 15:53: VIX 20.6->20.4, tech rally accelerated into the close and day P&L still green (+5). Shifted risk-off->neutral, nudged 0.45->0.5; kept core red names blocked, LSCC/MRNA favored. Watching for VIX to hold under 20 and Micron results/next week's Fed before easing further.
+
+### 2026-12-17T17:33 ET — INTRADAY (ok)
+- regime: neutral | risk_scale: 0.5
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR', 'VKTX', 'SPCX', 'WOLF'] | favor: ['LSCC', 'MRNA']
+- notes: Post-close brief: a powerful broad rally held (Dow +1,000, Nasdaq +4% led by Nvidia) and VIX eased to 20.4, keeping conditions constructive at neutral/0.5, but the book is still deeply red and a Fed decision looms next week, so holding cautious rather than reaching. LSCC leading and MRNA's bladder-cancer data pop remain the lone constructive names.
+- journal: Thu 12/17 17:33: VIX steady 20.4, strong tech-led rally closed green (day P&L +5). Held neutral/0.5, core red names still blocked, LSCC/MRNA favored. Watching for VIX under 20 and next week's Fed before easing further.
