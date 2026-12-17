@@ -3210,3 +3210,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR', 'VKTX', 'SPCX'] | favor: ['LSCC']
 - notes: VIX 23.8 still elevated with a Fed hike expected next week and the tape choppy (Dow rebounded on chip strength but recently wiped out 2026 gains); staying defensive at 0.30. LSCC at fresh 52-week highs remains the lone constructive name.
 - journal: Wed 12/16 19:36: VIX flat at 23.8, tape stabilizing on chip rebound but book still deep red into next week's Fed. No change — risk-off/0.30, core names blocked, LSCC favored; watching for VIX under 20 and book stabilization before easing.
+
+### 2026-12-17T10:00 ET — INTRADAY (ok)
+- regime: risk-off | risk_scale: 0.35
+- avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR', 'VKTX', 'SPCX'] | favor: ['LSCC']
+- notes: VIX eased to 22.2 and tech is rallying for a second day (Dow snapping its slide, Nasdaq futures up), but a 'shocking' weak jobs report muddies the Fed path and the book remains deeply red, so only a slight easing to 0.35. LSCC continues to lead and stays the lone constructive name.
+- journal: Thu 12/17 10:00: VIX 23.8->22.2, second straight tech rebound and Dow up 200, but weak Nov jobs (-6k) clouds Fed and book still bleeding. Nudged risk 0.30->0.35, core names still blocked, LSCC favored; watching for VIX under 20 and book to stabilize before easing further.
