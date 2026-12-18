@@ -3246,3 +3246,9 @@
 - avoid: ['IWM', 'QQQ', 'SPY', 'MSFT', 'VST', 'SPCX', 'WOLF', 'PLTR'] | favor: ['LSCC', 'ATEN']
 - notes: VIX has cooled sharply to 17.9 and the Nasdaq is extending a third-day comeback, so I'm stepping risk-off->neutral/0.5; still cautious with a Fed decision next week, a deeply red book, and the Micron-driven AI wobble lingering. LSCC's winning streak and ATEN's cybersecurity-rally pop are the constructive names.
 - journal: Fri 12/18 13:46: VIX 20.7->17.9, tape firmed as Nasdaq jumped ~1% on continued rebound. Shifted risk-off->neutral, 0.4->0.5; dropped MRNA from avoid, kept core red index/beta names blocked, added ATEN to favored alongside LSCC. Watching VIX holding under 18 and positioning into next week's Fed.
+
+### 2026-12-18T17:20 ET — INTRADAY (ok)
+- regime: neutral | risk_scale: 0.5
+- avoid: ['IWM', 'QQQ', 'SPY', 'MSFT', 'VST', 'SPCX', 'WOLF', 'PLTR'] | favor: ['LSCC', 'ATEN']
+- notes: VIX eased further to 17.2 as the market capped its best three-day rally since April (Dow +600, Nasdaq +~2%), so conditions are constructive, but I'm holding neutral/0.5 into the weekend with a Fed decision/likely hike looming next week and a still deeply-red book. LSCC's 33% winning-streak run and ATEN's cyber-rally pop remain the lone constructive names.
+- journal: Fri 12/18 17:20: VIX 17.9->17.2, three-day rebound closed strong but day P&L only +2 and book still red. Held neutral/0.5, same avoid list of beta/index/earnings-risk names; LSCC/ATEN favored. Watching next week's Fed decision before easing further.
