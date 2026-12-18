@@ -1455,6 +1455,45 @@
    "sale": "ec3a1fc9-e227-4711-8b00-cea872ad4379",
    "symbol": "ORKA",
    "term": "ST"
+  },
+  {
+   "basis": 5.26,
+   "close_date": "2026-12-18",
+   "close_fill": 159,
+   "gain": -0.485743,
+   "open_date": "2026-12-17",
+   "open_fill": 156,
+   "proceeds": 4.774256,
+   "qty": 0.020951667,
+   "sale": "5fda184f-520e-46e7-a895-f1eaa787cbee",
+   "symbol": "MRNA",
+   "term": "ST"
+  },
+  {
+   "basis": 5.29,
+   "close_date": "2026-12-18",
+   "close_fill": 159,
+   "gain": -0.718809,
+   "open_date": "2026-12-17",
+   "open_fill": 158,
+   "proceeds": 4.571191,
+   "qty": 0.020060522,
+   "sale": "5fda184f-520e-46e7-a895-f1eaa787cbee",
+   "symbol": "MRNA",
+   "term": "ST"
+  },
+  {
+   "basis": 5.24,
+   "close_date": "2026-12-18",
+   "close_fill": 160,
+   "gain": -0.440235,
+   "open_date": "2026-12-14",
+   "open_fill": 151,
+   "proceeds": 4.799765,
+   "qty": 0.125925213,
+   "sale": "6c81666a-31d8-4a8c-b65d-a5afabe5cce8",
+   "symbol": "VKTX",
+   "term": "ST"
   }
  ],
  "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
@@ -1462,13 +1501,11 @@
  "open": {
   "IWM": 0.137264116,
   "LSCC": 0.062426806,
-  "MRNA": 0.041012189,
   "MSFT": 0.025130111,
   "PLTR": 0.042013208,
   "QQQ": 0.058331282,
   "SPCX": 0.035695452,
   "SPY": 0.053798739,
-  "VKTX": 0.125925213,
   "VST": 0.069801133,
   "WOLF": 0.185720327
  },
@@ -1482,19 +1519,19 @@
      "net": 0.0,
      "sales": 0
     },
-    "net": -32.99,
-    "sales": 65,
+    "net": -34.63,
+    "sales": 67,
     "st": {
      "gains": 0.72,
-     "losses": -33.71,
-     "net": -32.99,
-     "sales": 65
+     "losses": -35.35,
+     "net": -34.63,
+     "sales": 67
     }
    }
   },
-  "fills": 159,
-  "last_fill": "2026-12-17T15:15:25.161926Z",
-  "last_sale": "2026-12-15",
+  "fills": 161,
+  "last_fill": "2026-12-18T14:45:26.648909Z",
+  "last_sale": "2026-12-18",
   "lt": {
    "gains": 0.0,
    "losses": 0.0,
@@ -1502,18 +1539,18 @@
    "sales": 0
   },
   "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
-  "net": -32.99,
-  "reconciliation_residual": -0.0388,
+  "net": -34.63,
+  "reconciliation_residual": -0.044,
   "renames": {
    "BKH": "HZN"
   },
-  "sales": 65,
+  "sales": 67,
   "since": "2026-08-12",
   "st": {
    "gains": 0.72,
-   "losses": -33.71,
-   "net": -32.99,
-   "sales": 65
+   "losses": -35.35,
+   "net": -34.63,
+   "sales": 67
   },
   "state": "ok",
   "wash_watch": {
