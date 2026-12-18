@@ -465,6 +465,11 @@
    "qty": 0.020060522,
    "symbol": "MRNA",
    "t": "2026-12-17"
+  },
+  {
+   "qty": 0.133524966,
+   "symbol": "ATEN",
+   "t": "2026-12-18"
   }
  ],
  "closed": [
@@ -1499,6 +1504,7 @@
  "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
  "note": "NOT a tax document. The broker 1099-B is authoritative. Wash-sale figures are an UPPER BOUND for a tax preparer to judge, not an adjustment.",
  "open": {
+  "ATEN": 0.133524966,
   "IWM": 0.137264116,
   "LSCC": 0.062426806,
   "MSFT": 0.025130111,
@@ -1529,8 +1535,8 @@
     }
    }
   },
-  "fills": 161,
-  "last_fill": "2026-12-18T14:45:26.648909Z",
+  "fills": 162,
+  "last_fill": "2026-12-18T15:00:36.638723Z",
   "last_sale": "2026-12-18",
   "lt": {
    "gains": 0.0,
