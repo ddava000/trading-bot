@@ -3240,3 +3240,9 @@
 - avoid: ['VST', 'IWM', 'QQQ', 'SPY', 'MSFT', 'PLTR', 'VKTX', 'SPCX', 'WOLF', 'MRNA'] | favor: ['LSCC']
 - notes: Yesterday's tech-led rally is fading as Micron's post-earnings slump drags Nasdaq-100 futures lower and VIX ticked back up to 20.7; with a weak November jobs report and a Fed decision/likely hike looming next week against a deeply red book, I'm stepping back to risk-off/0.4. LSCC remains the lone constructive name.
 - journal: Fri 12/18 10:01: VIX 20.4->20.7, Micron earnings miss stalling the rebound and futures mixed/soft. Shifted neutral->risk-off, trimmed 0.5->0.4; kept core red names blocked and added MRNA to avoid (news-driven, priced in). Watching VIX direction and next week's Fed.
+
+### 2026-12-18T13:46 ET — INTRADAY (ok)
+- regime: neutral | risk_scale: 0.5
+- avoid: ['IWM', 'QQQ', 'SPY', 'MSFT', 'VST', 'SPCX', 'WOLF', 'PLTR'] | favor: ['LSCC', 'ATEN']
+- notes: VIX has cooled sharply to 17.9 and the Nasdaq is extending a third-day comeback, so I'm stepping risk-off->neutral/0.5; still cautious with a Fed decision next week, a deeply red book, and the Micron-driven AI wobble lingering. LSCC's winning streak and ATEN's cybersecurity-rally pop are the constructive names.
+- journal: Fri 12/18 13:46: VIX 20.7->17.9, tape firmed as Nasdaq jumped ~1% on continued rebound. Shifted risk-off->neutral, 0.4->0.5; dropped MRNA from avoid, kept core red index/beta names blocked, added ATEN to favored alongside LSCC. Watching VIX holding under 18 and positioning into next week's Fed.
