@@ -1,0 +1,23 @@
+{
+  "regime": "neutral",
+  "risk_scale": 0.5,
+  "avoid_symbols": [
+    "IWM",
+    "QQQ",
+    "SPY",
+    "MSFT",
+    "VST",
+    "SPCX",
+    "WOLF",
+    "PLTR"
+  ],
+  "favor_symbols": [
+    "LSCC",
+    "ATEN"
+  ],
+  "notes": "VIX has cooled sharply to 17.9 and the Nasdaq is extending a third-day comeback, so I'm stepping risk-off->neutral/0.5; still cautious with a Fed decision next week, a deeply red book, and the Micron-driven AI wobble lingering. LSCC's winning streak and ATEN's cybersecurity-rally pop are the constructive names.",
+  "journal_entry": "Fri 12/18 13:46: VIX 20.7->17.9, tape firmed as Nasdaq jumped ~1% on continued rebound. Shifted risk-off->neutral, 0.4->0.5; dropped MRNA from avoid, kept core red index/beta names blocked, added ATEN to favored alongside LSCC. Watching VIX holding under 18 and positioning into next week's Fed.",
+  "date": "2026-12-18",
+  "mode": "INTRADAY",
+  "updated_at": "2026-12-18T13:46 ET"
+}
