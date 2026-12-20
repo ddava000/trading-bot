@@ -1560,7 +1560,7 @@ def alpaca_asset(sym):
         except Exception: _ASSET_CACHE[sym] = {}
     return _ASSET_CACHE[sym]
 
-# LEVERAGED AND INVERSE FUNDS ARE NEVER BOUGHT (Devon, 2026-11-25). The rails are cash only, no leverage, no shorting, and a 2x or 3x fund
+# LEVERAGED AND INVERSE FUNDS ARE NEVER BOUGHT (kept by Devon 2026-12-15; authorization history below). The rails are cash only, no leverage, no shorting, and a 2x or 3x fund
 # is leverage bought with cash, an inverse fund is a short bought with cash. The screeners keep surfacing them because they top the volume
 # and %-move lists: Arm A bought HOOG (2x long HOOD) 09-03, BRZU (Brazil bull 2x) 10-05, AAOZ (2x short AAOI) and GDXD (-3x inverse
 # leveraged ETN) both on 11-18, and others on paper. Keyed on the broker's own asset NAME, because Alpaca has no leveraged flag.
@@ -1568,6 +1568,10 @@ def alpaca_asset(sym):
 # operating company (Build-A-Bear, 10x Genomics, V2X, Ultra Clean, Triple Flag and Daily Journal all pass). Each alternative below has
 # a test that only it catches. "Short-term", "ultra-short", "long/short" and "leveraged loan" funds are NOT excluded: none is leveraged or
 # inverse.
+# AUTHORIZATION HISTORY (Devon, via the LAPTOP BOT mailbox 2026-12-15, after this filter had been live four trading days): shown it
+# would have refused four real fund buys made with his money (HOOG, BRZU, AAOZ, GDXD), he chose "keep it". That 2026-12-15 keep
+# decision is the live authorization. An earlier 2026-11-25 approval is on record but he does not remember it, so it is UNCONFIRMED:
+# do not carry it forward as settled fact. Either way the code stays; do not loosen the regex or move it toward the sell path.
 LEV_INV_RX = re.compile("|".join([
     r"(?<![\w.])[1-5](?:\.\d+)?[x\u00d7]",                # a stated multiple: 2X, -3X, 1.25x, 2xLeveraged (not 10x Genomics, not V2X Inc.)
     r"\binverse\b",
