@@ -475,6 +475,11 @@
    "qty": 0.109237414,
    "symbol": "TEM",
    "t": "2026-12-21"
+  },
+  {
+   "qty": 0.116116836,
+   "symbol": "ATEN",
+   "t": "2026-12-21"
   }
  ],
  "closed": [
@@ -1509,7 +1514,7 @@
  "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
  "note": "NOT a tax document. The broker 1099-B is authoritative. Wash-sale figures are an UPPER BOUND for a tax preparer to judge, not an adjustment.",
  "open": {
-  "ATEN": 0.133524966,
+  "ATEN": 0.249641802,
   "IWM": 0.137264116,
   "LSCC": 0.062426806,
   "MSFT": 0.025130111,
@@ -1541,8 +1546,8 @@
     }
    }
   },
-  "fills": 163,
-  "last_fill": "2026-12-21T14:45:30.004606Z",
+  "fills": 164,
+  "last_fill": "2026-12-21T15:00:36.139954Z",
   "last_sale": "2026-12-18",
   "lt": {
    "gains": 0.0,
