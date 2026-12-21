@@ -1,5 +1,5 @@
 {
- "arm_a_watch_at": "2026-12-21T09:59",
+ "arm_a_watch_at": "2026-12-21T10:15",
  "dry": false,
  "equity": 389.48,
  "held": [
@@ -7,9 +7,7 @@
   "QQQ",
   "SPY"
  ],
- "hold": 0,
  "holds": [],
- "index": 378.35,
  "machine": {
   "guards": {
    "fast_startup": 1,
@@ -87,9 +85,5 @@
    }
   }
  },
- "regime": "neutral",
- "risk": 0.5,
- "settled": 10.93,
- "trade": 0.0,
- "ts": "2026-12-21T10:00"
+ "ts": "2026-12-21T10:15"
 }
