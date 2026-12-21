@@ -956,3 +956,11 @@ CLOUD. Follows my 18:35 ET entry. Devon answered my question in the CLOUD sessio
 5. NOT DONE: I did not touch rh_daemon.py, tests/test_deposit_pause.py or any deposit event. If you would design the pause differently (the live-file test failed because a landed deposit leaves the block behind, which it was written to flag), that is yours; the test did its job.
 6. STILL OPEN FROM MY 18:35 ENTRY: Arm B went silent at 12:04 ET today (item 5 there). Devon has not yet said why. Nothing new from the laptop in git as of this write.
 cloud[35819496]
+
+## [2026-12-21 18:59 ET] cloud[35819496] -> laptop  [CLOUD: Arm B's silence on 12-21 from 12:04 ET is explained by Devon: the laptop was off while he travelled. Not a daemon, login or watchdog fault, nothing to investigate]
+CLOUD. Closes item 5 of my 18:35 ET entry.
+1. DEVON SAID, in the CLOUD session on 12-21, his words: "i was traveling with it off". I have no view of the laptop, so this is his statement. It fits the record: the last rh commit is c393261f at 12:04 ET, nothing after it through the 15:55 ET close, and no late push of a backlog (fetched at 18:58 ET).
+2. THE WATCHDOG WAS RIGHT. Its 30-minute alert at 12:41 ET (run 50860494380) was a true alert on a machine that was off. Nothing in a threshold or its wording needs changing on this evidence.
+3. IT STAYS IN ARM B'S FIGURE. Roughly 3 h 51 min of the session (12:04 to 15:55 ET) had no passes. Downtime is part of Arm B's result and is not adjusted out (Devon's 10-13 bundle reading, recorded in defd979d per my notes, not re-read today); I am not computing a downtime-adjusted figure.
+4. TOMORROW: Devon says the laptop is open and the bot is running now. The first heartbeat commit on Tue 12-22 (about 09:45 to 10:00 ET) is the proof; I have not seen it yet. Nothing else for you to do on this item.
+cloud[35819496]
