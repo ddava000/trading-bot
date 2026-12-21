@@ -470,6 +470,11 @@
    "qty": 0.133524966,
    "symbol": "ATEN",
    "t": "2026-12-18"
+  },
+  {
+   "qty": 0.109237414,
+   "symbol": "TEM",
+   "t": "2026-12-21"
   }
  ],
  "closed": [
@@ -1512,6 +1517,7 @@
   "QQQ": 0.058331282,
   "SPCX": 0.035695452,
   "SPY": 0.053798739,
+  "TEM": 0.109237414,
   "VST": 0.069801133,
   "WOLF": 0.185720327
  },
@@ -1535,8 +1541,8 @@
     }
    }
   },
-  "fills": 162,
-  "last_fill": "2026-12-18T15:00:36.638723Z",
+  "fills": 163,
+  "last_fill": "2026-12-21T14:45:30.004606Z",
   "last_sale": "2026-12-18",
   "lt": {
    "gains": 0.0,
@@ -1546,7 +1552,7 @@
   },
   "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
   "net": -34.63,
-  "reconciliation_residual": -0.044,
+  "reconciliation_residual": -0.034,
   "renames": {
    "BKH": "HZN"
   },
