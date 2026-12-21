@@ -3258,3 +3258,9 @@
 - avoid: ['IWM', 'QQQ', 'SPY', 'MSFT', 'VST', 'SPCX', 'WOLF'] | favor: ['LSCC', 'ATEN', 'PLTR']
 - notes: VIX holding calm at 17.4 and futures extend a now four-day rally into the shortened Christmas week, so conditions stay constructive, but with only $32 cash, a deeply-red book, and Fed/political-noise (Trump pushing rate cuts, Cook ouster) overhang, I'm holding neutral/0.5. LSCC's winning streak, ATEN's cyber pop, and PLTR's premarket strength are the constructive names.
 - journal: Mon 12/21 10:00: VIX 17.2->17.4, rally extends a 4th day on firm futures. Held neutral/0.5; kept index/beta red names blocked, added PLTR to favored on premarket Karp-contract pop (dropped it from avoid). Watching VIX under 18 and Fed/political headlines; cash is nearly exhausted so sizing is self-limiting.
+
+### 2026-12-21T17:11 ET — INTRADAY (ok)
+- regime: neutral | risk_scale: 0.5
+- avoid: ['IWM', 'QQQ', 'SPY', 'MSFT', 'VST', 'SPCX', 'WOLF', 'TEM', 'ATEN'] | favor: ['LSCC', 'PLTR']
+- notes: VIX calm at 16.9 and the S&P riding a fourth straight up session into the shortened holiday week, so conditions stay constructive, but with only $19 cash, a deeply-red book, and PCE/Fed-and-political noise (Trump Fed-cut push, Cook ouster) overhanging, I'm holding neutral/0.5. Added ATEN to avoid after the stock-offering dilution/overvaluation flag; LSCC's winning streak and PLTR's breakout stay favored.
+- journal: Mon 12/21 17:11: VIX 17.4->16.9, rally held a 4th day into the close. Kept neutral/0.5; moved ATEN from favored to avoid on the dilutive stock offering and 43%-overvalued note. Watching PCE print and Fed/political headlines; cash nearly exhausted ($19) so sizing is self-limiting.
