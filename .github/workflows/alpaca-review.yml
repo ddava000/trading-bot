@@ -2,9 +2,13 @@ name: Alpaca Weekly Review
 
 on:
   schedule:
-    # Fridays 8:30 PM UTC = 4:30 PM ET (just after the close). Weekly cadence,
-    # so GitHub cron drift doesn't matter.
-    - cron: "30 20 * * 5"
+    # Saturdays 14:30 UTC. That is 09:30 ET in winter (EST, UTC-5) and 10:30 ET
+    # in summer (EDT, UTC-4): either way Saturday morning, hours after Friday's
+    # close has been published, so the dated review can carry a verdict. Moved off
+    # Friday 20:30 UTC (Devon, 2026-12-15): in winter that fired 15:30 ET, before
+    # the 4 PM close, so the review printed "No verdict" every week (seen in the
+    # 2026-12-18 run). Weekly cadence, so GitHub cron drift doesn't matter.
+    - cron: "30 14 * * 6"
   workflow_dispatch:   # run a review on demand
 
 env:

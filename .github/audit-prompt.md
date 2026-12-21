@@ -16,7 +16,7 @@ Look for anything NEW or commonly recommended that the bot lacks:
 STEP 2 — SCORE THE WEEK
 - Read trade_log.jsonl entries from the past 7 days: buys/sells, stop_loss/take_profit/time_stop/hold_stop counts, crypto trades; win/loss on closed round trips where computable.
 - Read holds.json (current holds, basis vs notional).
-- Latest Friday review: `gh run list --workflow alpaca-review.yml --limit 1`, then `gh run view <id> --log` for the vs-SPY summary.
+- Latest weekly review (it runs Saturday morning ET since 2026-12-21, Devon's call of 12-15; before that Friday evening): `gh run list --workflow alpaca-review.yml --limit 1`, then `gh run view <id> --log` for the vs-SPY summary.
 - Bot health: `gh run list --workflow alpaca-bot.yml --limit 20` — investigate any failures.
 - READING THE COMMIT LOG: ~97% of commits are automated heartbeats, so a plain `git log` buries the handful that matter (measured 2026-09-01: 190 of the last 200 were automated; a single 91-minute broker outage alone emitted 85 identical `(degraded)` commits). Do NOT conclude "a lot changed this week" from commit volume, and do not read a quiet log as a quiet week. Filter first:
   `git log --format="%h %an %ad %s" --date=format:"%m-%d %H:%M" -200 | grep -vE " (rh bot [0-9T:-]+ ET \((degraded|heartbeat|change)\)|status heartbeat |brief |trade log |journal )"`
