@@ -8,7 +8,7 @@ Defaults to the PAPER endpoint. To go live, set the ALPACA_BASE_URL secret to
 https://api.alpaca.markets (and use live API keys).
 """
 
-import os, re, math, json, time, requests
+import os, re, math, json, time, requests, collections
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
 
@@ -170,21 +170,42 @@ GMAIL_APP_PW = os.environ.get("GMAIL_APP_PASSWORD", "")
 def _slack(text):
     """Mirror an alert into the Slack channel. Best-effort, never raises.
 
+    RETURNS True only if slack_notify.post reported the message posted; False for anything else (no webhook, a non-200 answer, an
+    import failure, any exception). It used to return nothing, so the one frame that knew whether Slack posted threw the answer
+    away, and the laptop daemon (pythonw.exe, no console, so the print below goes nowhere) logged "Slack mirror still posted" on
+    every email failure with no evidence at all (2026-12-21, LAPTOP BOT: a total DNS loss was recorded as "reached Slack").
+
     Imported lazily and inside a try: an alerting side-channel must never be
     able to stop a trading run, and slack_notify.py is not on the laptop's
     import path in every context.
     """
     try:
         import slack_notify
-        slack_notify.post(text)
+        return bool(slack_notify.post(text))
     except Exception as e:
-        print(f"  [slack mirror failed: {e}]")
+        try:
+            print(f"  [slack mirror failed: {e}]")
+        except Exception:
+            pass                      # a broken console must not change the verdict
+        return False
+
+
+Reach = collections.namedtuple("Reach", "email slack")
 
 
 def send_email(subject, body):
-    """Best-effort Gmail alert, mirrored to Slack. Never raises.
+    """True only if SMTP accepted the message; False otherwise. The email verdict of send_alert, which also reports Slack."""
+    return send_alert(subject, body).email
 
-    RETURNS True only if SMTP actually accepted the message; False otherwise.
+
+def send_alert(subject, body):
+    """Best-effort Gmail alert, mirrored to Slack. Never raises. RETURNS Reach(email, slack): two booleans, each True only on
+    positive evidence (SMTP accepted it; slack_notify.post said it posted). send_email returns just the first.
+
+    A caller that has to decide whether Devon was TOLD (a throttle, a "do not repeat" stamp) must read both: email False with
+    slack False means the message reached nobody, and must not be recorded as delivered. The caller owns what to do with that.
+
+    The email verdict: True only if SMTP actually accepted the message; False otherwise.
     Added at laptop's request (AGENT_MAIL 2026-09-01 17:30): it swallows its own
     exceptions and used to return None whether delivery succeeded or failed, so
     rh_daemon's "emailed: ..." log line meant "handed to send_email", not
@@ -197,15 +218,15 @@ def send_email(subject, body):
     or wrong GMAIL_APP_PASSWORD (which has silently blanked every channel here
     before) cannot also take out Slack.
     """
-    _slack(f"*{subject}*\n{body}")
+    slack_ok = bool(_slack(f"*{subject}*\n{body}"))
     if not GMAIL_APP_PW:
         print("  [email skipped - GMAIL_APP_PASSWORD not set]")
-        return False
+        return Reach(False, slack_ok)
     if not GMAIL_USER:
         # Every mail-sending workflow passes GMAIL_USER as of 2026-08-27. If it is
         # blank the SMTP login would 535-fail anyway; say so plainly instead.
         print("  [email SKIPPED: GMAIL_USER unset/blank - set the repo secret]")
-        return False
+        return Reach(False, slack_ok)
     to = ALERT_TO or GMAIL_USER
     if not ALERT_TO:
         print("  [ALERT_EMAIL unset/blank - sending to the SENDER address instead]")
@@ -243,12 +264,12 @@ def send_email(subject, body):
             print(f"  [email failed: {e}]")
         except Exception:
             pass
-        return False
+        return Reach(False, slack_ok)
     try:
         print(f"  [email sent -> {to}: {subject}]")
     except Exception:
         pass                      # a broken console must never unsend the mail
-    return ok
+    return Reach(ok, slack_ok)
 
 
 # ── Outage alerting state ─────────────────────────────────────────────────────

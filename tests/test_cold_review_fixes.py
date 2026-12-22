@@ -869,7 +869,13 @@ class WatchdogSms(unittest.TestCase):
         got = []
         env = {"GMAIL_APP_PASSWORD": "pw", "GMAIL_USER": "a@b.c", "ALERT_EMAIL": alert_email,
                "SMS_TO": "555@vtext.com", "NTFY_TOPIC": ""}
+        import slack_notify
+        # The Slack mirror MUST be stubbed. W.alert() also posts to Slack, and slack_notify reads SLACK_WEBHOOK_URL at import: wherever
+        # that secret is in the environment (the weekly audit's job has it), this test used to post "RH laptop bot needs attention /
+        # Arm B has not reported for 95 minutes ... Positions are unprotected." to the REAL channel (three posts per run, reproduced
+        # 2026-12-22 with the network faked; five of them appeared in #trading-bots on Sunday 12-20 14:11 ET, the minute of the audit).
         with mock.patch.dict(os.environ, env), \
+             mock.patch.object(slack_notify, "post", lambda *a, **k: True), \
              mock.patch.object(W, "_email", lambda frm, pw, to, subj, body:
                                got.append((to, subj, body))), \
              mock.patch.object(W.bot, "GMAIL_APP_PW", "pw", create=True), \

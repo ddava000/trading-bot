@@ -256,6 +256,9 @@ def build_alert(cs, now_utc, runs, sender=None, git=None):
         subject += " (checked by %s)" % sender
     lines = ["Arm A (the Alpaca bot) looks stuck as of %s." % _hm(now_utc), ""]
     lines += ["- " + describe(c, now_utc, runs, git) for c in cs]
+    if git and git.get("fetch_failed"):
+        lines += ["", "Note: this check could not refresh git (%s), so it did not measure the status.json age; "
+                      "the figures above come from the GitHub Actions API alone." % git["fetch_failed"]]
     lines += ["",
               "Why it matters: Arm A checks its stop-losses itself, in a loop inside each run, with no stop",
               "orders at the broker. While runs are not happening, open positions are NOT being protected.",
@@ -591,13 +594,28 @@ def run_once(now=None, fetch=False, ref=None, fired=None, deliver=default_delive
     if bounds is None or not (bounds[0] <= now <= bounds[1]):
         return 0, "ARM A WATCH: market closed, nothing expected", []
     open_utc = bounds[0]
+    # A FAILED FETCH IS A BLIND CHECK, NOT AN OLD COMMIT (2026-12-21, LAPTOP BOT). _git returns a CompletedProcess: git exits 128 on a
+    # DNS loss, it does not raise, and this used to look only for an exception, so the failure was dropped without a word (reproduced:
+    # returncode 128, no exception). The local ref then stayed at whatever the last good fetch left, its age was read as Arm A's
+    # status.json age (76 minutes, past the 75 urgent level) and the laptop accused a healthy Arm A of "not running" while the runs
+    # list was unreadable too. After a failed fetch the git view is not consulted at all: no commit time, no status.json, so the
+    # stale signal is unknown (never calm, never an outage), and the Actions-API signals stand or fall on their own.
+    fetch_failed = None
     if fetch:
         try:
-            _git("fetch", "-q", "origin", "main", timeout=60)
+            r = _git("fetch", "-q", "origin", "main", timeout=60)
+            if r.returncode != 0:
+                msg = ((r.stderr or "").strip() or "no message")[-120:]
+                fetch_failed = "git fetch exited %s: %s" % (r.returncode, msg.encode("ascii", "replace").decode("ascii"))
         except Exception as e:
-            print("  [arm a watch: git fetch failed: %s]" % e)
-    commit = get_commit_time(ref or "HEAD")
-    status = get_status(ref)
+            fetch_failed = ("git fetch raised %s" % e).encode("ascii", "replace").decode("ascii")
+        if fetch_failed:
+            print("  [arm a watch: %s]" % fetch_failed)
+    if fetch_failed:
+        commit, status = None, None
+    else:
+        commit = get_commit_time(ref or "HEAD")
+        status = get_status(ref)
     who = sender_label(sender)
     get_marker = marker_reader(get_marker, get_runs, get_commit_time)
     try:
@@ -608,12 +626,15 @@ def run_once(now=None, fetch=False, ref=None, fired=None, deliver=default_delive
     runs, lagged = reconcile(get_runs(), get_job_state)
     sig, runs, by_git = measure_with_git(now, open_utc, commit, status, runs, marker)
     if all(v is None for v in sig.values()):
-        return 1, "ARM A WATCH: could not measure anything (no git history, no status.json, no runs list)", []
+        why = "; %s, so this check is blind and says nothing about Arm A; no alert" % fetch_failed if fetch_failed else ""
+        return 1, "ARM A WATCH: could not measure anything (no git history, no status.json, no runs list)" + why, []
 
     def f(k):
         return "unknown" if sig[k] is None else "%.0fm" % sig[k]
     line = "ARM A WATCH: status commit age %s, last run created %s ago, longest wait for a machine %s" % (
         f("stale"), f("no_trigger"), f("queued"))
+    if fetch_failed:
+        line += " | git view NOT used (%s): the status commit age was not measured" % fetch_failed
     if lagged:
         line += " (%d run row(s) said queued while their job was already running; not counted)" % lagged
     by_ts = [r for r in by_git if r.get("proof") != "start marker"]
@@ -627,7 +648,7 @@ def run_once(now=None, fetch=False, ref=None, fired=None, deliver=default_delive
     git = {"commit": commit, "pass_started": parse_status_ts(status) if status else None,
            "ran_ids": {r.get("id") for r in by_git if r.get("proof") != "start marker"},
            "marker_ids": {r.get("id") for r in by_git if r.get("proof") == "start marker"},
-           "marker": marker, "marker_checked": get_marker is not None}
+           "marker": marker, "marker_checked": get_marker is not None, "fetch_failed": fetch_failed}
     had_active = _active(fired)
     cs = crossings(sig, fired, window)
     if any(c["signal"] == "queued" for c in cs) and not any(c["signal"] == "queued" and c["urgent"] for c in cs):
