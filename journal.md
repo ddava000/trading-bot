@@ -3288,3 +3288,9 @@
 - avoid: ['LSCC', 'WOLF', 'TEM', 'IWM', 'QQQ', 'SPY', 'MSFT', 'VST', 'SPCX', 'ATEN'] | favor: ['PLTR']
 - notes: Chip-stock selloff on Nvidia downgrade and new AI restriction bill is holding the year-end rally back, with VIX easing slightly to 17.4; book is deeply red and cash is just $19, so I'm staying defensive at 0.4. Chip-exposed and index/beta names stay blocked, ATEN stays out post-offering.
 - journal: Tue 12/22 15:30: VIX 17.7->17.4, chip tape still heavy on NVDA downgrade/restriction headlines but no fresh shock. No change — neutral/0.4, same avoid list, PLTR still favored on its breakout. Cash near-empty self-limits sizing; watching PCE print and Fed/political overhang into next week.
+
+### 2026-12-22T16:58 ET — INTRADAY (ok)
+- regime: neutral | risk_scale: 0.4
+- avoid: ['LSCC', 'WOLF', 'TEM', 'IWM', 'QQQ', 'SPY', 'MSFT', 'VST', 'SPCX', 'ATEN'] | favor: ['PLTR']
+- notes: End-of-day Tuesday: chip-stock selloff on Nvidia downgrade and AI-restriction bill broke the 4-day rally, VIX easing to 17.3 but tape still heavy with Fed/PCE and tariff headlines overhanging. Deeply-red book and $19 cash keep me defensive at 0.4; chip and index/beta names stay blocked, ATEN out post-offering.
+- journal: Tue 12/22 16:58: Market closing lower first time in 5 days on chip weakness; VIX 17.4->17.3, no fresh shock. Holding neutral/0.4, same avoid list, PLTR still favored on breakout. Cash near-empty self-limits sizing; watching PCE print and Fed decision/political overhang into next week.
