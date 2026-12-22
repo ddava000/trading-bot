@@ -16,9 +16,9 @@
   "favor_symbols": [
     "PLTR"
   ],
-  "notes": "Nasdaq futures broke a 4-day streak on a chip-stock selloff tied to a new AI chip restriction bill, and VIX ticked up to 17.7, so I'm trimming to 0.4 and adding chip names (LSCC, WOLF) to avoid. PCE/Fed and political (Trump 3-point cut push) overhang plus a deeply-red book and $19 cash keep me defensive.",
-  "journal_entry": "Tue 12/22 10:00: Regime shifted more defensive \u2014 chip selloff on AI-restriction bill ended the rally, VIX 17.0->17.7. Moved LSCC off favored to avoid (chip exposure), cut risk 0.5->0.4. Cash near-empty ($19) self-limits sizing; watching chip-tape bleed and this week's PCE print.",
+  "notes": "Chip-stock selloff on Nvidia downgrade and new AI restriction bill is holding the year-end rally back, with VIX easing slightly to 17.4; book is deeply red and cash is just $19, so I'm staying defensive at 0.4. Chip-exposed and index/beta names stay blocked, ATEN stays out post-offering.",
+  "journal_entry": "Tue 12/22 15:30: VIX 17.7->17.4, chip tape still heavy on NVDA downgrade/restriction headlines but no fresh shock. No change \u2014 neutral/0.4, same avoid list, PLTR still favored on its breakout. Cash near-empty self-limits sizing; watching PCE print and Fed/political overhang into next week.",
   "date": "2026-12-22",
   "mode": "INTRADAY",
-  "updated_at": "2026-12-22T10:00 ET"
+  "updated_at": "2026-12-22T15:30 ET"
 }
