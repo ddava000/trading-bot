@@ -3276,3 +3276,9 @@
 - avoid: ['IWM', 'QQQ', 'SPY', 'MSFT', 'VST', 'SPCX', 'WOLF', 'TEM', 'ATEN'] | favor: ['LSCC', 'PLTR']
 - notes: VIX calm at 17.0 with the S&P closing a fourth straight up session into the shortened holiday week, so conditions stay constructive, but with only $19 cash, a deeply-red book, and PCE/Fed-plus-political overhang (Trump's rate-cut push, Cook ouster, possible hike), I'm holding neutral/0.5. Index/beta red names and ATEN (dilutive offering) stay blocked; LSCC's streak and PLTR's breakout stay favored.
 - journal: Mon 12/21 19:51: VIX steady 17.0, rally held a 4th day into the close. No change — neutral/0.5, same avoid list with ATEN still blocked post-offering, LSCC/PLTR favored. Cash nearly exhausted ($19) so sizing is self-limiting; watching PCE print and Fed/political headlines into next week's decision.
+
+### 2026-12-22T10:00 ET — INTRADAY (ok)
+- regime: neutral | risk_scale: 0.4
+- avoid: ['LSCC', 'WOLF', 'TEM', 'IWM', 'QQQ', 'SPY', 'MSFT', 'VST', 'SPCX', 'ATEN'] | favor: ['PLTR']
+- notes: Nasdaq futures broke a 4-day streak on a chip-stock selloff tied to a new AI chip restriction bill, and VIX ticked up to 17.7, so I'm trimming to 0.4 and adding chip names (LSCC, WOLF) to avoid. PCE/Fed and political (Trump 3-point cut push) overhang plus a deeply-red book and $19 cash keep me defensive.
+- journal: Tue 12/22 10:00: Regime shifted more defensive — chip selloff on AI-restriction bill ended the rally, VIX 17.0->17.7. Moved LSCC off favored to avoid (chip exposure), cut risk 0.5->0.4. Cash near-empty ($19) self-limits sizing; watching chip-tape bleed and this week's PCE print.
