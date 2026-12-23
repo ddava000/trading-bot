@@ -3312,3 +3312,9 @@
 - avoid: ['LSCC', 'WOLF', 'TEM', 'IWM', 'QQQ', 'SPY', 'MSFT', 'VST', 'SPCX', 'ATEN'] | favor: ['PLTR']
 - notes: Market shook off the hot PCE print — S&P/Dow green, tech bouncing (MSFT surging), VIX easing to 15.8 from 17.3 as the feared event passed without a selloff. Stepping back up to neutral/0.4 but still cautious into a thin holiday half-day with a deeply-red book and only $31 cash.
 - journal: Wed 12/23 15:11: Hot PCE got absorbed — indices higher, VIX 17.3->15.8, event risk cleared constructively. Lifted 0.3->0.4 back to neutral, same avoid list, PLTR still only favored. Thin year-end liquidity and near-empty cash self-limit; watching for any late-day fade into the close.
+
+### 2026-12-23T16:50 ET — INTRADAY (ok)
+- regime: neutral | risk_scale: 0.4
+- avoid: ['LSCC', 'WOLF', 'TEM', 'IWM', 'QQQ', 'SPY', 'MSFT', 'VST', 'SPCX', 'ATEN'] | favor: ['PLTR']
+- notes: End-of-day check: market held its gains after absorbing the hot PCE print, VIX calm at 15.9, tape constructive into year-end. Staying neutral/0.4 — near-empty $31 cash and a deeply-red book keep me defensive despite the benign close.
+- journal: Wed 12/23 16:50: Close holds green, PCE fully digested, VIX steady 15.9. No change — neutral/0.4, same avoid list, PLTR still only favored. Cash near-empty self-limits sizing; watching holiday-thin liquidity and any post-close headlines into next session.
