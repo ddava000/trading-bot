@@ -3300,3 +3300,9 @@
 - avoid: ['LSCC', 'WOLF', 'TEM', 'IWM', 'QQQ', 'SPY', 'MSFT', 'VST', 'SPCX', 'ATEN'] | favor: ['PLTR']
 - notes: Chip-stock selloff on Nvidia downgrade and new AI export-restriction measure broke the four-day rally; VIX steady at 17.4 but tape heavy with Fed/PCE overhang. Deeply-red book and $19 cash keep me defensive at 0.4; chip and index/beta names stay blocked, ATEN out post-offering.
 - journal: Tue 12/22 18:32: After-hours check, no fresh shock — chip weakness and export-curb headlines persist, VIX flat 17.4. Holding neutral/0.4, same avoid list, PLTR still favored on breakout. Cash near-empty self-limits sizing; watching PCE print and Fed decision into next week.
+
+### 2026-12-23T10:00 ET — INTRADAY (ok)
+- regime: risk-off | risk_scale: 0.3
+- avoid: ['LSCC', 'WOLF', 'TEM', 'IWM', 'QQQ', 'SPY', 'MSFT', 'VST', 'SPCX', 'ATEN'] | favor: ['PLTR']
+- notes: Hotter-than-expected PCE print hit the tape at the open — Nasdaq futures down, chip stocks sliding again, year-end rally stalled; VIX still modest at 17.3 but the inflation surprise plus deeply-red book warrants a defensive step down to 0.3. Index/beta and chip names stay blocked.
+- journal: Wed 12/23 10:00: Feared PCE came in hot — chips and index futures lower, event risk now realized rather than pending. Cut risk 0.4->0.3, tilt risk-off, same avoid list, PLTR still only favored. Thin holiday liquidity and $19 cash self-limit; watching whether the inflation selloff deepens or fades into the half-day.
