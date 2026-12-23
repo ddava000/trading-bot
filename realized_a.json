@@ -1509,6 +1509,19 @@
    "sale": "6c81666a-31d8-4a8c-b65d-a5afabe5cce8",
    "symbol": "VKTX",
    "term": "ST"
+  },
+  {
+   "basis": 7.89,
+   "close_date": "2026-12-23",
+   "close_fill": 164,
+   "gain": -0.576337,
+   "open_date": "2026-12-21",
+   "open_fill": 162,
+   "proceeds": 7.313663,
+   "qty": 0.109237414,
+   "sale": "5ec909d2-139b-4a28-995d-9f98bba9d11f",
+   "symbol": "TEM",
+   "term": "ST"
   }
  ],
  "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
@@ -1522,7 +1535,6 @@
   "QQQ": 0.058331282,
   "SPCX": 0.035695452,
   "SPY": 0.053798739,
-  "TEM": 0.109237414,
   "VST": 0.069801133,
   "WOLF": 0.185720327
  },
@@ -1536,19 +1548,19 @@
      "net": 0.0,
      "sales": 0
     },
-    "net": -34.63,
-    "sales": 67,
+    "net": -35.21,
+    "sales": 68,
     "st": {
      "gains": 0.72,
-     "losses": -35.35,
-     "net": -34.63,
-     "sales": 67
+     "losses": -35.93,
+     "net": -35.21,
+     "sales": 68
     }
    }
   },
-  "fills": 164,
-  "last_fill": "2026-12-21T15:00:36.139954Z",
-  "last_sale": "2026-12-18",
+  "fills": 165,
+  "last_fill": "2026-12-23T14:52:27.21521Z",
+  "last_sale": "2026-12-23",
   "lt": {
    "gains": 0.0,
    "losses": 0.0,
@@ -1556,18 +1568,18 @@
    "sales": 0
   },
   "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
-  "net": -34.63,
-  "reconciliation_residual": -0.024,
+  "net": -35.21,
+  "reconciliation_residual": -0.0477,
   "renames": {
    "BKH": "HZN"
   },
-  "sales": 67,
+  "sales": 68,
   "since": "2026-08-12",
   "st": {
    "gains": 0.72,
-   "losses": -35.35,
-   "net": -34.63,
-   "sales": 67
+   "losses": -35.93,
+   "net": -35.21,
+   "sales": 68
   },
   "state": "ok",
   "wash_watch": {
