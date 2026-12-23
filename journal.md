@@ -3306,3 +3306,9 @@
 - avoid: ['LSCC', 'WOLF', 'TEM', 'IWM', 'QQQ', 'SPY', 'MSFT', 'VST', 'SPCX', 'ATEN'] | favor: ['PLTR']
 - notes: Hotter-than-expected PCE print hit the tape at the open — Nasdaq futures down, chip stocks sliding again, year-end rally stalled; VIX still modest at 17.3 but the inflation surprise plus deeply-red book warrants a defensive step down to 0.3. Index/beta and chip names stay blocked.
 - journal: Wed 12/23 10:00: Feared PCE came in hot — chips and index futures lower, event risk now realized rather than pending. Cut risk 0.4->0.3, tilt risk-off, same avoid list, PLTR still only favored. Thin holiday liquidity and $19 cash self-limit; watching whether the inflation selloff deepens or fades into the half-day.
+
+### 2026-12-23T15:11 ET — INTRADAY (ok)
+- regime: neutral | risk_scale: 0.4
+- avoid: ['LSCC', 'WOLF', 'TEM', 'IWM', 'QQQ', 'SPY', 'MSFT', 'VST', 'SPCX', 'ATEN'] | favor: ['PLTR']
+- notes: Market shook off the hot PCE print — S&P/Dow green, tech bouncing (MSFT surging), VIX easing to 15.8 from 17.3 as the feared event passed without a selloff. Stepping back up to neutral/0.4 but still cautious into a thin holiday half-day with a deeply-red book and only $31 cash.
+- journal: Wed 12/23 15:11: Hot PCE got absorbed — indices higher, VIX 17.3->15.8, event risk cleared constructively. Lifted 0.3->0.4 back to neutral, same avoid list, PLTR still only favored. Thin year-end liquidity and near-empty cash self-limit; watching for any late-day fade into the close.
