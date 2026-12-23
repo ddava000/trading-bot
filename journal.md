@@ -3318,3 +3318,9 @@
 - avoid: ['LSCC', 'WOLF', 'TEM', 'IWM', 'QQQ', 'SPY', 'MSFT', 'VST', 'SPCX', 'ATEN'] | favor: ['PLTR']
 - notes: End-of-day check: market held its gains after absorbing the hot PCE print, VIX calm at 15.9, tape constructive into year-end. Staying neutral/0.4 — near-empty $31 cash and a deeply-red book keep me defensive despite the benign close.
 - journal: Wed 12/23 16:50: Close holds green, PCE fully digested, VIX steady 15.9. No change — neutral/0.4, same avoid list, PLTR still only favored. Cash near-empty self-limits sizing; watching holiday-thin liquidity and any post-close headlines into next session.
+
+### 2026-12-23T18:19 ET — INTRADAY (ok)
+- regime: neutral | risk_scale: 0.4
+- avoid: ['LSCC', 'WOLF', 'TEM', 'IWM', 'QQQ', 'SPY', 'MSFT', 'VST', 'SPCX', 'ATEN'] | favor: ['PLTR']
+- notes: VIX calm at 15.7, US-China trade truce extended 6 months and futures steady into a benign inflation report — tape constructive. Holding neutral/0.4 given thin holiday liquidity, a deeply-red book and only $31 cash.
+- journal: Wed 12/23 18:19: Post-close evening check — PCE fully digested, VIX eased 15.9->15.7, trade-truce extension adds a constructive backdrop. No change: neutral/0.4, same avoid list, PLTR still only favored. Near-empty cash self-limits; watching next-session open and any overnight headlines.
