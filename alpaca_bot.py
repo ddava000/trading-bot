@@ -11,6 +11,7 @@ https://api.alpaca.markets (and use live API keys).
 import os, re, math, json, time, requests, collections
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
+from urllib.parse import quote
 
 # ── Config ────────────────────────────────────────────────────────────────────
 # Daily loss halt = max(10% of equity, $20). Loose on purpose: it only stops the
@@ -1223,31 +1224,38 @@ def alpaca_position_gone(sym):
     except Exception:
         return False
 
+NEWS_MAX_PAGES = 4   # x 50 = the newest 200 headlines
+
 def alpaca_news(symbols, minutes, limit=50):
     """Headlines for symbols from Alpaca's news API (Benzinga; included with our
     keys, no extra cost). Returns [(symbols, text, created_at)] newest-first.
-    Fail-open: [] on any error - news can sharpen decisions, never break them. But it SAYS so: the danger-headline
-    tripwire (news_flags, run every fast pass) used to go blind on an error body or an exception without a trace.
-    One page of the newest `limit` articles is enough: they come newest first inside a short window, so a cut-off
-    can only drop headlines older than ones an earlier pass already saw."""
+    Fail-open: news can sharpen decisions, never break them - a failed page returns what was read before it. But it SAYS so: the
+    danger-headline tripwire (news_flags, run every fast pass) used to go blind on an error body or an exception without a trace.
+    Follows next_page_token up to NEWS_MAX_PAGES. It used to stop at the first 50, on the argument that anything older had been seen by
+    an earlier pass. A name that has only just become a buy candidate was never in an earlier pass."""
     if not symbols:
         return []
+    out = []
     try:
         start = (datetime.now(timezone.utc) - timedelta(minutes=minutes)).strftime("%Y-%m-%dT%H:%M:%SZ")
-        d = alpaca_data_get(f"/v1beta1/news?symbols={','.join(sorted(symbols))}"
-                            f"&start={start}&limit={limit}&sort=desc")
-        if not isinstance(d, dict) or "news" not in d:
-            why = (d.get("message") if isinstance(d, dict) else None) or ("no news field" if isinstance(d, dict) else type(d).__name__)
-            print(f"  [news unreadable ({why}) - the danger-headline tripwire is blind for this read]")
-            return []
-        out = []
-        for a in (d.get("news") or []):
-            txt = f"{a.get('headline') or ''} {a.get('summary') or ''}".strip()
-            out.append((a.get("symbols") or [], txt, a.get("created_at") or ""))
-        return out
+        base = f"/v1beta1/news?symbols={','.join(sorted(symbols))}&start={start}&limit={limit}&sort=desc"
+        token = None
+        for _ in range(NEWS_MAX_PAGES):
+            d = alpaca_data_get(base + (f"&page_token={quote(token, safe='')}" if token else ""))
+            if not isinstance(d, dict) or "news" not in d:
+                why = (d.get("message") if isinstance(d, dict) else None) or ("no news field" if isinstance(d, dict) else type(d).__name__)
+                print(f"  [news unreadable ({why}) - the danger-headline tripwire is blind for this read]")
+                return out
+            for a in (d.get("news") or []):
+                txt = f"{a.get('headline') or ''} {a.get('summary') or ''}".strip()
+                out.append((a.get("symbols") or [], txt, a.get("created_at") or ""))
+            token = d.get("next_page_token")
+            if not token:
+                return out
+        print(f"  [news: over {NEWS_MAX_PAGES * limit} headlines in the window - the older ones were not scanned]")
     except Exception as e:
         print(f"  [news unreadable ({type(e).__name__}) - the danger-headline tripwire is blind for this read]")
-        return []
+    return out
 
 def news_flags(symbols, minutes):
     """The tripwire: {sym: headline_snippet} for names carrying a DANGER_WORDS
@@ -1806,7 +1814,11 @@ def run_bot():
     vix = yf_vix()
     print(f"VIX={vix:.1f}")
     if vix > 35:
-        print("VIX>35. Halt."); return
+        # Buys off, exits on: the same rule as the daily loss cap above. This used to `return`, which also skipped the full cycle's
+        # take-profit, time stop, signal sells and diversify trim, and published no status.json (ARM A WATCH reads that as a frozen bot
+        # once it is 35 minutes old). It happened on 2026-11-20: runs 44811917815 (15:30 ET, VIX 35.5) and 44814163022 (15:45 ET, VIX 36.2).
+        halted = True
+        print("VIX>35. Halt - buys OFF, exits still live.")
     vix_scale = 0.50 if vix > 25 else (0.75 if vix > 20 else 1.00)
 
     # Market data - Alpaca official batch API first (2 calls for the whole
@@ -1852,6 +1864,27 @@ def run_bot():
 
     sold_now = set()   # exits this run - never re-buy the same name the same run
 
+    # RECORD EACH ORDER AS IT IS PLACED. The log and the holds ledger used to be written once, after everything else in the cycle, so anything
+    # that raised in between lost the record of an order the broker had already taken: no stop cooldown, no time-stop date, and a new hold
+    # read as a -7% trade position. The workflow's persist step runs even when this one fails, so what is on disk survives. A disk error here
+    # must never make a placed order look failed, so it is printed and the write is retried at the end, where it raises as it always did.
+    unwritten = []
+
+    def _record(entry):
+        trades_log.append(entry)
+        try:
+            with open("trade_log.jsonl", "a") as f:
+                f.write(json.dumps(entry) + "\n")
+        except Exception as e:
+            unwritten.append(entry)
+            print(f"  [trade_log write failed ({type(e).__name__}); will retry at the end of the run]")
+
+    def _save_holds_now():
+        try:
+            save_holds(holds)
+        except Exception as e:
+            print(f"  [holds.json write failed ({type(e).__name__}); will retry at the end of the run]")
+
     def _exit(sym, qty, live, tag, extra, sig=None):
         """Shared exit path: place the sell, book cash, log with context."""
         nonlocal cash, low_cash
@@ -1873,7 +1906,7 @@ def run_bot():
                 if tag == "NEWS-EXIT":   entry["news_exit"]   = True
                 if sig: entry.update({"rsi": round(sig["rsi"], 1), "trend": sig["trend"],
                                       "consensus": sig["consensus"], "sells": sig.get("sells")})
-                trades_log.append(entry)
+                _record(entry)
                 return True
             events.append(f"{tag} {sym} -> REJECTED: {(r or {}).get('message', r)}")
         except Exception as e:
@@ -1962,7 +1995,7 @@ def run_bot():
                else f"gave back 40% from peak ${peak:.2f}")
         if _exit(sym, positions[sym]["qty"], live, "HOLD-STOP",
                  f"(live ${live:.2f} <= ${floor_:.2f}: {why})"):
-            holds.pop(sym); holds_dirty = True
+            holds.pop(sym); holds_dirty = True; _save_holds_now()
 
     # 3b) DIVERSIFY (2026-07-02): the hold book must never become one trade.
     # Week-1 failure: AMAT+MU+SNDK - 100% semis - sank the week together when the
@@ -1997,7 +2030,7 @@ def run_bot():
             if _exit(sym, positions[sym]["qty"], market[sym]["live"], "DIVERSIFY",
                      f"({len(comp)} holds move as one theme {sorted(comp)} - max {HOLD_CLUSTER_MAX})",
                      sigs.get(sym)):
-                holds.pop(sym); holds_dirty = True
+                holds.pop(sym); holds_dirty = True; _save_holds_now()
 
     # RETIRE a sleeve whose cap has been set to 0. Zeroing a cap stops NEW buys but
     # leaves existing positions to dribble out over weeks via stops/time-stops, which
@@ -2012,7 +2045,7 @@ def run_bot():
             if not live: continue
             if _exit(sym, p["qty"], live, "SLEEVE-RETIRED",
                      "(active sleeves switched OFF - index-only mode)", sigs.get(sym)):
-                if sym in holds: holds.pop(sym); holds_dirty = True
+                if sym in holds: holds.pop(sym); holds_dirty = True; _save_holds_now()
     if CRYPTO_PCT == 0 and crypto_pos:
         for flat, p in list(crypto_pos.items()):
             pair = crypto_flat[flat]
@@ -2025,7 +2058,7 @@ def run_bot():
                 if _ok(r):
                     cash += p["qty"] * live
                     events.append(f"SLEEVE-RETIRED {pair} -> PLACED ({r['id']})")
-                    trades_log.append({"ts": et.strftime("%Y-%m-%dT%H:%M"), "mode": MODE,
+                    _record({"ts": et.strftime("%Y-%m-%dT%H:%M"), "mode": MODE,
                         "acct": acct_tag, "symbol": pair, "side": "sell", "crypto": True,
                         "qty": p["qty"], "retired": True, "order_id": r["id"],
                         "live": live, "vix": round(vix, 1)})
@@ -2036,7 +2069,9 @@ def run_bot():
     # trims any ETF >25% over target (cleans a legacy overweight + keeps the core
     # balanced long-term), buys toward target when under, DCA'd and paced. The active
     # sleeves never touch the index ETFs. Left alone on a halt day.
-    if not halted and not low_cash:
+    # NOT gated on low_cash: the trim is a SALE and raises cash. Behind that gate an overweight core stayed overweight for exactly as long as
+    # the account was short of cash. The buy branch needs no gate of its own: under $5 of cash `amt` is under MIN_ORDER_ABS.
+    if not halted:
         per_tgt = equity * INDEX_CORE_PCT / len(INDEX_ETFS)
         for etf in INDEX_ETFS:
             if etf in pending: continue
@@ -2052,7 +2087,7 @@ def run_bot():
                     if _ok(r):
                         cash += sq * ilive
                         events.append(f"INDEX-TRIM {etf} -> PLACED ({r['id']})")
-                        trades_log.append({"ts": et.strftime("%Y-%m-%dT%H:%M"), "mode": MODE,
+                        _record({"ts": et.strftime("%Y-%m-%dT%H:%M"), "mode": MODE,
                             "acct": acct_tag, "symbol": etf, "side": "sell", "index": True,
                             "qty": sq, "live": round(ilive, 2), "order_id": r["id"], "vix": round(vix, 1)})
                     else:
@@ -2068,7 +2103,7 @@ def run_bot():
                     if _ok(r):
                         cash -= amt; spent += amt; settled = max(0.0, settled - amt)
                         events.append(f"INDEX-BUY {etf} ${amt:.2f} -> PLACED ({r['id']})")
-                        trades_log.append({"ts": et.strftime("%Y-%m-%dT%H:%M"), "mode": MODE,
+                        _record({"ts": et.strftime("%Y-%m-%dT%H:%M"), "mode": MODE,
                             "acct": acct_tag, "symbol": etf, "side": "buy", "index": True,
                             "notional": round(amt, 2), "live": round(ilive, 2),
                             "order_id": r["id"], "vix": round(vix, 1)})
@@ -2215,8 +2250,9 @@ def run_bot():
                             holds[sym] = {"ts": et.strftime("%Y-%m-%dT%H:%M"),
                                           "basis": round(live, 4), "notional": round(actual, 2)}
                         holds_dirty = True
+                        _save_holds_now()
                     events.append(f"{verb} {sym} ${actual:.2f} -> PLACED ({r['id']})")
-                    trades_log.append({
+                    _record({
                         "ts": et.strftime("%Y-%m-%dT%H:%M"), "mode": MODE, "acct": acct_tag, "symbol": sym,
                         "side": "buy", "add": held_value > 0, "smallcap": is_small,
                         "hold": use_hold, "notional": round(actual, 2), "order_id": r["id"],
@@ -2260,7 +2296,7 @@ def run_bot():
                     print(f"  -> placed {r['id']}")
                     cash += p["qty"] * live
                     events.append(f"{tag} {pair} ({(live/cost-1)*100:+.1f}%) -> PLACED ({r['id']})")
-                    trades_log.append({
+                    _record({
                         "ts": et.strftime("%Y-%m-%dT%H:%M"), "mode": MODE, "acct": acct_tag,
                         "symbol": pair, "side": "sell", "crypto": True, "qty": p["qty"],
                         "stop_loss": tag == "CRYPTO-STOP", "take_profit": tag == "CRYPTO-TP",
@@ -2289,7 +2325,7 @@ def run_bot():
                         print(f"  -> placed {r['id']}")
                         cash -= amount; spent += amount; crypto_spent += amount; settled = max(0.0, settled - amount)
                         events.append(f"CRYPTO-BUY {pair} ${amount:.2f} -> PLACED ({r['id']})")
-                        trades_log.append({
+                        _record({
                             "ts": et.strftime("%Y-%m-%dT%H:%M"), "mode": MODE, "acct": acct_tag,
                             "symbol": pair, "side": "buy", "crypto": True,
                             "notional": round(amount, 2), "order_id": r["id"], "live": sig and clasts.get(pair),
@@ -2364,12 +2400,13 @@ def run_bot():
             subject = f"Alpaca bot ({MODE}) - morning status"
         send_email(subject, "\n".join(body))
 
-    # Persist structured trade context for the weekly review / pattern analysis.
-    # The workflow commits trade_log.jsonl (and holds.json) back to the repo.
-    if trades_log:
+    # Persist structured trade context for the weekly review / pattern analysis. Each entry was already written as its order was placed
+    # (_record); only one that failed is written here. The workflow commits trade_log.jsonl (and holds.json) back to the repo.
+    if unwritten:
         with open("trade_log.jsonl", "a") as f:
-            for t in trades_log:
+            for t in unwritten:
                 f.write(json.dumps(t) + "\n")
+    if trades_log:
         print(f"  [logged {len(trades_log)} trade(s) to trade_log.jsonl]")
     if holds_dirty:
         save_holds(holds)

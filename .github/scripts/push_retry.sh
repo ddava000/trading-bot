@@ -43,5 +43,5 @@ if [ "$mode" = "fatal" ]; then
   echo "::error title=Arm A state not saved::$msg"
   exit 1
 fi
-echo "::warning title=Arm A heartbeat not saved::$msg"
+echo "::warning title=${PUSH_RETRY_TITLE:-Arm A heartbeat not saved}::$msg"
 exit 0

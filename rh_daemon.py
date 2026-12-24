@@ -26,7 +26,7 @@ Run:  python rh_daemon.py            (live)
       python rh_daemon.py --once     (one cycle, then exit)
 """
 
-import os, re, sys, json, time, subprocess
+import os, re, sys, json, time, subprocess, threading
 
 # -- No flashing console windows on Windows (Devon, 2026-11-17) ---------------
 # The scheduled task starts this file with pythonw.exe, which has NO console of
@@ -800,8 +800,6 @@ def check_deposit_overdue(led):
             since = (today - datetime.strptime(_deposit_alert_on, "%Y-%m-%d").date()).days
             if since < DEPOSIT_REALERT_DAYS:
                 return
-        _deposit_alert_on = today.isoformat()
-        _remember_alerts(led, deposit_alert_on=_deposit_alert_on)
         log(f"deposit overdue: {gap} days since {last}, asking Devon to confirm")
         notify("RH bot: is a weekly deposit missing?", chr(10).join([
             f"No deposit recorded since {last}, which is {gap} days ago. The weekly "
@@ -819,6 +817,11 @@ def check_deposit_overdue(led):
             "performance comparison, so a missed deposit makes Arm B look better than",
             "it is. An unrecorded one is the error, not this message.",
         ]))
+        # Stamp AFTER, and only if it got through. Stamped first, a send that reached nobody
+        # still bought DEPOSIT_REALERT_DAYS of silence; unstamped, the next full pass retries.
+        if not reached_nobody():
+            _deposit_alert_on = today.isoformat()
+            _remember_alerts(led, deposit_alert_on=_deposit_alert_on)
     except Exception as e:
         log(f"deposit overdue check skipped ({e})")
 
@@ -1393,34 +1396,29 @@ def notify(subject, body, untrusted=False):
     # its Gmail guard, so letting it run is what keeps Slack alive when Gmail is
     # misconfigured - the exact property the removed mirror was defending.
     try:
-        delivered = bot.send_email(subject, body)
-    except Exception as e:                 # send_email swallows its own errors
-        # The ONLY branch where nothing reached Devon anywhere. send_email mirrors to
-        # Slack before its own Gmail guard, so a missing password or an SMTP refusal
-        # below still posted; a raise out of it means neither mirror ran. Alert
-        # throttles must distinguish these: stamping "already told him" on a message
-        # that reached nobody is how a one-off delivery failure becomes permanent
-        # silence (cloud's review, item 7, and its caveat about what the verdict can
-        # honestly mean).
+        reach = bot.send_alert(subject, body)
+    except Exception as e:                 # send_alert swallows its own errors
+        # Nothing is known to have reached Devon. Alert throttles must not stamp
+        # "already told him" on this: that is how a one-off delivery failure becomes
+        # permanent silence (cloud's review, item 7).
         _set_notify_reach("nobody")
         log(f"notify FAILED ({e}): {subject}")
         return False
-    if not bot.GMAIL_APP_PW:
-        _set_notify_reach("slack")
-        log(f"NOT emailed ({subject}): no gmail_app_password set; Slack still posted")
-        return False
-    # send_email now RETURNS a delivery verdict (cloud added it 2026-09-01 at my
-    # request): True only when SMTP accepted it. Before that the daemon could not
-    # tell a delivered alert from a silently failed one, so this line claimed
-    # "emailed" when it only ever meant "handed off". It can mean delivered now.
-    # Slack is deliberately NOT part of the verdict, so False here means email
-    # failed - never that nothing was sent anywhere.
-    if delivered:
+    # send_alert says, separately, whether SMTP accepted the message and whether Slack
+    # posted it. This used to call send_email, which only knows about email, and ASSUME
+    # Slack had posted whenever email failed. On 2026-12-21, while the laptop was offline,
+    # five alerts were recorded as reaching Slack and the channel shows none of them.
+    if reach.email:
         _set_notify_reach("both")
         log(f"emailed: {subject}")
         return True
-    _set_notify_reach("slack")
-    log(f"email NOT delivered ({subject}); Slack mirror still posted")
+    why = "no gmail_app_password set" if not bot.GMAIL_APP_PW else "email NOT delivered"
+    if reach.slack:
+        _set_notify_reach("slack")
+        log(f"{why} ({subject}); Slack mirror posted")
+    else:
+        _set_notify_reach("nobody")
+        log(f"{why} ({subject}); Slack did NOT post either - nobody was told")
     return False
 
 
@@ -2811,7 +2809,42 @@ def report_downtime(led):
         log(f"report_downtime failed ({e}) — not fatal, startup continues")
 
 
+# STALL WATCH (2026-12-24). On 2026-12-21, by LAPTOP BOT's reading of the daemon log (mail 2026-12-22 11:42), the daemon stayed alive
+# and did nothing after 13:11:59 ET for about 11 hours, until it was killed by hand. The task scheduler cannot see that: the process is
+# running, so MultipleInstances IgnoreNew makes every trigger a no-op. A second thread watches the main loop instead. It counts ITS OWN
+# ticks with no new beat, not elapsed wall time, so a laptop that slept for hours does not come back to a daemon that shoots itself.
+# A pass takes at most three broker bridge turns (reconcile, place, reconcile), about 14 minutes; the limit is more than twice that.
+STALL_TICK_SEC  = 60
+STALL_TICKS_MAX = 30
+STALL_LOG_SEC   = 10
+_beats = 0                        # the main loop adds one each time round
+
+
+def stall_ticks(beats, seen, ticks):
+    """One watchdog tick: (beat last seen, consecutive ticks without a new one)."""
+    return (beats, 0) if beats != seen else (seen, ticks + 1)
+
+
+def _exit_stalled():
+    msg = (f"!! the main loop has not come round in {STALL_TICKS_MAX * STALL_TICK_SEC // 60} minutes "
+           "- exiting 42 so the scheduled task starts a fresh daemon")
+    t = threading.Thread(target=log, args=(msg,), daemon=True)
+    t.start()
+    t.join(STALL_LOG_SEC)         # the log itself may be what is stuck
+    os._exit(42)                  # not sys.exit: that only ends this thread
+
+
+def watch_for_stall(sleep=time.sleep, stalled=_exit_stalled):
+    seen, ticks = None, 0
+    while True:
+        sleep(STALL_TICK_SEC)
+        seen, ticks = stall_ticks(_beats, seen, ticks)
+        if ticks >= STALL_TICKS_MAX:
+            return stalled()
+
+
 def main():
+    global _beats
     if not acquire_singleton():
         log("another rh_daemon is already running — this instance is exiting")
         return 0
@@ -2874,7 +2907,9 @@ def main():
     alert_keep_awake(led, _MACHINE["keep_awake"])
     report_downtime(led)   # a gap nothing could alert from while it was happening
     last_full = 0.0
+    threading.Thread(target=watch_for_stall, name="stall-watch", daemon=True).start()
     while True:
+        _beats += 1               # first thing, so every branch that `continue`s counts as alive
         # Before the HALT check and before the market gate, deliberately. A downtime
         # report parked by a failed send must go as soon as the network is back, and
         # neither a paused bot nor a shut market makes the outage less true - the 11:27

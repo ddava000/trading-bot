@@ -81,7 +81,7 @@ the daily digest) is still discipline, and so are rules 1, 4, 5 and 6; a reviewe
   laptop. `rh_bot.py` imports every rail from `alpaca_bot` so the mechanics cannot drift,
   but its sleeve allocation is set explicitly (index-only) and is NOT inherited.
 - **They are an A/B experiment.** Window opened 2026-08-24, decision no earlier than
-  2026-11-24. Read `experiment.json` (`rule`, `question_being_answered`) before comparing
+  2027-04-05 (moved from 2026-11-24). Read `experiment.json` (`rule`, `question_being_answered`) before comparing
   them, and do not draw conclusions early.
 
 > IMPORTANT, learned the hard way (2026-07-28): the `rh_daemon` order EXECUTOR (a

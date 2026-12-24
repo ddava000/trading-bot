@@ -10,6 +10,11 @@ on:
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
+# One brief at a time: two running together both append to journal.md, and the second one's push cannot rebase.
+concurrency:
+  group: research-brief
+  cancel-in-progress: false
+
 jobs:
   brief:
     runs-on: ubuntu-latest
@@ -19,6 +24,9 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
+        with:
+          # The branch tip, not the commit that was current when the run was created (see alpaca-bot.yml).
+          ref: ${{ github.ref_name }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -50,7 +58,8 @@ jobs:
             git config user.email "alpaca-bot@users.noreply.github.com"
             git add daily_plan.json journal.md
             git commit -m "brief $(date -u +%FT%TZ)"
-            git push || (git pull --rebase --autostash origin main && git push) || true
+            # Retries, and leaves a warning annotation if it never lands (it used to end in "|| true").
+            PUSH_RETRY_TITLE="Research brief not saved" bash .github/scripts/push_retry.sh "research brief" warn
           else
             echo "no plan/journal changes"
           fi

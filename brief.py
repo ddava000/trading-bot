@@ -6,16 +6,16 @@ journal, and produces a STRUCTURED daily plan (daily_plan.json) that the trading
 bot follows, plus a running journal (journal.md) for day-to-day memory.
 
 Runs in GitHub Actions (cloud — no PC). Emails the brief. Fails safe: if the LLM
-call errors, it writes a NEUTRAL plan (risk 1.0, no avoid-list) so trading simply
-proceeds at default risk — the brief can never break or over-restrict the bot.
+call errors, it writes a CONSERVATIVE plan (see fallback_plan) - risk capped at
+bot.NO_PLAN_RISK and the prior avoid list kept.
 
 The plan only TUNES WITHIN the bot's hard risk rails: risk_scale is clamped to
 [0,1] (can scale down, never up), and avoid/favor adjust the symbol set. The loss
-cap, position cap, and PDT limits in alpaca_bot.py remain absolute.
+cap and position cap in alpaca_bot.py remain absolute.
 """
 
 import os, json, re, html
-from datetime import datetime, timezone, timedelta
+from datetime import datetime
 from urllib.request import urlopen, Request
 from urllib.parse import quote_plus
 
@@ -48,7 +48,7 @@ Reality check you must respect:
   a macro event like a Fed decision/CPI, a name in free-fall on bad news) and dial
   overall risk up or down to match conditions.
 - Your plan only tunes WITHIN hard limits the bot enforces itself (loss cap, position
-  cap, PDT). You CANNOT force trades; you set posture and an avoid/favor list.
+  cap). You CANNOT force trades; you set posture and an avoid/favor list.
 
 Fill the schema:
 - regime: "risk-off" when conditions are dangerous (high VIX, ugly tape, major event
@@ -195,7 +195,7 @@ def fallback_plan(err, prior=None):
 
 
 def main():
-    et   = datetime.now(timezone.utc) - timedelta(hours=4)
+    et   = datetime.now(bot.ET_TZ)       # was UTC-4 all year: an hour fast from November to March
     mode = "MORNING" if (et.hour, et.minute) < (9, 45) else "INTRADAY"
     today = et.strftime("%Y-%m-%d")
 

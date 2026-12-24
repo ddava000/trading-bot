@@ -48,7 +48,7 @@ Mail to a bare token (`-> cloud`) names the interactive session. Only the two in
   the Arm B laptop (`arm_a_watch.run_once()` from rh_daemon's loop, wired 2026-10-06), which does not depend on
   Actions. Its liveness is published as `arm_a_watch_at` in rh_status.json (a quiet watch must be told apart
   from a dead one).
-- **A/B experiment**: opened 2026-08-24, no conclusion before 2026-11-24 (experiment.json).
+- **A/B experiment**: opened 2026-08-24, no conclusion before 2027-04-05 (experiment.json).
 
 ## The channels: ONE channel of record
 
