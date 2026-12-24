@@ -1,6 +1,6 @@
 {
  "degraded": "broker_unreachable",
- "degraded_since_passes": 11,
+ "degraded_since_passes": 16,
  "dry": false,
  "equity": 390.39,
  "holds": [],
@@ -10,5 +10,5 @@
   "QQQ": 0.188632,
   "SPY": 0.173702
  },
- "ts": "2026-12-24T09:57"
+ "ts": "2026-12-24T10:02"
 }
