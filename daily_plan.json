@@ -16,9 +16,9 @@
   "favor_symbols": [
     "PLTR"
   ],
-  "notes": "Christmas Eve half-day: VIX calm at 15.4, no fresh macro or earnings catalysts, tape stable. Holding neutral/0.4 given ultra-thin holiday liquidity, a deeply-red book and only $31 cash to work with.",
-  "journal_entry": "Thu 12/24 09:01: Holiday half-session open \u2014 VIX eased 15.7->15.4, no new events, benign backdrop. No change: neutral/0.4, same avoid list, PLTR only favored. ATEN extended per ChartMill so kept blocked; thin year-end liquidity and near-empty cash self-limit sizing.",
+  "notes": "Christmas Eve half-day winding down: VIX calm at 14.8, no fresh catalysts, tape stable. Holding neutral/0.4 given ultra-thin holiday liquidity, a deeply-red book and only $17 cash left to work with.",
+  "journal_entry": "Thu 12/24 14:01: Midday holiday check \u2014 VIX eased further 15.4->14.8, no new events, benign backdrop. No change: neutral/0.4, same avoid list, PLTR only favored. ATEN still extended; cash down to $17 self-limits sizing into the early close.",
   "date": "2026-12-24",
-  "mode": "MORNING",
-  "updated_at": "2026-12-24T09:01 ET"
+  "mode": "INTRADAY",
+  "updated_at": "2026-12-24T14:01 ET"
 }
