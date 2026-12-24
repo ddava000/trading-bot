@@ -3324,3 +3324,9 @@
 - avoid: ['LSCC', 'WOLF', 'TEM', 'IWM', 'QQQ', 'SPY', 'MSFT', 'VST', 'SPCX', 'ATEN'] | favor: ['PLTR']
 - notes: VIX calm at 15.7, US-China trade truce extended 6 months and futures steady into a benign inflation report — tape constructive. Holding neutral/0.4 given thin holiday liquidity, a deeply-red book and only $31 cash.
 - journal: Wed 12/23 18:19: Post-close evening check — PCE fully digested, VIX eased 15.9->15.7, trade-truce extension adds a constructive backdrop. No change: neutral/0.4, same avoid list, PLTR still only favored. Near-empty cash self-limits; watching next-session open and any overnight headlines.
+
+### 2026-12-24T09:01 ET — MORNING (ok)
+- regime: neutral | risk_scale: 0.4
+- avoid: ['LSCC', 'WOLF', 'TEM', 'IWM', 'QQQ', 'SPY', 'MSFT', 'VST', 'SPCX', 'ATEN'] | favor: ['PLTR']
+- notes: Christmas Eve half-day: VIX calm at 15.4, no fresh macro or earnings catalysts, tape stable. Holding neutral/0.4 given ultra-thin holiday liquidity, a deeply-red book and only $31 cash to work with.
+- journal: Thu 12/24 09:01: Holiday half-session open — VIX eased 15.7->15.4, no new events, benign backdrop. No change: neutral/0.4, same avoid list, PLTR only favored. ATEN extended per ChartMill so kept blocked; thin year-end liquidity and near-empty cash self-limit sizing.
