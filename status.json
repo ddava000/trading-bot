@@ -1,34 +1,35 @@
 {
  "acct": "8736",
- "as_of_utc": "2026-12-24T14:45Z",
+ "as_of_utc": "2026-12-24T15:00Z",
  "baseline": {
   "equity": 247.91,
   "set": "2026-08-24T09:45 ET (first session after the strategy swap)"
  },
  "bot": "alpaca-cloud",
  "capital_flow": {
-  "checked_at": "2026-12-24T14:45:47+00:00",
+  "checked_at": "2026-12-24T15:00:53+00:00",
   "events": [],
   "how_to_use": "state=clean means start_equity is a complete basis. contaminated means subtract net before computing Arm A return. unknown means the check FAILED and Arm A's basis is UNVERIFIED -- do not read it as clean.",
   "net": 0.0,
   "state": "clean",
   "window_opened": "2026-08-24"
  },
- "cash": 23.02,
+ "cash": 17.27,
  "crypto_enabled": true,
- "day_pnl": 1.0,
+ "day_pnl": 1.22,
  "earnings_guard": "live",
- "equity": 206.56,
+ "equity": 206.78,
  "halted": false,
  "holds_pct_vs_basis": {
-  "MSFT": -9.0,
-  "PLTR": 11.8,
+  "AMD": 0.0,
+  "MSFT": -9.3,
+  "PLTR": 11.5,
   "VST": 0.4
  },
  "market_open": true,
  "mode": "LIVE",
  "monitor_note": "Down ONLY if current UTC is >45 min past next_expected_utc. An old ts outside market hours (nights/weekends/holidays) is normal, not a failure.",
- "next_expected_utc": "2026-12-24T15:05Z",
+ "next_expected_utc": "2026-12-24T15:20Z",
  "orders_this_run": 1,
  "plan": {
   "date": "2026-12-24",
@@ -54,9 +55,9 @@
     }
    }
   },
-  "checked_at": "2026-12-24T14:45:45+00:00",
-  "fills": 167,
-  "last_fill": "2026-12-24T14:45:43.204619Z",
+  "checked_at": "2026-12-24T15:00:50+00:00",
+  "fills": 168,
+  "last_fill": "2026-12-24T15:00:48.478536Z",
   "last_sale": "2026-12-23",
   "lt": {
    "gains": 0.0,
@@ -90,15 +91,15 @@
    }
   }
  },
- "regime": "risk-off",
+ "regime": "risk-on",
  "sleeves": {
   "crypto": 0,
-  "hold": 30.79,
-  "index": 116.28,
-  "trade": 28.8
+  "hold": 30.76,
+  "index": 116.33,
+  "trade": 36.67
  },
- "ts": "2026-12-24T09:45 ET",
- "vix": 15.4,
+ "ts": "2026-12-24T10:00 ET",
+ "vix": 15.3,
  "vix_live": true,
- "vs_baseline_pct": -16.68
+ "vs_baseline_pct": -16.59
 }

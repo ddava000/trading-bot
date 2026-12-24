@@ -485,6 +485,11 @@
    "qty": 0.22393732,
    "symbol": "CWEN",
    "t": "2026-12-24"
+  },
+  {
+   "qty": 0.011714811,
+   "symbol": "AMD",
+   "t": "2026-12-24"
   }
  ],
  "closed": [
@@ -1545,6 +1550,7 @@
  "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
  "note": "NOT a tax document. The broker 1099-B is authoritative. Wash-sale figures are an UPPER BOUND for a tax preparer to judge, not an adjustment.",
  "open": {
+  "AMD": 0.011714811,
   "ATEN": 0.249641802,
   "CWEN": 0.22393732,
   "IWM": 0.137264116,
@@ -1576,8 +1582,8 @@
     }
    }
   },
-  "fills": 167,
-  "last_fill": "2026-12-24T14:45:43.204619Z",
+  "fills": 168,
+  "last_fill": "2026-12-24T15:00:48.478536Z",
   "last_sale": "2026-12-23",
   "lt": {
    "gains": 0.0,
