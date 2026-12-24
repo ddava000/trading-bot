@@ -480,6 +480,11 @@
    "qty": 0.116116836,
    "symbol": "ATEN",
    "t": "2026-12-21"
+  },
+  {
+   "qty": 0.22393732,
+   "symbol": "CWEN",
+   "t": "2026-12-24"
   }
  ],
  "closed": [
@@ -1541,6 +1546,7 @@
  "note": "NOT a tax document. The broker 1099-B is authoritative. Wash-sale figures are an UPPER BOUND for a tax preparer to judge, not an adjustment.",
  "open": {
   "ATEN": 0.249641802,
+  "CWEN": 0.22393732,
   "IWM": 0.137264116,
   "LSCC": 0.062426806,
   "MSFT": 0.025130111,
@@ -1570,8 +1576,8 @@
     }
    }
   },
-  "fills": 166,
-  "last_fill": "2026-12-23T15:06:44.925965Z",
+  "fills": 167,
+  "last_fill": "2026-12-24T14:45:43.204619Z",
   "last_sale": "2026-12-23",
   "lt": {
    "gains": 0.0,
@@ -1581,7 +1587,7 @@
   },
   "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
   "net": -35.61,
-  "reconciliation_residual": -0.0495,
+  "reconciliation_residual": -0.0395,
   "renames": {
    "BKH": "HZN"
   },
