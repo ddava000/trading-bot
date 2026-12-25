@@ -3348,3 +3348,9 @@
 - avoid: ['LSCC', 'WOLF', 'TEM', 'IWM', 'QQQ', 'SPY', 'MSFT', 'VST', 'SPCX', 'ATEN'] | favor: ['PLTR']
 - notes: Christmas Eve closed higher with VIX calm at 14.8 and a constructive Santa-rally tone; no fresh catalysts or event risk, but markets are closed tomorrow for the holiday. Holding neutral/0.4 given ultra-thin year-end liquidity, a deeply-red book and only $17 cash to work with.
 - journal: Thu 12/24 17:15: Final post-close check of the half-day — green close, VIX steady 14.8, benign backdrop into the Christmas holiday (markets closed Fri). No change: neutral/0.4, same avoid list, PLTR only favored. ATEN still extended; near-empty $17 cash self-limits sizing. Watching year-end reopen and any holiday-weekend headlines.
+
+### 2026-12-25T09:00 ET — MORNING (ok)
+- regime: neutral | risk_scale: 0.4
+- avoid: ['LSCC', 'WOLF', 'TEM', 'IWM', 'QQQ', 'SPY', 'MSFT', 'VST', 'SPCX', 'ATEN'] | favor: ['PLTR']
+- notes: US equity markets are closed today for Christmas, so no trading occurs; backdrop remains benign with VIX calm at 14.8 and a constructive Santa-rally tone into year-end. Holding neutral/0.4 given ultra-thin liquidity, a deeply-red book and only $17 cash.
+- journal: Fri 12/25 09:00: Christmas holiday — market closed, no action possible. Posture unchanged at neutral/0.4, same avoid list, PLTR only favored. Watching Monday's full reopen and any weekend headlines; cash at $17 self-limits sizing.
