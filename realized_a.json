@@ -1593,7 +1593,7 @@
   },
   "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
   "net": -35.61,
-  "reconciliation_residual": -0.0395,
+  "reconciliation_residual": -0.0295,
   "renames": {
    "BKH": "HZN"
   },
