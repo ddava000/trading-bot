@@ -3378,3 +3378,9 @@
 - avoid: ['AMD', 'LSCC', 'MSFT', 'IWM', 'QQQ', 'SPY', 'VST', 'SPCX', 'ATEN', 'CWEN'] | favor: ['PLTR']
 - notes: Geopolitical shock (US strike on Cuba) plus looming China chip curbs have futures down and the dollar bid; VIX ticked up to 17 and chip names (AMD, LSCC) are leading declines. Defensive 0.3 into a jumpy reopen with a deeply-red book and only $17 cash to work.
 - journal: Mon 12/28 09:00: Market reopens risk-off after weekend US-Cuba strike headlines and chip-curb worries pressure futures; VIX up to 17 from 14.8. Cut to risk-off/0.3, added AMD to avoid list (chip-curb exposure). Watching Fed minutes this holiday-shortened week and whether the open stabilizes; cash self-limits sizing.
+
+### 2026-12-28T17:48 ET — INTRADAY (ok)
+- regime: risk-off | risk_scale: 0.35
+- avoid: ['AMD', 'LSCC', 'MSFT', 'IWM', 'QQQ', 'SPY', 'VST', 'SPCX', 'ATEN', 'CWEN'] | favor: ['PLTR']
+- notes: Tape is lower on the US-Cuba strike and China chip-curb overhang, with tech/chips leading declines, though VIX has settled back to 15.4 from the morning's 17. Staying defensive at 0.35 into an inflation report later this week with a deeply-red book and only $17 cash to work.
+- journal: Mon 12/28 17:48: VIX cooled from 17 to 15.4 but indices still closed red on Cuba/geopolitical jitters and chip-curb worries; nudged risk from 0.3 to 0.35. Avoid list unchanged (chips + broad ETFs down hard, PLTR the lone green favor). Watching this week's CPI/inflation report and whether the Cuba shock fades; cash still self-limits sizing.
