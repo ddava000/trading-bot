@@ -3372,3 +3372,9 @@
 - avoid: ['LSCC', 'WOLF', 'TEM', 'IWM', 'QQQ', 'SPY', 'MSFT', 'VST', 'SPCX', 'ATEN'] | favor: ['PLTR']
 - notes: Christmas holiday — US equity markets closed all day, no trading possible. Backdrop stays benign with VIX calm at 14.8 and a constructive Santa-rally tone into year-end; holding neutral/0.4 given ultra-thin liquidity, a deeply-red book and only $17 cash.
 - journal: Fri 12/25 17:14: Final check of the Christmas holiday — market closed all session, no action possible. Posture unchanged neutral/0.4, same avoid list, PLTR only favored. Watching Monday's full reopen and weekend headlines; $17 cash self-limits sizing.
+
+### 2026-12-28T09:00 ET — MORNING (ok)
+- regime: risk-off | risk_scale: 0.3
+- avoid: ['AMD', 'LSCC', 'MSFT', 'IWM', 'QQQ', 'SPY', 'VST', 'SPCX', 'ATEN', 'CWEN'] | favor: ['PLTR']
+- notes: Geopolitical shock (US strike on Cuba) plus looming China chip curbs have futures down and the dollar bid; VIX ticked up to 17 and chip names (AMD, LSCC) are leading declines. Defensive 0.3 into a jumpy reopen with a deeply-red book and only $17 cash to work.
+- journal: Mon 12/28 09:00: Market reopens risk-off after weekend US-Cuba strike headlines and chip-curb worries pressure futures; VIX up to 17 from 14.8. Cut to risk-off/0.3, added AMD to avoid list (chip-curb exposure). Watching Fed minutes this holiday-shortened week and whether the open stabilizes; cash self-limits sizing.
