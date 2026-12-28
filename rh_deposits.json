@@ -187,7 +187,9 @@
  "recurring": {
   "amount": 10.0,
   "cadence": "weekly",
-  "typical_day": "Tuesday"
+  "typical_day": "Monday",
+  "typical_day_note": "Corrected 2026-12-28 from Tuesday. Across all 23 recorded events the split is Monday 17, Tuesday 4, Wednesday 1, Friday 1, and the last ten consecutive events are Mondays; the Tuesdays are all from the first weeks. Nothing in any .py reads this block, so it is documentation only.",
+  "paused_since": "2026-12-22, see deposits_paused"
  },
  "total_contributed_capital": 394.92,
  "total_deposited": 335.0,
