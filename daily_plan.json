@@ -16,9 +16,9 @@
     "PLTR",
     "ATEN"
   ],
-  "notes": "Futures lower into the final trading week with higher rates pressuring tech; Fed minutes and an inflation report loom while VIX sits calm at 15.8. AMD flags a Jan 1 catalyst, LSCC looks fully priced, and the book is deeply red (IWM -11.5%, MSFT -8.8%), so staying defensive at 0.4.",
-  "journal_entry": "Tue 12/29 09:00: Nudged risk 0.35->0.4 as VIX stays calm (15.8) but futures soft on rising rates; added ATEN (+6%) alongside PLTR as green favors. Watching Fed minutes/inflation report this week and AMD's Jan 1 catalyst; cash ($17) still self-limits sizing.",
+  "notes": "Second-straight down day with longer-dated yields rising and AI-trade jitters curbing risk appetite, though VIX remains calm at 15.6; Fed minutes and an inflation report keep event risk live. Book still deeply red (IWM -11.6%, MSFT -9.5%, QQQ -7.0%), so holding defensive at 0.4.",
+  "journal_entry": "Tue 12/29 15:14: No material change midday \u2014 tape falters a 2nd day on rising yields and AI-trade worry, VIX steady 15.6. Posture unchanged risk-off/0.4, PLTR (+11%) and ATEN (+8%) the green favors. Watching Fed minutes and the inflation report; cash ($17) self-limits sizing.",
   "date": "2026-12-29",
-  "mode": "MORNING",
-  "updated_at": "2026-12-29T09:00 ET"
+  "mode": "INTRADAY",
+  "updated_at": "2026-12-29T15:14 ET"
 }
