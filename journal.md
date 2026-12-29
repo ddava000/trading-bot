@@ -3408,3 +3408,9 @@
 - avoid: ['AMD', 'LSCC', 'MSFT', 'IWM', 'QQQ', 'SPY', 'VST', 'SPCX', 'CWEN'] | favor: ['PLTR', 'ATEN']
 - notes: Second-straight down day with longer-dated yields rising and AI-trade jitters curbing risk appetite, though VIX remains calm at 15.6; Fed minutes and an inflation report keep event risk live. Book still deeply red (IWM -11.6%, MSFT -9.5%, QQQ -7.0%), so holding defensive at 0.4.
 - journal: Tue 12/29 15:14: No material change midday — tape falters a 2nd day on rising yields and AI-trade worry, VIX steady 15.6. Posture unchanged risk-off/0.4, PLTR (+11%) and ATEN (+8%) the green favors. Watching Fed minutes and the inflation report; cash ($17) self-limits sizing.
+
+### 2026-12-29T16:53 ET — INTRADAY (ok)
+- regime: risk-off | risk_scale: 0.4
+- avoid: ['AMD', 'LSCC', 'MSFT', 'IWM', 'QQQ', 'SPY', 'VST', 'SPCX', 'CWEN'] | favor: ['PLTR', 'ATEN']
+- notes: End-of-day: S&P/Nasdaq booked back-to-back losses on rising long-dated yields and AI-trade scrutiny, with a 'death cross' flagged; VIX calm at 15.6 but Fed minutes and an inflation report keep event risk live. Book still deeply red (IWM -11.6%, QQQ -6.9%, MSFT -9.6%), so holding defensive at 0.4.
+- journal: Tue 12/29 16:53: Near the close, no posture change — second straight down day on rising yields/AI worry, VIX steady 15.6, bearish death-cross chatter. PLTR (+11%) and ATEN (+10%) the lone green favors. Watching Fed minutes and this week's inflation report; cash ($17) self-limits sizing.
