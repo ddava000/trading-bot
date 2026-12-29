@@ -3396,3 +3396,9 @@
 - avoid: ['AMD', 'LSCC', 'MSFT', 'IWM', 'QQQ', 'SPY', 'VST', 'SPCX', 'ATEN', 'CWEN'] | favor: ['PLTR']
 - notes: Tape closed red on US-Cuba strike geopolitics and China chip-curb overhang with tech/chips leading lower, though VIX stays calm at 15.4; inflation report later this week keeps event risk alive. Holding defensive 0.35 into a deeply-red book with only $17 cash that self-limits sizing anyway.
 - journal: Mon 12/28 20:18: No material change since last check — indices lower on Cuba/geopolitics and tech softness, VIX steady 15.4. Posture unchanged risk-off/0.35, same avoid list, PLTR (+10%) lone green favor. Watching this week's CPI/Fed minutes and whether the Cuba shock fades; cash still self-limits.
+
+### 2026-12-29T09:00 ET — MORNING (ok)
+- regime: risk-off | risk_scale: 0.4
+- avoid: ['AMD', 'LSCC', 'MSFT', 'IWM', 'QQQ', 'SPY', 'VST', 'SPCX', 'CWEN'] | favor: ['PLTR', 'ATEN']
+- notes: Futures lower into the final trading week with higher rates pressuring tech; Fed minutes and an inflation report loom while VIX sits calm at 15.8. AMD flags a Jan 1 catalyst, LSCC looks fully priced, and the book is deeply red (IWM -11.5%, MSFT -8.8%), so staying defensive at 0.4.
+- journal: Tue 12/29 09:00: Nudged risk 0.35->0.4 as VIX stays calm (15.8) but futures soft on rising rates; added ATEN (+6%) alongside PLTR as green favors. Watching Fed minutes/inflation report this week and AMD's Jan 1 catalyst; cash ($17) still self-limits sizing.
