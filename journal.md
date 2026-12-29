@@ -3390,3 +3390,9 @@
 - avoid: ['AMD', 'LSCC', 'MSFT', 'IWM', 'QQQ', 'SPY', 'VST', 'SPCX', 'ATEN', 'CWEN'] | favor: ['PLTR']
 - notes: Tape stays red to start a holiday-shortened week on the US-Cuba strike and tech/chip pressure (MSFT slipping on Nadella AI doubts), with VIX calm at 15.4 but Fed minutes due. Holding defensive 0.35 with a deeply-red book and only $17 cash limiting sizing anyway.
 - journal: Mon 12/28 19:16: No material change from last check — indices lower on Cuba geopolitics plus tech softness, VIX steady at 15.4. Posture unchanged risk-off/0.35, same avoid list, PLTR lone green favor. Watching Fed minutes this week and whether the Cuba shock fully fades; cash self-limits.
+
+### 2026-12-28T20:18 ET — INTRADAY (ok)
+- regime: risk-off | risk_scale: 0.35
+- avoid: ['AMD', 'LSCC', 'MSFT', 'IWM', 'QQQ', 'SPY', 'VST', 'SPCX', 'ATEN', 'CWEN'] | favor: ['PLTR']
+- notes: Tape closed red on US-Cuba strike geopolitics and China chip-curb overhang with tech/chips leading lower, though VIX stays calm at 15.4; inflation report later this week keeps event risk alive. Holding defensive 0.35 into a deeply-red book with only $17 cash that self-limits sizing anyway.
+- journal: Mon 12/28 20:18: No material change since last check — indices lower on Cuba/geopolitics and tech softness, VIX steady 15.4. Posture unchanged risk-off/0.35, same avoid list, PLTR (+10%) lone green favor. Watching this week's CPI/Fed minutes and whether the Cuba shock fades; cash still self-limits.
