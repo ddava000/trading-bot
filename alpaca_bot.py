@@ -66,7 +66,7 @@ MICRO_POS_PCT    = 0.025  # stop-outs ran -14% to -25%), so QUARTER size - keeps
 SPEND_CAP_PCT    = 0.25   # deploy at most 25% of cash per run (gradual, not all at once)
 STOP_LOSS_PCT    = 0.93   # trading sleeve: hard stop at -7% from avg cost (overrides signals)
 TAKE_PROFIT_PCT  = 1.15   # trading sleeve: bank +15% unless the signal still says buy (~2:1 R:R)
-RSI_ENTRY_MAX    = 78.0   # never open a NEW position into a blow-off top
+RSI_ENTRY_MAX    = 78.0   # never buy into a blow-off top: new positions, and add-ons too since 2026-12-29 (Devon)
 HOLD_RSI_MAX     = 70.0   # hold-sleeve entries need a calmer entry than trades
 HOLD_MIN_VOTES   = 4      # votes a name needs before the hold sleeve considers it
 NO_PLAN_RISK     = 0.50   # risk_scale used when daily_plan.json is missing entirely.
@@ -2146,7 +2146,7 @@ def run_bot():
             held_value = 0.0
             if sym in positions and positions[sym]["qty"] > 0 and sym in market:
                 held_value = positions[sym]["qty"] * market[sym]["live"]
-            if held_value == 0 and sig["rsi"] > RSI_ENTRY_MAX:
+            if sig["rsi"] > RSI_ENTRY_MAX:
                 print(f"  SKIP {sym} (RSI {sig['rsi']:.0f} > {RSI_ENTRY_MAX:.0f} - blow-off chase guard)"); continue
             live     = market[sym]["live"]
             is_micro = live < MICRO_PX                          # sub-$2: gappy, stops unreliable -> quarter size
