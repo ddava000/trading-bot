@@ -1545,6 +1545,19 @@
    "sale": "90e21b9f-9bd4-419b-9b5a-a176febb949a",
    "symbol": "WOLF",
    "term": "ST"
+  },
+  {
+   "basis": 7.66,
+   "close_date": "2026-12-30",
+   "close_fill": 168,
+   "gain": -0.378454,
+   "open_date": "2026-12-24",
+   "open_fill": 166,
+   "proceeds": 7.281546,
+   "qty": 0.22393732,
+   "sale": "f7dab597-8d85-43bd-8297-6851b4cd81b7",
+   "symbol": "CWEN",
+   "term": "ST"
   }
  ],
  "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
@@ -1552,7 +1565,6 @@
  "open": {
   "AMD": 0.011714811,
   "ATEN": 0.249641802,
-  "CWEN": 0.22393732,
   "IWM": 0.137264116,
   "LSCC": 0.062426806,
   "MSFT": 0.025130111,
@@ -1572,19 +1584,19 @@
      "net": 0.0,
      "sales": 0
     },
-    "net": -35.61,
-    "sales": 69,
+    "net": -35.99,
+    "sales": 70,
     "st": {
      "gains": 0.72,
-     "losses": -36.33,
-     "net": -35.61,
-     "sales": 69
+     "losses": -36.71,
+     "net": -35.99,
+     "sales": 70
     }
    }
   },
-  "fills": 168,
-  "last_fill": "2026-12-24T15:00:48.478536Z",
-  "last_sale": "2026-12-23",
+  "fills": 169,
+  "last_fill": "2026-12-30T15:45:23.747268Z",
+  "last_sale": "2026-12-30",
   "lt": {
    "gains": 0.0,
    "losses": 0.0,
@@ -1592,18 +1604,18 @@
    "sales": 0
   },
   "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
-  "net": -35.61,
-  "reconciliation_residual": -0.0295,
+  "net": -35.99,
+  "reconciliation_residual": -0.051,
   "renames": {
    "BKH": "HZN"
   },
-  "sales": 69,
+  "sales": 70,
   "since": "2026-08-12",
   "st": {
    "gains": 0.72,
-   "losses": -36.33,
-   "net": -35.61,
-   "sales": 69
+   "losses": -36.71,
+   "net": -35.99,
+   "sales": 70
   },
   "state": "ok",
   "wash_watch": {
