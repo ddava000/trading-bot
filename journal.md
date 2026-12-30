@@ -3426,3 +3426,9 @@
 - avoid: ['AMD', 'LSCC', 'MSFT', 'IWM', 'QQQ', 'SPY', 'VST', 'SPCX', 'CWEN'] | favor: ['PLTR', 'ATEN']
 - notes: Futures edge higher but tape is shaky with Fed minutes due today, chip-curb concerns, and geopolitical risk (US-Cuba); VIX calm at 15.6 but event risk is live. Book remains deeply red (IWM -11.5%, MSFT -9.3%, QQQ -6.4%), so staying defensive at 0.4.
 - journal: Wed 12/30 09:00: Opening risk-off/0.4 into Fed minutes day — futures up slightly after two down days, but chip curbs and Cuba headlines keep tape fragile. PLTR (+12.6%) and ATEN (+10.6%) still green favors; watching Fed minutes and inflation data, cash ($17) self-limits sizing.
+
+### 2026-12-30T14:46 ET — INTRADAY (ok)
+- regime: risk-off | risk_scale: 0.4
+- avoid: ['AMD', 'LSCC', 'MSFT', 'IWM', 'QQQ', 'SPY', 'VST', 'SPCX', 'ATEN'] | favor: ['PLTR']
+- notes: Fed minutes hit the tape — Dow -500, third straight down day on tech weakness; VIX up to 17.2. Book deeply red (IWM -13.1%, MSFT -10%, QQQ -8%), so holding defensive at 0.4. Moving ATEN to avoid after a 43%-overvalued flag on its stock offering.
+- journal: Wed 12/30 14:46: Fed minutes released, tape sold off (Dow -500, Nasdaq fading), VIX ticked up to 17.2. Shifted ATEN from favor to avoid on dilution/overvaluation news; PLTR (+12%) remains lone green favor. Still risk-off/0.4, cash ($25) self-limits sizing. Watching for year-end rebalance flows.
