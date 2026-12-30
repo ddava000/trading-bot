@@ -3420,3 +3420,9 @@
 - avoid: ['AMD', 'LSCC', 'MSFT', 'IWM', 'QQQ', 'SPY', 'VST', 'SPCX', 'CWEN'] | favor: ['PLTR', 'ATEN']
 - notes: After-hours: second straight down day with long-dated yields climbing, Micron-led chip weakness and AI-trade scrutiny plus a bearish 'death cross' on the S&P; VIX calm at 15.6 but Fed minutes and an inflation report keep event risk live. Book still deeply red (IWM -11.6%, MSFT -9.6%, QQQ -7.0%), so holding defensive at 0.4.
 - journal: Tue 12/29 17:53: No posture change post-close — rising yields and chip/AI weakness dragged tape a 2nd day, VIX steady 15.6. Still risk-off/0.4, PLTR (+11%) and ATEN (+9%) lone green favors. Watching Fed minutes and this week's inflation report; cash ($17) self-limits sizing.
+
+### 2026-12-30T09:00 ET — MORNING (ok)
+- regime: risk-off | risk_scale: 0.4
+- avoid: ['AMD', 'LSCC', 'MSFT', 'IWM', 'QQQ', 'SPY', 'VST', 'SPCX', 'CWEN'] | favor: ['PLTR', 'ATEN']
+- notes: Futures edge higher but tape is shaky with Fed minutes due today, chip-curb concerns, and geopolitical risk (US-Cuba); VIX calm at 15.6 but event risk is live. Book remains deeply red (IWM -11.5%, MSFT -9.3%, QQQ -6.4%), so staying defensive at 0.4.
+- journal: Wed 12/30 09:00: Opening risk-off/0.4 into Fed minutes day — futures up slightly after two down days, but chip curbs and Cuba headlines keep tape fragile. PLTR (+12.6%) and ATEN (+10.6%) still green favors; watching Fed minutes and inflation data, cash ($17) self-limits sizing.
