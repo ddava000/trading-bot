@@ -3432,3 +3432,9 @@
 - avoid: ['AMD', 'LSCC', 'MSFT', 'IWM', 'QQQ', 'SPY', 'VST', 'SPCX', 'ATEN'] | favor: ['PLTR']
 - notes: Fed minutes hit the tape — Dow -500, third straight down day on tech weakness; VIX up to 17.2. Book deeply red (IWM -13.1%, MSFT -10%, QQQ -8%), so holding defensive at 0.4. Moving ATEN to avoid after a 43%-overvalued flag on its stock offering.
 - journal: Wed 12/30 14:46: Fed minutes released, tape sold off (Dow -500, Nasdaq fading), VIX ticked up to 17.2. Shifted ATEN from favor to avoid on dilution/overvaluation news; PLTR (+12%) remains lone green favor. Still risk-off/0.4, cash ($25) self-limits sizing. Watching for year-end rebalance flows.
+
+### 2026-12-30T16:34 ET — INTRADAY (ok)
+- regime: risk-off | risk_scale: 0.4
+- avoid: ['AMD', 'LSCC', 'MSFT', 'IWM', 'QQQ', 'SPY', 'VST', 'SPCX', 'ATEN'] | favor: ['PLTR']
+- notes: Third straight down day into the close — Dow -500 on tech/AI weakness after hawkish Fed minutes (multiple 2027 hikes in play); VIX 16.8. Book deeply red (IWM -12.9%, MSFT -9.5%, QQQ -7.6%), holding defensive at 0.4.
+- journal: Wed 12/30 16:34: Closing risk-off/0.4 — market finished down a third day on AI-trade scrutiny and hawkish Fed minutes, VIX 16.8. PLTR (+14%) still lone green favor, ATEN stays avoid on dilution. Watching year-end rebalance flows and the inflation report; cash ($25) self-limits sizing.
