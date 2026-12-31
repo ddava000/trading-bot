@@ -490,6 +490,11 @@
    "qty": 0.011714811,
    "symbol": "AMD",
    "t": "2026-12-24"
+  },
+  {
+   "qty": 0.250347705,
+   "symbol": "BLSH",
+   "t": "2026-12-31"
   }
  ],
  "closed": [
@@ -1577,6 +1582,7 @@
  "note": "NOT a tax document. The broker 1099-B is authoritative. Wash-sale figures are an UPPER BOUND for a tax preparer to judge, not an adjustment.",
  "open": {
   "ATEN": 0.249641802,
+  "BLSH": 0.250347705,
   "IWM": 0.137264116,
   "LSCC": 0.062426806,
   "MSFT": 0.025130111,
@@ -1606,8 +1612,8 @@
     }
    }
   },
-  "fills": 170,
-  "last_fill": "2026-12-31T15:15:21.526609Z",
+  "fills": 171,
+  "last_fill": "2026-12-31T15:45:24.321099Z",
   "last_sale": "2026-12-31",
   "lt": {
    "gains": 0.0,
