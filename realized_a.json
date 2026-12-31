@@ -1558,12 +1558,24 @@
    "sale": "f7dab597-8d85-43bd-8297-6851b4cd81b7",
    "symbol": "CWEN",
    "term": "ST"
+  },
+  {
+   "basis": 5.74,
+   "close_date": "2026-12-31",
+   "close_fill": 169,
+   "gain": -0.254563,
+   "open_date": "2026-12-24",
+   "open_fill": 167,
+   "proceeds": 5.485437,
+   "qty": 0.011714811,
+   "sale": "da3d1c1e-9e0e-45c7-ab15-80c811bb1954",
+   "symbol": "AMD",
+   "term": "ST"
   }
  ],
  "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
  "note": "NOT a tax document. The broker 1099-B is authoritative. Wash-sale figures are an UPPER BOUND for a tax preparer to judge, not an adjustment.",
  "open": {
-  "AMD": 0.011714811,
   "ATEN": 0.249641802,
   "IWM": 0.137264116,
   "LSCC": 0.062426806,
@@ -1584,19 +1596,19 @@
      "net": 0.0,
      "sales": 0
     },
-    "net": -35.99,
-    "sales": 70,
+    "net": -36.24,
+    "sales": 71,
     "st": {
      "gains": 0.72,
-     "losses": -36.71,
-     "net": -35.99,
-     "sales": 70
+     "losses": -36.96,
+     "net": -36.24,
+     "sales": 71
     }
    }
   },
-  "fills": 169,
-  "last_fill": "2026-12-30T15:45:23.747268Z",
-  "last_sale": "2026-12-30",
+  "fills": 170,
+  "last_fill": "2026-12-31T15:15:21.526609Z",
+  "last_sale": "2026-12-31",
   "lt": {
    "gains": 0.0,
    "losses": 0.0,
@@ -1604,18 +1616,18 @@
    "sales": 0
   },
   "method": "FIFO, per-sale, NY trade date; realized capital gain/loss only",
-  "net": -35.99,
-  "reconciliation_residual": -0.031,
+  "net": -36.24,
+  "reconciliation_residual": -0.0465,
   "renames": {
    "BKH": "HZN"
   },
-  "sales": 70,
+  "sales": 71,
   "since": "2026-08-12",
   "st": {
    "gains": 0.72,
-   "losses": -36.71,
-   "net": -35.99,
-   "sales": 70
+   "losses": -36.96,
+   "net": -36.24,
+   "sales": 71
   },
   "state": "ok",
   "wash_watch": {
