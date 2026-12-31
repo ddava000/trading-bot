@@ -3462,3 +3462,9 @@
 - avoid: ['AMD', 'LSCC', 'MSFT', 'IWM', 'QQQ', 'SPY', 'VST', 'SPCX', 'ATEN', 'BLSH'] | favor: ['PLTR']
 - notes: Final minute of an ugly 2026 close — Dow -450+, fourth straight down day, VIX 17.7 on rising oil/yields and hawkish Fed minutes pointing to multiple 2027 hikes. Book deeply red (IWM -13.9%, MSFT -10.4%, QQQ -8.7%); stay defensive at 0.4 into the bell.
 - journal: Thu 12/31 16:29: Closing 2026 risk-off/0.4 at the bell — weakest year since 2022, four down days, VIX eased slightly to 17.7. PLTR (+12%) lone green favor at record highs; ATEN avoid on dilution. Market closed New Year's Day; watching Jan jobs data and inflation report for the 2027 reset. Cash ($24) self-limits sizing.
+
+### 2026-12-31T17:53 ET — INTRADAY (ok)
+- regime: risk-off | risk_scale: 0.4
+- avoid: ['AMD', 'LSCC', 'MSFT', 'IWM', 'QQQ', 'SPY', 'VST', 'SPCX', 'ATEN', 'BLSH'] | favor: ['PLTR']
+- notes: 2026 ended on a fourth straight down day (Dow -450+, S&P year gain cut to 6%) on rising oil/yields and hawkish Fed minutes; VIX 17.7. Book still deeply red (IWM -13.9%, MSFT -10.5%, QQQ -8.6%), so staying defensive at 0.4 into the new year.
+- journal: Thu 12/31 17:53: After-hours/year-end wrap — holding risk-off/0.4; four-day losing streak, VIX 17.7, jobs data looms first week of 2027. PLTR (+12%) lone green favor at records; ATEN avoid on dilution. Market closed New Year's Day; watching Jan jobs/inflation for the 2027 reset. Cash ($24) self-limits sizing.
