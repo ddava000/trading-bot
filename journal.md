@@ -3450,3 +3450,9 @@
 - avoid: ['AMD', 'LSCC', 'MSFT', 'IWM', 'QQQ', 'SPY', 'VST', 'SPCX', 'ATEN'] | favor: ['PLTR']
 - notes: Futures fall into a fourth straight down day — Dow -500 on tech/AI weakness plus a geopolitical shock (US strike on Cuba); VIX up to 17.9 on a thin year-end session. Book stays deeply red (IWM -13.3%, MSFT -9.7%, QQQ -7.9%), so holding defensive at 0.4.
 - journal: Thu 12/31 09:00: Risk-off/0.4 into final 2026 session — futures down again (geopolitical Cuba strike headline), VIX 17.9, now four down days. PLTR (+14%) still lone green favor; ATEN stays avoid on dilution. Watching year-end rebalance flows and thin liquidity; cash ($25) self-limits sizing.
+
+### 2026-12-31T15:01 ET — INTRADAY (ok)
+- regime: risk-off | risk_scale: 0.4
+- avoid: ['AMD', 'LSCC', 'MSFT', 'IWM', 'QQQ', 'SPY', 'VST', 'SPCX', 'ATEN', 'BLSH'] | favor: ['PLTR']
+- notes: Final 2026 session is ugly — Dow -500/-600 intraday, VIX 18.4, weakest year since 2022 on AI jitters, rising oil/yields, and hawkish Fed minutes pointing to multiple 2027 hikes. Book stays deeply red (IWM -14%, MSFT -10.6%, QQQ -8.7%); hold defensive at 0.4 into thin year-end close.
+- journal: Thu 12/31 15:01: Still risk-off/0.4 an hour from the close — tape worsened (Dow -600, VIX up to 18.4), fourth straight down day. PLTR (+12%) lone green favor and hitting record highs; ATEN avoid on dilution. Cash ($24) self-limits sizing; watching into year-end bell and new-year reset.
