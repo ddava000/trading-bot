@@ -3480,3 +3480,9 @@
 - avoid: ['AMD', 'LSCC', 'MSFT', 'IWM', 'QQQ', 'SPY', 'VST', 'SPCX', 'ATEN', 'BLSH'] | favor: ['PLTR']
 - notes: New Year's Day holiday — US markets closed, no new trades. Holding defensive 0.4 after 2026 ended on a four-day losing streak (VIX 17.7, rising oil/yields, hawkish Fed minutes flagging 2027 hikes); book still deeply red.
 - journal: Fri 1/1 15:11: Market closed for the holiday — no change, staying risk-off/0.4 into the 2027 reset. Book still red (IWM -13.8%, MSFT -10.4%, QQQ -8.6%); PLTR (+12.7%) lone green favor, ATEN avoid on dilution. Watching first-week Jan jobs data and inflation prints; cash ($24) self-limits sizing.
+
+### 2027-01-01T16:46 ET — INTRADAY (ok)
+- regime: risk-off | risk_scale: 0.4
+- avoid: ['AMD', 'LSCC', 'MSFT', 'IWM', 'QQQ', 'SPY', 'VST', 'SPCX', 'ATEN', 'BLSH'] | favor: ['PLTR']
+- notes: New Year's Day holiday — US markets closed, no trades possible. Holding defensive 0.4 after 2026 ended on a four-day losing streak (VIX 17.7, rising oil/yields, hawkish Fed minutes flagging 2027 hikes); book still deeply red.
+- journal: Fri 1/1 16:46: End-of-holiday check, no change — staying risk-off/0.4 into the 2027 reset. Book still red (IWM -13.8%, MSFT -10.4%, QQQ -8.6%); PLTR (+12.7%) lone green favor, ATEN avoid on dilution. Watching first-week Jan jobs data and inflation prints; cash ($24) self-limits sizing.
