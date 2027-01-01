@@ -1,0 +1,44 @@
+name: Alpaca Weekly Review
+
+on:
+  schedule:
+    # Saturdays 14:30 UTC. That is 09:30 ET in winter (EST, UTC-5) and 10:30 ET
+    # in summer (EDT, UTC-4): either way Saturday morning, hours after Friday's
+    # close has been published, so the dated review can carry a verdict. Moved off
+    # Friday 20:30 UTC (Devon, 2026-12-15): in winter that fired 15:30 ET, before
+    # the 4 PM close, so the review printed "No verdict" every week (seen in the
+    # 2026-12-18 run). Weekly cadence, so GitHub cron drift doesn't matter.
+    - cron: "30 14 * * 6"
+  workflow_dispatch:   # run a review on demand
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements-alpaca.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements-alpaca.txt
+
+      - name: Run weekly review
+        env:
+          ALPACA_API_KEY:     ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY:  ${{ secrets.ALPACA_SECRET_KEY }}
+          ALPACA_BASE_URL:    ${{ secrets.ALPACA_BASE_URL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          GMAIL_USER:         ${{ secrets.GMAIL_USER }}
+          ALERT_EMAIL:        ${{ secrets.ALERT_EMAIL }}
+          SLACK_WEBHOOK_URL:  ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: python review.py
