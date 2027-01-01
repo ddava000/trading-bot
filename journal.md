@@ -3468,3 +3468,9 @@
 - avoid: ['AMD', 'LSCC', 'MSFT', 'IWM', 'QQQ', 'SPY', 'VST', 'SPCX', 'ATEN', 'BLSH'] | favor: ['PLTR']
 - notes: 2026 ended on a fourth straight down day (Dow -450+, S&P year gain cut to 6%) on rising oil/yields and hawkish Fed minutes; VIX 17.7. Book still deeply red (IWM -13.9%, MSFT -10.5%, QQQ -8.6%), so staying defensive at 0.4 into the new year.
 - journal: Thu 12/31 17:53: After-hours/year-end wrap — holding risk-off/0.4; four-day losing streak, VIX 17.7, jobs data looms first week of 2027. PLTR (+12%) lone green favor at records; ATEN avoid on dilution. Market closed New Year's Day; watching Jan jobs/inflation for the 2027 reset. Cash ($24) self-limits sizing.
+
+### 2027-01-01T09:00 ET — MORNING (ok)
+- regime: risk-off | risk_scale: 0.4
+- avoid: ['AMD', 'LSCC', 'MSFT', 'IWM', 'QQQ', 'SPY', 'VST', 'SPCX', 'ATEN', 'BLSH'] | favor: ['PLTR']
+- notes: New Year's Day holiday — US equity markets are closed, so no new trades today. Carrying over defensive 0.4 posture after 2026 ended on a four-day losing streak (VIX 17.7, rising oil/yields, hawkish Fed minutes pointing to 2027 hikes); book still deeply red.
+- journal: Fri 1/1 09:00: Market closed for New Year's — holding risk-off/0.4 into the 2027 reset. Book remains red (IWM -13.8%, MSFT -10.4%, QQQ -8.6%); PLTR (+12.7%) lone green favor, ATEN avoid on dilution. Watching first-week Jan jobs data and inflation prints; cash ($24) self-limits sizing.
